@@ -8,8 +8,12 @@ export function getApiErrorMessage(
 ): string {
   if (!error) return fallback;
   if ("data" in error) {
-    const data = error.data as { message?: unknown } | undefined;
-    if (typeof data?.message === "string" && data.message) return data.message;
+    // Taskora API uses `message`; Supabase Auth uses `msg` / `error_description`.
+    const data = error.data as Record<string, unknown> | undefined;
+    for (const key of ["message", "msg", "error_description"]) {
+      const value = data?.[key];
+      if (typeof value === "string" && value) return value;
+    }
   }
   if ("message" in error && error.message) return error.message;
   return fallback;

@@ -1,13 +1,11 @@
 import { cn } from "@/lib/utils";
+import { useAppSelector } from "@/redux/hooks";
+import { PATHS } from "@/routes/paths";
 import { Link } from "react-router";
-import {
-  AuthActions,
-  BecomeProviderButton,
-  RequestServiceButton,
-} from "./nav-bar/nav-bar-actions";
+import { AuthActions, BecomeProviderButton, RequestServiceButton } from "./nav-bar/nav-bar-actions";
 import { NavBarLink } from "./nav-bar/nav-bar-link";
 import { NavBarMobileMenu } from "./nav-bar/nav-bar-mobile-menu";
-import { PATHS } from "@/routes/paths";
+import { NavBarUserMenu } from "./nav-bar/nav-bar-user-menu";
 import { NAV_LINKS } from "./nav-bar/nav-links";
 
 type NavBarProps = {
@@ -21,6 +19,8 @@ export function NavBar({
   transparent = false,
   hideRequestService = false,
 }: NavBarProps) {
+  const isSignedIn = useAppSelector((state) => Boolean(state.auth.id));
+
   return (
     <header
       className={cn(
@@ -28,7 +28,10 @@ export function NavBar({
         transparent ? "bg-transparent" : "border-b bg-card",
       )}
     >
-      <NavBarMobileMenu hideRequestService={hideRequestService} />
+      <NavBarMobileMenu
+        hideRequestService={hideRequestService}
+        isSignedIn={isSignedIn}
+      />
 
       <Link to={PATHS.home} aria-label="Taskora home" className="shrink-0">
         <img src="/logo.svg" alt="Taskora" className="h-8 w-auto xl:h-10" />
@@ -39,12 +42,19 @@ export function NavBar({
         {NAV_LINKS.map((link) => (
           <NavBarLink key={link.to} {...link} />
         ))}
+
+        <BecomeProviderButton className="hidden xl:inline-flex" />
+        <RequestServiceButton className="hidden xl:inline-flex" />
       </nav>
 
       <div className="ml-auto flex items-center gap-2 2xl:gap-4">
-        <AuthActions />
-        <BecomeProviderButton className="hidden xl:inline-flex" />
-        <RequestServiceButton className="hidden xl:inline-flex" />
+        {isSignedIn ? (
+          <NavBarUserMenu />
+        ) : (
+          <>
+            <AuthActions />
+          </>
+        )}
       </div>
     </header>
   );

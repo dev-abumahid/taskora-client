@@ -21,6 +21,10 @@ import AboutUsPage from "@/pages/about-us";
 import GstInformationPage from "@/pages/gst-information";
 import PrivacyPolicyPage from "@/pages/privacy-policy";
 import InsuranceProtection from "@/pages/insurance-protection";
+import BecomeProviderPage from "@/pages/become-provider";
+import LoginPage from "@/pages/auth/login";
+import SignupPage from "@/pages/auth/signup";
+import AuthCallbackPage from "@/pages/auth/auth-callback";
 
 export const mainRouter = createBrowserRouter([
   {
@@ -88,7 +92,26 @@ export const mainRouter = createBrowserRouter([
         path: "/insurance-protection",
         element: <InsuranceProtection />,
       },
+      {
+        path: "/become-provider",
+        element: <BecomeProviderPage />,
+      },
     ],
+  },
+  {
+    path: "/login",
+    element: <LoginPage />,
+    errorElement: <ErrorPage />,
+  },
+  {
+    path: "/signup",
+    element: <SignupPage />,
+    errorElement: <ErrorPage />,
+  },
+  {
+    path: "/auth/callback",
+    element: <AuthCallbackPage />,
+    errorElement: <ErrorPage />,
   },
   {
     path: "/dashboard",

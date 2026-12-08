@@ -15,11 +15,14 @@ import { NAV_LINKS } from "./nav-links";
 
 type NavBarMobileMenuProps = {
   hideRequestService?: boolean;
+  /** Signed-in users get the account menu instead of these buttons. */
+  isSignedIn?: boolean;
 };
 
 /** Hamburger + slide-in drawer holding the links hidden below the xl breakpoint. */
 export function NavBarMobileMenu({
   hideRequestService = false,
+  isSignedIn = false,
 }: NavBarMobileMenuProps) {
   return (
     <Sheet>
@@ -49,16 +52,18 @@ export function NavBarMobileMenu({
             </SheetClose>
           ))}
         </nav>
-        <div className="mt-auto flex flex-col gap-2 p-4">
-          {!hideRequestService && (
+        {!isSignedIn && (
+          <div className="mt-auto flex flex-col gap-2 p-4">
+            {!hideRequestService && (
+              <SheetClose asChild>
+                <RequestServiceButton className="w-full" />
+              </SheetClose>
+            )}
             <SheetClose asChild>
-              <RequestServiceButton className="w-full" />
+              <BecomeProviderButton className="w-full" />
             </SheetClose>
-          )}
-          <SheetClose asChild>
-            <BecomeProviderButton className="w-full" />
-          </SheetClose>
-        </div>
+          </div>
+        )}
       </SheetContent>
     </Sheet>
   );

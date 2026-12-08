@@ -1,10 +1,9 @@
 import { PATHS } from "@/routes/paths";
 import { Briefcase, Gift, Route, Users, type LucideIcon } from "lucide-react";
 
-export type FaqItem = {
-  question: string;
-  answer: string;
-};
+import type { FaqItem } from "@/components/shared/faq-list";
+
+export type { FaqItem };
 
 export const FAQ_ITEMS: FaqItem[] = [
   {

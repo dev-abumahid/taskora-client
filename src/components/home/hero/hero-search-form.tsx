@@ -7,7 +7,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import {
-  FEATURED_CATEGORY_QUERY,
+  ALL_CATEGORY_QUERY,
   useGetAllPublicCategoryQuery,
 } from "@/redux/apis/category.api";
 import { PATHS } from "@/routes/paths";
@@ -27,9 +27,7 @@ const borderlessFieldClass =
 /** Category + location search that opens Browse Services with the filters. */
 export function HeroSearchForm() {
   const navigate = useNavigate();
-  const { data, isLoading } = useGetAllPublicCategoryQuery(
-    FEATURED_CATEGORY_QUERY,
-  );
+  const { data, isLoading } = useGetAllPublicCategoryQuery(ALL_CATEGORY_QUERY);
   const categories = data?.data ?? [];
 
   const { control, register, handleSubmit } = useForm<HeroSearchValues>({

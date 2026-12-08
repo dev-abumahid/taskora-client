@@ -12,6 +12,12 @@ export const PATHS = {
   providerFeedDetails: (jobId: string) => `/dashboard/provider/feed/${jobId}`,
   login: "/login",
   signup: "/signup",
+  forgotPassword: "/forgot-password",
+  /** Where Supabase sends the browser back after Google sign-in. */
+  authCallback: "/auth/callback",
+  providerHome: "/dashboard/provider",
+  seekerHome: "/seeker",
+  adminHome: "/admin",
   blog: "/blog",
   blogArticle: (articleId: string) => `/blog/${articleId}`,
   aboutUs: "/about-us",
