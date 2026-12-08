@@ -1,0 +1,111 @@
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
+import {
+  SidebarGroup,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
+} from "@/components/ui/sidebar";
+import { ChevronRightIcon } from "lucide-react";
+import { Link, useLocation } from "react-router";
+
+type NavItem = {
+  title: string;
+  url: string;
+  icon?: React.ReactNode;
+  items?: {
+    title: string;
+    url: string;
+  }[];
+};
+
+// Flat full-width row; when active: muted background, dark text,
+// primary-colored icon and a primary bar on the left edge.
+const menuButtonClass =
+  "relative h-10 gap-3 rounded-none px-3 text-muted-foreground hover:bg-muted hover:text-foreground data-active:bg-muted data-active:font-medium data-active:text-foreground data-active:[&>svg]:text-primary before:absolute before:inset-y-0 before:left-0 before:w-[5px] before:bg-primary before:opacity-0 data-active:before:opacity-100";
+
+/** True for the item's own route and any route nested under it. */
+function matchesPath(pathname: string, url: string) {
+  if (!url || url === "#") return false;
+  return pathname === url || pathname.startsWith(`${url}/`);
+}
+
+export function NavMain({ items }: { items: NavItem[] }) {
+  const { pathname } = useLocation();
+
+  return (
+    <SidebarGroup>
+      <SidebarMenu className="gap-1">
+        {items.map((item) => {
+          if (!item.items?.length) {
+            return (
+              <SidebarMenuItem key={item.title}>
+                <SidebarMenuButton
+                  asChild
+                  tooltip={item.title}
+                  isActive={matchesPath(pathname, item.url)}
+                  className={menuButtonClass}
+                >
+                  <Link to={item.url}>
+                    {item.icon}
+                    <span>{item.title}</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            );
+          }
+
+          const isGroupActive = item.items.some((sub) =>
+            matchesPath(pathname, sub.url),
+          );
+
+          return (
+            <Collapsible
+              key={item.title}
+              asChild
+              defaultOpen={isGroupActive}
+              className="group/collapsible"
+            >
+              <SidebarMenuItem>
+                <CollapsibleTrigger asChild>
+                  <SidebarMenuButton
+                    tooltip={item.title}
+                    isActive={isGroupActive}
+                    className={menuButtonClass}
+                  >
+                    {item.icon}
+                    <span>{item.title}</span>
+                    <ChevronRightIcon className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
+                  </SidebarMenuButton>
+                </CollapsibleTrigger>
+                <CollapsibleContent>
+                  <SidebarMenuSub>
+                    {item.items.map((subItem) => (
+                      <SidebarMenuSubItem key={subItem.title}>
+                        <SidebarMenuSubButton
+                          asChild
+                          isActive={matchesPath(pathname, subItem.url)}
+                          className="text-muted-foreground hover:bg-muted hover:text-foreground data-active:bg-transparent data-active:font-medium data-active:text-primary"
+                        >
+                          <Link to={subItem.url}>
+                            <span>{subItem.title}</span>
+                          </Link>
+                        </SidebarMenuSubButton>
+                      </SidebarMenuSubItem>
+                    ))}
+                  </SidebarMenuSub>
+                </CollapsibleContent>
+              </SidebarMenuItem>
+            </Collapsible>
+          );
+        })}
+      </SidebarMenu>
+    </SidebarGroup>
+  );
+}

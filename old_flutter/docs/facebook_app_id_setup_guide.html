@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taskora — Facebook App ID Setup Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --primary: #0874f8;
+      --primary-dark: #0657c9;
+      --navy: #07134a;
+      --bg: #f4f8ff;
+      --surface: #ffffff;
+      --soft-blue: #eaf1fd;
+      --border: #dce7f5;
+      --text: #1e293b;
+      --text-muted: #52627a;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+      --success-text: #065f46;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-text: #92400e;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --danger-text: #991b1b;
+      --shadow-sm: 0 4px 14px rgba(7, 19, 74, 0.05);
+      --shadow-md: 0 12px 32px rgba(8, 116, 248, 0.09);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .brand-name, .step-num, .toc-title, .btn {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Top Hero Header */
+    .hero {
+      background: linear-gradient(135deg, #07134a 0%, #0a348f 55%, #0874f8 100%);
+      color: #ffffff;
+      padding: 52px 24px 64px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 70%);
+      top: -160px;
+      right: -90px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 7px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25);
+    }
+
+    .brand-name {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .print-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .print-btn:hover {
+      background: #ffffff;
+      color: var(--navy);
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 14px;
+      letter-spacing: -0.4px;
+    }
+
+    .hero p {
+      max-width: 720px;
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .meta-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      color: #e2eeff;
+    }
+
+    .meta-pill strong {
+      color: #ffffff;
+    }
+
+    /* Page Container */
+    .container {
+      max-width: 1020px;
+      margin: -30px auto 64px;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Quick Nav / TOC */
+    .toc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 22px 26px;
+      margin-bottom: 28px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--navy);
+      background: var(--soft-blue);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .toc-link:hover {
+      border-color: var(--primary);
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .toc-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Main Section Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 30px;
+      margin-bottom: 24px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--soft-blue);
+    }
+
+    .section-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--soft-blue);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .section-header h2 {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    p {
+      margin-bottom: 14px;
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Feature / Advantage Grid */
+    .adv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .adv-item {
+      background: #f9fbff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .adv-item:hover {
+      border-color: var(--primary);
+      box-shadow: 0 6px 18px rgba(8, 116, 248, 0.08);
+    }
+
+    .adv-item h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .adv-item p {
+      font-size: 13.8px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Callouts / Alerts */
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin: 16px 0;
+      border: 1px solid;
+      font-size: 14.3px;
+    }
+
+    .callout-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 14.5px;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .callout-info {
+      background: var(--soft-blue);
+      border-color: #bfd7fb;
+      color: var(--navy);
+    }
+
+    .callout-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .callout-danger {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .callout-success {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    /* Copyable URL Table */
+    .copy-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .copy-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: #f8fbff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      flex-wrap: wrap;
+    }
+
+    .copy-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 2px;
+    }
+
+    .copy-value {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 13.8px;
+      color: var(--navy);
+      word-break: break-all;
+      font-weight: 600;
+    }
+
+    .btn-copy {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+      flex-shrink: 0;
+    }
+
+    .btn-copy:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-copy.copied {
+      background: #059669;
+    }
+
+    /* Step Cards */
+    .steps-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-top: 14px;
+    }
+
+    .step-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      background: #ffffff;
+      position: relative;
+      border-left: 5px solid var(--primary);
+    }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .step-num {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+    }
+
+    .step-head h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    ul, ol {
+      padding-left: 20px;
+      margin-top: 8px;
+    }
+
+    li {
+      margin-bottom: 8px;
+      font-size: 14.6px;
+      color: var(--text);
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    code {
+      font-family: 'Consolas', 'Courier New', monospace;
+      background: var(--soft-blue);
+      color: var(--navy);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .sub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .field-pill {
+      background: #f8fbff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+
+    .field-pill span {
+      display: block;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .field-pill strong {
+      font-size: 13.5px;
+      color: var(--navy);
+      word-break: break-all;
+    }
+
+    /* Message Template Box */
+    .template-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 13.5px;
+      line-height: 1.6;
+      position: relative;
+      margin-top: 12px;
+      white-space: pre-wrap;
+    }
+
+    .template-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 10px;
+    }
+
+    /* FAQ Accordion */
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .faq-item summary {
+      padding: 15px 18px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--navy);
+      background: #f8fbff;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-item summary::after {
+      content: '+';
+      font-size: 18px;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .faq-item[open] summary::after {
+      content: '−';
+    }
+
+    .faq-body {
+      padding: 14px 18px 16px;
+      font-size: 14.3px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 36px 16px 52px;
+      }
+      .card {
+        padding: 20px 16px;
+      }
+      .step-box {
+        padding: 16px;
+      }
+      .copy-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .btn-copy {
+        width: 100%;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .hero {
+        background: #07134a !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .print-btn, .btn-copy, .template-actions {
+        display: none !important;
+      }
+      .card, .step-box, .toc-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO HEADER -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand-row">
+        <div class="brand-badge">
+          <span class="brand-dot"></span>
+          <span class="brand-name">Taskora • Official Client Setup Guide</span>
+        </div>
+        <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+      </div>
+      <h1>Facebook App ID Setup Guide (A to Z)</h1>
+      <p>
+        Complete step-by-step instructions to create an official Facebook App ID under Taskora's Meta account so users can share referral links via <strong>Facebook Messenger</strong> directly from desktop and mobile browsers.
+      </p>
+      <div class="hero-meta">
+        <div class="meta-pill"><strong>Live Domain:</strong> taskoraa.online</div>
+        <div class="meta-pill"><strong>Estimated Time:</strong> ~5–7 Minutes</div>
+        <div class="meta-pill"><strong>Deliverable:</strong> Live Facebook App ID</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- TABLE OF CONTENTS -->
+    <nav class="toc-card" aria-label="Quick Navigation">
+      <div class="toc-title">Quick Navigation</div>
+      <div class="toc-grid">
+        <a class="toc-link" href="#why-needed"><span class="toc-num">1</span> Why We Use App ID</a>
+        <a class="toc-link" href="#advantages"><span class="toc-num">2</span> Key Advantages</a>
+        <a class="toc-link" href="#ownership"><span class="toc-num">3</span> Why Client Account?</a>
+        <a class="toc-link" href="#urls"><span class="toc-num">4</span> Ready-to-Copy URLs</a>
+        <a class="toc-link" href="#steps"><span class="toc-num">5</span> Step-by-Step Setup</a>
+        <a class="toc-link" href="#live-mode"><span class="toc-num">6</span> Switch to Live Mode</a>
+        <a class="toc-link" href="#share-dev"><span class="toc-num">7</span> Share With Developers</a>
+        <a class="toc-link" href="#faq"><span class="toc-num">8</span> Troubleshooting &amp; FAQ</a>
+      </div>
+    </nav>
+
+    <!-- 1. WHY WE USE IT -->
+    <section class="card" id="why-needed">
+      <div class="section-header">
+        <div class="section-icon">?</div>
+        <h2>1. Why Do We Need a Facebook App ID?</h2>
+      </div>
+      <p>
+        On Taskora's <strong>Rewards &amp; Referrals</strong> pages (for both Seekers and Providers), users can share their referral link using <strong>WhatsApp</strong>, <strong>Messenger</strong>, and <strong>SMS</strong>.
+      </p>
+      <ul>
+        <li>On <strong>mobile devices</strong>, Messenger links can open the installed Messenger mobile app using <code>fb-messenger://</code>.</li>
+        <li>On <strong>desktop &amp; laptop browsers</strong>, custom app links like <code>fb-messenger://</code> do not work unless a user has the Messenger Desktop app installed and registered.</li>
+        <li>To allow <strong>every desktop &amp; laptop browser user</strong> to share directly to Messenger Web without installing extra software, Meta requires websites to open the official <strong>Facebook Send Dialog</strong>:</li>
+      </ul>
+      <div class="callout callout-info">
+        <div class="callout-title">Official Meta Web Share Endpoint</div>
+        <code>https://www.facebook.com/dialog/send?app_id=YOUR_APP_ID&amp;link=REFERRAL_LINK&amp;redirect_uri=https://taskoraa.online/</code>
+      </div>
+      <p>
+        Meta strictly requires a valid, <strong>Live Facebook App ID</strong> connected to the <code>taskoraa.online</code> domain for this dialog to work for public users.
+      </p>
+    </section>
+
+    <!-- 2. ADVANTAGES -->
+    <section class="card" id="advantages">
+      <div class="section-header">
+        <div class="section-icon">★</div>
+        <h2>2. Key Advantages of Using an Official App ID</h2>
+      </div>
+      <div class="adv-grid">
+        <div class="adv-item">
+          <h3>💻 Works Without Desktop App</h3>
+          <p>Users on Windows, Mac, or Linux laptops can share referral links in Messenger directly inside their browser—no Messenger Desktop installation needed.</p>
+        </div>
+        <div class="adv-item">
+          <h3>⚡ Zero Copy-Paste Friction</h3>
+          <p>The referral link is automatically pre-filled in Facebook's Send Dialog. Users simply pick a friend and click <strong>Send</strong>.</p>
+        </div>
+        <div class="adv-item">
+          <h3>🛡️ Verified Brand &amp; Trust</h3>
+          <p>Links are tied to Taskora's official domain (<code>taskoraa.online</code>) and app icon, preventing browser warnings or domain errors.</p>
+        </div>
+        <div class="adv-item">
+          <h3>📱 Seamless Cross-Platform</h3>
+          <p>Works together with Taskora's mobile deep-linking and automatic fallback (copies link + opens <code>messenger.com</code> if popups are blocked).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CLIENT OWNERSHIP -->
+    <section class="card" id="ownership">
+      <div class="section-header">
+        <div class="section-icon">🔐</div>
+        <h2>3. Why the Client Should Create the App ID</h2>
+      </div>
+      <p>
+        A Facebook App belongs permanently to the Meta/Facebook account that creates it. While a developer can use a temporary test App ID during development, production apps should always live under the <strong>client's official Facebook / Meta Business account</strong>:
+      </p>
+      <ul>
+        <li><strong>Full Ownership &amp; Control:</strong> Taskora retains complete admin access to the app settings, analytics, and team roles.</li>
+        <li><strong>Business Verification:</strong> If Meta ever requests business verification or domain checks in the future, all notices go directly to the rightful company owner.</li>
+        <li><strong>Zero Rework Later:</strong> Once you share the new App ID with the development team, updating it in the codebase takes less than one minute.</li>
+      </ul>
+    </section>
+
+    <!-- 4. READY-TO-COPY URLS -->
+    <section class="card" id="urls">
+      <div class="section-header">
+        <div class="section-icon">🔗</div>
+        <h2>4. Prerequisites &amp; Ready-to-Copy Taskora URLs</h2>
+      </div>
+      <p>
+        Before starting, make sure you are logged into your official Facebook account (with <strong>Two-Factor Authentication</strong> enabled, as Meta may require it for developer access). Keep these Taskora URLs handy—you can copy each one directly below:
+      </p>
+      <div class="copy-list">
+        <div class="copy-row">
+          <div>
+            <div class="copy-label">App Domain</div>
+            <div class="copy-value" id="val-domain">taskoraa.online</div>
+          </div>
+          <button class="btn-copy" onclick="copyText('val-domain', this)">Copy</button>
+        </div>
+        <div class="copy-row">
+          <div>
+            <div class="copy-label">Website Platform — Site URL</div>
+            <div class="copy-value" id="val-site">https://taskoraa.online/</div>
+          </div>
+          <button class="btn-copy" onclick="copyText('val-site', this)">Copy</button>
+        </div>
+        <div class="copy-row">
+          <div>
+            <div class="copy-label">Privacy Policy URL</div>
+            <div class="copy-value" id="val-privacy">https://taskoraa.online/#/privacy-policy</div>
+          </div>
+          <button class="btn-copy" onclick="copyText('val-privacy', this)">Copy</button>
+        </div>
+        <div class="copy-row">
+          <div>
+            <div class="copy-label">Terms of Service URL</div>
+            <div class="copy-value" id="val-terms">https://taskoraa.online/#/terms-of-service</div>
+          </div>
+          <button class="btn-copy" onclick="copyText('val-terms', this)">Copy</button>
+        </div>
+        <div class="copy-row">
+          <div>
+            <div class="copy-label">User Data Deletion Instructions URL</div>
+            <div class="copy-value" id="val-deletion">https://taskoraa.online/#/permanently-delete-account</div>
+          </div>
+          <button class="btn-copy" onclick="copyText('val-deletion', this)">Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. STEP BY STEP -->
+    <section class="card" id="steps">
+      <div class="section-header">
+        <div class="section-icon">✓</div>
+        <h2>5. Step-by-Step Guide to Creating Your Facebook App ID</h2>
+      </div>
+
+      <div class="steps-timeline">
+
+        <div class="step-box">
+          <div class="step-head">
+            <span class="step-num">STEP 1</span>
+            <h3>Open Meta for Developers</h3>
+          </div>
+          <ol>
+            <li>Visit <a href="https://developers.facebook.com/" target="_blank" rel="noopener noreferrer"><strong>https://developers.facebook.com/</strong></a> and log in with your official Facebook account.</li>
+            <li>In the top-right corner, click <strong>My Apps</strong>.<br /><em>(If this is your first visit, click <strong>Get Started</strong>, accept Meta's Platform Terms, and complete developer registration first.)</em></li>
+          </ol>
+        </div>
+
+        <div class="step-box">
+          <div class="step-head">
+            <span class="step-num">STEP 2</span>
+            <h3>Create a New App</h3>
+          </div>
+          <ol>
+            <li>On the Apps dashboard, click the <strong>Create App</strong> button.</li>
+            <li>Depending on the Meta wizard screen order shown to you, fill in the matching options:
+              <ul>
+                <li><strong>App Details:</strong> Set App Name to <code>Taskora</code> and enter your official company contact email.</li>
+                <li><strong>Use Case:</strong> Scroll down, select <strong>Other</strong>, and click <strong>Next</strong>.</li>
+                <li><strong>App Type:</strong> Select <strong>Consumer</strong> and click <strong>Next</strong>.</li>
+                <li><strong>Business Portfolio:</strong> Select your Taskora Business Portfolio (if you have one) or choose <em>"I don't want to connect a business portfolio yet"</em>.</li>
+              </ul>
+            </li>
+            <li>Click <strong>Create app</strong> and enter your Facebook password if prompted for confirmation.</li>
+          </ol>
+        </div>
+
+        <div class="step-box">
+          <div class="step-head">
+            <span class="step-num">STEP 3</span>
+            <h3>Navigate to App Settings → Basic</h3>
+          </div>
+          <ol>
+            <li>After creation, you will enter the <strong>App Dashboard</strong>.</li>
+            <li>From the left-hand sidebar menu, click <strong>App settings → Basic</strong>.</li>
+          </ol>
+        </div>
+
+        <div class="step-box">
+          <div class="step-head">
+            <span class="step-num">STEP 4</span>
+            <h3>Fill in Domain, Legal URLs &amp; Website Platform</h3>
+          </div>
+          <p>On the <strong>Basic Settings</strong> page, complete the following fields using the copyable URLs from Section 4:</p>
+          <div class="sub-grid">
+            <div class="field-pill">
+              <span>Display Name</span>
+              <strong>Taskora</strong>
+            </div>
+            <div class="field-pill">
+              <span>App Domains</span>
+              <strong>taskoraa.online</strong>
+            </div>
+            <div class="field-pill">
+              <span>Privacy Policy URL</span>
+              <strong>https://taskoraa.online/#/privacy-policy</strong>
+            </div>
+            <div class="field-pill">
+              <span>Terms of Service URL</span>
+              <strong>https://taskoraa.online/#/terms-of-service</strong>
+            </div>
+            <div class="field-pill">
+              <span>User Data Deletion</span>
+              <strong>Data deletion instructions URL → https://taskoraa.online/#/permanently-delete-account</strong>
+            </div>
+            <div class="field-pill">
+              <span>App Icon (Optional)</span>
+              <strong>Square Logo (1024×1024 PNG/JPG)</strong>
+            </div>
+          </div>
+          <ol>
+            <li>Scroll to the bottom of the Basic Settings page and click <strong>+ Add platform</strong>.</li>
+            <li>Select <strong>Website</strong> → Click <strong>Next</strong>.</li>
+            <li>In the <strong>Site URL</strong> box, enter: <code>https://taskoraa.online/</code></li>
+            <li>Click <strong>Save changes</strong> at the bottom-right corner.</li>
+          </ol>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 6. LIVE MODE -->
+    <section class="card" id="live-mode">
+      <div class="section-header">
+        <div class="section-icon">🚀</div>
+        <h2>6. Switch App Mode from Development to Live</h2>
+      </div>
+      <div class="callout callout-warn">
+        <div class="callout-title">⚠️ Crucial Step — Do Not Skip!</div>
+        Every new Facebook App starts in <strong>Development Mode</strong>. While in Development Mode, only your own Facebook account can use the Messenger share button—all public users will receive an <em>"App not active"</em> error.
+      </div>
+      <ol>
+        <li>Look at the <strong>top header bar</strong> of the Meta App Dashboard.</li>
+        <li>Locate the <strong>App Mode</strong> toggle switch (currently set to <strong>Development</strong>).</li>
+        <li>Switch it to <strong>Live</strong>.</li>
+        <li>If prompted to choose an app category, select <strong>Business</strong> (or <strong>Utilities</strong>) and confirm.</li>
+      </ol>
+    </section>
+
+    <!-- 7. SHARE WITH DEVELOPER -->
+    <section class="card" id="share-dev">
+      <div class="section-header">
+        <div class="section-icon">📤</div>
+        <h2>7. Share the App ID With Your Development Team</h2>
+      </div>
+      <p>
+        Once your app is saved and switched to <strong>Live</strong>, copy the numeric <strong>App ID</strong> shown at the top of <strong>App settings → Basic</strong> (or the top-left of the App Dashboard) and send it to the Taskora development team.
+      </p>
+
+      <div class="callout callout-danger">
+        <div class="callout-title">🛑 Important Security Warning</div>
+        <strong>ONLY share the numeric App ID.</strong> Never share your <strong>App Secret</strong> (located beside App ID under the "Show" button) or your Facebook login credentials. The web app only uses the public App ID.
+      </div>
+
+      <p><strong>Message Template to Send Your Developers:</strong></p>
+      <div class="template-box" id="dev-template">Hi Team,
+
+Here is our official Taskora Facebook App ID for web Messenger referral sharing:
+- Facebook App ID: &lt;PASTE_YOUR_NUMERIC_APP_ID_HERE&gt;
+- App Mode: Live
+- Configured Domain: taskoraa.online
+
+Please update FACEBOOK_APP_ID and redeploy.</div>
+      <div class="template-actions">
+        <button class="btn-copy" onclick="copyText('dev-template', this)">Copy Message Template</button>
+      </div>
+
+      <div class="callout callout-success" style="margin-top: 18px;">
+        <div class="callout-title">✅ What the Developers Do Next</div>
+        Your development team simply replaces the <code>FACEBOOK_APP_ID</code> value inside the project configuration (<code>.env</code> / <code>app_env.dart</code>) and deploys the web build. No layout or API changes are needed.
+      </div>
+    </section>
+
+    <!-- 8. FAQ & TROUBLESHOOTING -->
+    <section class="card" id="faq">
+      <div class="section-header">
+        <div class="section-icon">💬</div>
+        <h2>8. Troubleshooting &amp; Frequently Asked Questions</h2>
+      </div>
+
+      <details class="faq-item" open>
+        <summary>Meta shows: "Before switching to live mode, you must provide both a valid Privacy Policy URL and data deletion information."</summary>
+        <div class="faq-body">
+          Check <strong>App settings → Basic</strong> and ensure <strong>both</strong> fields are filled in:
+          <br />• <strong>Privacy policy URL:</strong> <code>https://taskoraa.online/#/privacy-policy</code>
+          <br />• <strong>User data deletion URL box:</strong> <code>https://taskoraa.online/#/permanently-delete-account</code>
+          <br />Then click <strong>Save changes</strong> at the bottom before toggling the <strong>Live</strong> switch again.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Clicking Messenger shows: "Domain of this URL isn't included in the app's domains"</summary>
+        <div class="faq-body">
+          Make sure <code>taskoraa.online</code> is added inside <strong>App domains</strong> and <code>https://taskoraa.online/</code> is added under <strong>Website → Site URL</strong> in Basic Settings, and remember to save changes.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Can Messenger pre-fill a custom greeting message like WhatsApp does?</summary>
+        <div class="faq-body">
+          No. Due to Meta's anti-spam rules, Facebook's <code>dialog/send</code> and <code>fb-messenger://</code> endpoints only accept a pre-filled <code>link</code> parameter (not pre-filled text like WhatsApp's <code>?text=...</code>). Users can still type a personal note inside the Messenger Send dialog before pressing Send.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>What happens if a user opens Taskora from a mobile browser or blocks popups?</summary>
+        <div class="faq-body">
+          Taskora includes automatic fallbacks: mobile browsers first attempt to open the native Messenger app (<code>fb-messenger://</code>), desktop browsers open the official Facebook Send Dialog, and if either fails, the referral link is automatically copied to the clipboard and <code>https://www.messenger.com/</code> is opened.
+        </div>
+      </details>
+    </section>
+
+    <footer class="footer">
+      Taskora Platform Documentation • Facebook Messenger Referral Integration Guide
+    </footer>
+
+  </main>
+
+  <script>
+    function copyText(elementId, button) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      const text = el.innerText.trim();
+      navigator.clipboard.writeText(text).then(() => {
+        const original = button.textContent;
+        button.textContent = 'Copied!';
+        button.classList.add('copied');
+        setTimeout(() => {
+          button.textContent = original;
+          button.classList.remove('copied');
+        }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>

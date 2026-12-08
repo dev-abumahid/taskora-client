@@ -1,0 +1,25 @@
+import 'package:service_marketplace_au_frontend/app/constants/app_constants.dart';
+
+class GetAllSupportTicketsRequestModel {
+  final int page;
+  final int limit;
+  final String sortBy;
+  final String order;
+  final String? search;
+
+  const GetAllSupportTicketsRequestModel({
+    this.page = 1,
+    this.limit = AppConstants.defaultLimitSize,
+    this.sortBy = 'createdAt',
+    this.order = 'DESC',
+    this.search,
+  });
+
+  Map<String, dynamic> toQueryParameterJson() => {
+    'page': page,
+    'limit': limit,
+    'sortBy': sortBy,
+    'order': order,
+    if (search != null && search!.isNotEmpty) 'search': search,
+  };
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "question": "How do I book a service?",
+    "answer": "Select the service, choose a provider, pick a time, and submit your request. You'll receive a confirmation once the provider accepts."
+  },
+  {
+    "question": "Can I cancel a booking?",
+    "answer": "Yes. You can cancel a booking from your dashboard before the provider starts work. Cancellation policies may vary depending on timing."
+  },
+  {
+    "question": "How do I change the time or details of a booking?",
+    "answer": "Go to your active bookings, select the task, and tap \"Edit\". Both parties must agree on any changes."
+  },
+  {
+    "question": "When am I charged?",
+    "answer": "Payment is collected when you accept a bid. Funds are held securely until the job is marked complete."
+  },
+  {
+    "question": "How do refunds work?",
+    "answer": "If a task is cancelled before work begins, a full refund is issued. Partial refunds may apply for work already completed."
+  },
+  {
+    "question": "What happens if the provider doesn't show up?",
+    "answer": "Report the issue via your dashboard. Our support team will review the case and issue a refund if appropriate."
+  },
+  {
+    "question": "How do I leave a review?",
+    "answer": "After a task is marked complete, you will receive a prompt to rate and review your provider."
+  },
+  {
+    "question": "Is my payment information secure?",
+    "answer": "Yes. All payments are processed through a secure, encrypted payment gateway. We never store your full card details on our servers."
+  },
+  {
+    "question": "How are providers verified?",
+    "answer": "All providers go through an identity verification process including ID check, ABN verification, and optional police check before they can offer services."
+  },
+  {
+    "question": "Can I hire a provider directly without posting a task?",
+    "answer": "Yes. Browse the provider directory, view their profile and ratings, and send a booking request directly from their profile page."
+  }
+]
