@@ -1,6 +1,8 @@
 import type { RouteHandle } from "@/components/shared/dashboard-breadcrumb";
-import ProviderMyBidsPage from "@/dashboard/provider/provider-bids";
+import ProviderMyBidPage from "@/dashboard/provider/provider-my-bid";
 import ProviderFeedPage from "@/dashboard/provider/provider-feed";
+import ProviderBookingsPage from "@/dashboard/provider/provider-bookings";
+import ProviderMyServicePage from "@/dashboard/provider/provider-my-service";
 import ProviderOverviewPage from "@/dashboard/provider/provider-overview";
 import DashboardLayout from "@/layouts/dashboard-layout";
 import MainLayout from "@/layouts/main-layout";
@@ -134,7 +136,17 @@ export const mainRouter = createBrowserRouter([
           {
             path: "bid",
             handle: { title: "My Bids" } satisfies RouteHandle,
-            element: <ProviderMyBidsPage />,
+            element: <ProviderMyBidPage />,
+          },
+          {
+            path: "booking",
+            handle: { title: "Bookings" } satisfies RouteHandle,
+            element: <ProviderBookingsPage />,
+          },
+          {
+            path: "service",
+            handle: { title: "My Services" } satisfies RouteHandle,
+            element: <ProviderMyServicePage />,
           },
         ],
       },

@@ -36,8 +36,27 @@ function matchesPath(pathname: string, url: string) {
   return pathname === url || pathname.startsWith(`${url}/`);
 }
 
+/**
+ * URL of the one item to highlight: the longest URL matching the current
+ * path. Without this, a parent route such as "/dashboard/provider"
+ * (Overview) would also match every page nested under it.
+ */
+function findActiveUrl(pathname: string, items: NavItem[]) {
+  const urls = items.flatMap((item) => [
+    item.url,
+    ...(item.items?.map((sub) => sub.url) ?? []),
+  ]);
+  return urls
+    .filter((url) => matchesPath(pathname, url))
+    .reduce<string | null>(
+      (best, url) => (!best || url.length > best.length ? url : best),
+      null,
+    );
+}
+
 export function NavMain({ items }: { items: NavItem[] }) {
   const { pathname } = useLocation();
+  const activeUrl = findActiveUrl(pathname, items);
 
   return (
     <SidebarGroup>
@@ -49,7 +68,7 @@ export function NavMain({ items }: { items: NavItem[] }) {
                 <SidebarMenuButton
                   asChild
                   tooltip={item.title}
-                  isActive={matchesPath(pathname, item.url)}
+                  isActive={item.url === activeUrl}
                   className={menuButtonClass}
                 >
                   <Link to={item.url}>
@@ -61,8 +80,8 @@ export function NavMain({ items }: { items: NavItem[] }) {
             );
           }
 
-          const isGroupActive = item.items.some((sub) =>
-            matchesPath(pathname, sub.url),
+          const isGroupActive = item.items.some(
+            (sub) => sub.url === activeUrl,
           );
 
           return (
@@ -90,7 +109,7 @@ export function NavMain({ items }: { items: NavItem[] }) {
                       <SidebarMenuSubItem key={subItem.title}>
                         <SidebarMenuSubButton
                           asChild
-                          isActive={matchesPath(pathname, subItem.url)}
+                          isActive={subItem.url === activeUrl}
                           className="text-muted-foreground hover:bg-muted hover:text-foreground data-active:bg-transparent data-active:font-medium data-active:text-primary"
                         >
                           <Link to={subItem.url}>

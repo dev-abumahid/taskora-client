@@ -1,1 +1,0 @@
-Inspect my : `src/components/shared/nav-bar/nav-bar-actions.tsx` fix the visibility issu for the signup button color

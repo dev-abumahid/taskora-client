@@ -17,6 +17,7 @@ import {
   Hammer,
   HandCoins,
   Heart,
+  LayoutPanelLeft,
   LogOut,
   Mail,
   Newspaper,
@@ -84,6 +85,11 @@ const data = {
     },
   ],
   provider: [
+    {
+      title: "Overview",
+      url: "/dashboard/provider",
+      icon: <LayoutPanelLeft />,
+    },
     {
       title: "Feed",
       url: "/dashboard/provider/feed",

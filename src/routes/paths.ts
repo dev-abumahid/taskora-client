@@ -16,6 +16,8 @@ export const PATHS = {
   /** Where Supabase sends the browser back after Google sign-in. */
   authCallback: "/auth/callback",
   providerHome: "/dashboard/provider",
+  providerBookingDetails: (bookingId: string) =>
+    `/dashboard/provider/booking/${bookingId}`,
   seekerHome: "/seeker",
   adminHome: "/admin",
   blog: "/blog",

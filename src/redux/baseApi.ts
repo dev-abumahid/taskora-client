@@ -75,6 +75,10 @@ export const baseApi = createApi({
     "REFERRAL_PROGRAM",
     "SUPPORT_TICKET",
     "ME",
+    "PROVIDER_FEED",
+    "BID",
+    "BOOKING",
+    "MY_SERVICE",
   ],
   endpoints: () => ({}),
 });

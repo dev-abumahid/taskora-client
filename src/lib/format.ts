@@ -49,3 +49,12 @@ export function formatDate(value: string | Date) {
     year: "numeric",
   }).format(new Date(value));
 }
+
+/** "single_task" → "Single Task". */
+export function formatSnakeCase(value: string | null | undefined) {
+  return (value ?? "")
+    .split("_")
+    .filter(Boolean)
+    .map((word) => word[0].toUpperCase() + word.slice(1).toLowerCase())
+    .join(" ");
+}
