@@ -1,13 +1,13 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/inter";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-heading: var(--font-sans);
-    --font-sans: 'Inter Variable', sans-serif;
+    /* Font utilities: `font-sans` (body, default) and `font-heading`. */
+    --font-sans: var(--body-font);
+    --font-heading: var(--heading-font);
     --color-sidebar-ring: var(--sidebar-ring);
     --color-brand-orange: var(--brand-orange);
     --color-brand-orange-foreground: var(--brand-orange-foreground);
@@ -71,6 +71,10 @@
  * from the same brand blue (#025FE0) and orange (#EB9229).
  */
 :root {
+    /* Typography: change a family here and it updates everywhere.
+       Loaded from Google Fonts in index.html. */
+    --heading-font: "Poppins", ui-sans-serif, system-ui, sans-serif;
+    --body-font: "Roboto", ui-sans-serif, system-ui, sans-serif;
     --background: #f8f9fb; /* AppColors.background */
     --foreground: #111827; /* textPrimary */
     --card: #ffffff; /* surface */
@@ -191,5 +195,11 @@
     }
   html {
     @apply font-sans;
+    }
+  /* Poppins for headings and action text (buttons and button-styled links). */
+  h1, h2, h3, h4, h5, h6,
+  button,
+  [data-slot="button"] {
+    @apply font-heading;
     }
 }
