@@ -18,7 +18,6 @@ export function ServiceCard({ service }: ServiceCardProps) {
   return (
     <article className="relative flex flex-col gap-4 rounded-xl border bg-card p-4 shadow-sm sm:p-5">
       <JobSummary
-        jobId={service.id}
         title={service.title}
         status={service.status}
         date={service.createdAt}
