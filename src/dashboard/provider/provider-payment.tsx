@@ -4,7 +4,6 @@ import {
   PAYMENT_STATUSES,
   PAYMENT_TABS,
 } from "@/components/provider-payments/payment-tabs";
-import { RequireAuth } from "@/components/shared/require-auth";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useTabParam } from "@/hooks/use-tab-param";
 
@@ -43,9 +42,5 @@ function ProviderPayments() {
 
 /** Earnings summary and the provider's payments: Paid / Pending / Refunded. */
 export default function ProviderPaymentPage() {
-  return (
-    <RequireAuth>
-      <ProviderPayments />
-    </RequireAuth>
-  );
+  return <ProviderPayments />;
 }

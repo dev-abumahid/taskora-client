@@ -19,7 +19,7 @@ export function RoleSelector({ value, onChange }: RoleSelectorProps) {
     <div
       role="radiogroup"
       aria-label="Account type"
-      className="grid grid-cols-2 gap-1 rounded-2xl bg-primary p-1 shadow-md shadow-primary/20"
+      className="grid grid-cols-2 gap-1 rounded-xl bg-primary p-1 shadow-md shadow-primary/20 w-3xs mx-auto" 
     >
       {ROLES.map((role) => {
         const selected = role.value === value;

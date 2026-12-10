@@ -9,9 +9,11 @@ import ProviderNotificationPage from "@/dashboard/provider/provider-notification
 import ProviderOverviewPage from "@/dashboard/provider/provider-overview";
 import ProviderPaymentPage from "@/dashboard/provider/provider-payment";
 import ProviderReferralsPage from "@/dashboard/provider/provider-referrals";
+import ProviderReportPage from "@/dashboard/provider/provider-report";
 import ProviderSettingsPage from "@/dashboard/provider/provider-settings";
 import ProviderWalletPage from "@/dashboard/provider/provider-wallet";
 import ProviderWalletTransactionsPage from "@/dashboard/provider/provider-wallet-transactions";
+import SeekerOverViewPage from "@/dashboard/seeker/seeker-overview";
 import DashboardLayout from "@/layouts/dashboard-layout";
 import MainLayout from "@/layouts/main-layout";
 import AboutUsPage from "@/pages/about-us";
@@ -35,7 +37,7 @@ import TermsOfServicePage from "@/pages/terms-service";
 import TrustSafetyPage from "@/pages/trust-safety";
 import { createBrowserRouter } from "react-router";
 import ErrorPage from "../pages/error-page";
-import ProviderReportPage from "@/dashboard/provider/provider-report";
+import { RouteGuard } from "./route-guard";
 
 export const mainRouter = createBrowserRouter([
   {
@@ -126,11 +128,16 @@ export const mainRouter = createBrowserRouter([
   },
   {
     path: "/dashboard",
-    element: <DashboardLayout />,
+    element: (
+      <RouteGuard>
+        <DashboardLayout />
+      </RouteGuard>
+    ),
     errorElement: <ErrorPage />,
     children: [
       {
         path: "provider",
+        element: <RouteGuard allowedRoles={["provider"]} />,
         handle: { title: "Dashboard" } satisfies RouteHandle,
         children: [
           {
@@ -209,6 +216,17 @@ export const mainRouter = createBrowserRouter([
                 element: <ProviderChatPage />,
               },
             ],
+          },
+        ],
+      },
+      {
+        path: "seeker",
+        element: <RouteGuard allowedRoles={["seeker"]} />,
+        handle: { title: "Dashboard" } satisfies RouteHandle,
+        children: [
+          {
+            index: true,
+            element: <SeekerOverViewPage />,
           },
         ],
       },

@@ -5,7 +5,6 @@ import { PasswordTab } from "@/components/provider-settings/password-tab";
 import { ProfileTab } from "@/components/provider-settings/profile-tab";
 import { ProtectedTabGuard } from "@/components/provider-settings/settings-card";
 import { VerificationTab } from "@/components/provider-settings/verification-tab";
-import { RequireAuth } from "@/components/shared/require-auth";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useGetProviderCompletenessQuery } from "@/redux/apis/provider-settings.api";
 import { useSearchParams } from "react-router";
@@ -104,9 +103,5 @@ function ProviderSettingsContent() {
 
 /** Provider Account Settings page, ported from old_flutter account_setting_provider_page.dart with 2-column tabs. */
 export default function ProviderSettingsPage() {
-  return (
-    <RequireAuth>
-      <ProviderSettingsContent />
-    </RequireAuth>
-  );
+  return <ProviderSettingsContent />;
 }

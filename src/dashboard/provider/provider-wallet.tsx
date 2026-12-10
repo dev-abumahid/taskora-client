@@ -1,7 +1,6 @@
 import { WalletSummaryCards } from "@/components/provider-wallet/wallet-summary-cards";
 import { WithdrawFundsModal } from "@/components/provider-wallet/withdraw-funds-modal";
 import { WithdrawalHistoryTable } from "@/components/provider-wallet/withdrawal-history-table";
-import { RequireAuth } from "@/components/shared/require-auth";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -135,9 +134,5 @@ function ProviderWalletContent() {
 
 /** Provider Wallet & Withdrawals page, ported from old_flutter provider_withdrawal_wallet_web_page.dart. */
 export default function ProviderWalletPage() {
-  return (
-    <RequireAuth>
-      <ProviderWalletContent />
-    </RequireAuth>
-  );
+  return <ProviderWalletContent />;
 }

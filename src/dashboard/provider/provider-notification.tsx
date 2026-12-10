@@ -1,6 +1,5 @@
 import { MarkAllReadButton } from "@/components/notifications/mark-all-read-button";
 import { NotificationList } from "@/components/notifications/notification-list";
-import { RequireAuth } from "@/components/shared/require-auth";
 import { useGetNotificationUnreadCountQuery } from "@/redux/apis/notification.api";
 
 function ProviderNotifications() {
@@ -26,9 +25,5 @@ function ProviderNotifications() {
 
 /** The provider's notifications; tapping one marks it read. */
 export default function ProviderNotificationPage() {
-  return (
-    <RequireAuth>
-      <ProviderNotifications />
-    </RequireAuth>
-  );
+  return <ProviderNotifications />;
 }

@@ -4,7 +4,6 @@ import { ChatEmptyState } from "@/components/chat/chat-empty-state";
 import { kindFromSegment } from "@/components/chat/chat-kinds";
 import { useChatSocket } from "@/components/chat/use-chat-socket";
 import { QueryState } from "@/components/shared/query-state";
-import { RequireAuth } from "@/components/shared/require-auth";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useGetProfileCompletenessQuery } from "@/redux/apis/provider.api";
 import type { T_chat_ref } from "@/types/chat";
@@ -90,9 +89,5 @@ function ProfileGate() {
 
 /** Direct messages, warning threads and support tickets, live over Socket.IO. */
 export default function ProviderChatPage() {
-  return (
-    <RequireAuth>
-      <ProfileGate />
-    </RequireAuth>
-  );
+  return <ProfileGate />;
 }

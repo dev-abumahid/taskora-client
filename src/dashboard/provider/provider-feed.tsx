@@ -1,7 +1,6 @@
 import { FeedFilterBar } from "@/components/provider-feed/feed-filter-bar";
 import { FeedList } from "@/components/provider-feed/feed-list";
 import { useFeedFilters } from "@/components/provider-feed/use-feed-filters";
-import { RequireAuth } from "@/components/shared/require-auth";
 
 function ProviderFeed() {
   const { query, setQuery, clearAll } = useFeedFilters();
@@ -17,9 +16,5 @@ function ProviderFeed() {
 
 /** Service Feed: open jobs a provider can bid on (needs a signed-in user). */
 export default function ProviderFeedPage() {
-  return (
-    <RequireAuth>
-      <ProviderFeed />
-    </RequireAuth>
-  );
+  return <ProviderFeed />;
 }

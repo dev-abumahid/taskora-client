@@ -2,7 +2,6 @@ import { DetailsBackButton } from "@/components/provider-feed-details/details-ba
 import { FeedDetailsContent } from "@/components/provider-feed-details/feed-details-content";
 import { FeedDetailsSkeleton } from "@/components/provider-feed-details/feed-details-skeleton";
 import { QueryState } from "@/components/shared/query-state";
-import { RequireAuth } from "@/components/shared/require-auth";
 import { useGetJobDetailQuery } from "@/redux/apis/provider.api";
 import { skipToken } from "@reduxjs/toolkit/query";
 import { useParams } from "react-router";
@@ -38,9 +37,5 @@ function ProviderFeedDetails() {
 
 /** One feed job, with the form to bid on it (or the provider's bid status). */
 export default function ProviderFeedDetailsPage() {
-  return (
-    <RequireAuth>
-      <ProviderFeedDetails />
-    </RequireAuth>
-  );
+  return <ProviderFeedDetails />;
 }

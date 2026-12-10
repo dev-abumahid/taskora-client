@@ -30,7 +30,7 @@ export const PATHS = {
     `/dashboard/provider/message/${segment ? `${segment}/` : ""}${id}`,
   providerBookingDetails: (bookingId: string) =>
     `/dashboard/provider/booking/${bookingId}`,
-  seekerHome: "/seeker",
+  seekerHome: "/dashboard/seeker",
   adminHome: "/admin",
   blog: "/blog",
   blogArticle: (articleId: string) => `/blog/${articleId}`,

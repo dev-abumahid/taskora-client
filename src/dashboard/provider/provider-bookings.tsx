@@ -4,7 +4,6 @@ import {
   isBookingTab,
   type BookingTab,
 } from "@/components/provider-bookings/booking-tabs-config";
-import { RequireAuth } from "@/components/shared/require-auth";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useSearchParams } from "react-router";
 
@@ -43,9 +42,5 @@ function ProviderBookings() {
 
 /** The provider's bookings: All / Pending / Processed (Flutter web layout). */
 export default function ProviderBookingsPage() {
-  return (
-    <RequireAuth>
-      <ProviderBookings />
-    </RequireAuth>
-  );
+  return <ProviderBookings />;
 }

@@ -3,7 +3,6 @@ import { FeedFilterBar } from "@/components/provider-feed/feed-filter-bar";
 import { useFeedFilters } from "@/components/provider-feed/use-feed-filters";
 import { ServiceList } from "@/components/provider-services/service-list";
 import { SERVICE_TABS } from "@/components/provider-services/service-tabs";
-import { RequireAuth } from "@/components/shared/require-auth";
 import { useTabParam } from "@/hooks/use-tab-param";
 import { useGetMyServiceCountsQuery } from "@/redux/apis/provider.api";
 
@@ -38,9 +37,5 @@ function ProviderMyServices() {
 
 /** Jobs the provider was hired for: To Do / In Progress / Completed / Cancelled. */
 export default function ProviderMyServicePage() {
-  return (
-    <RequireAuth>
-      <ProviderMyServices />
-    </RequireAuth>
-  );
+  return <ProviderMyServices />;
 }

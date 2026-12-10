@@ -10,6 +10,7 @@ import {
   SidebarRail,
 } from "@/components/ui/sidebar";
 import { useLogout } from "@/hooks/use-logout";
+import { useAppSelector } from "@/redux/hooks";
 import {
   Bell,
   ClipboardPen,
@@ -33,6 +34,11 @@ import { Link } from "react-router";
 // This is sample data.
 const data = {
   seeker: [
+    {
+      title: "Overview",
+      url: "/dashboard/seeker",
+      icon: <LayoutPanelLeft />,
+    },
     {
       title: "Requested Services",
       url: "/dashboard/seeker/requested-service",
@@ -160,7 +166,7 @@ const data = {
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const { signOut, isLoading } = useLogout();
-
+  const { role } = useAppSelector((state) => state.auth);
   return (
     <Sidebar collapsible="icon" {...props}>
       <SidebarHeader>
@@ -178,7 +184,15 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         </Link>
       </SidebarHeader>
       <SidebarContent>
-        <NavMain items={data.provider} />
+        <NavMain
+          items={
+            role == "provider"
+              ? data?.provider
+              : role == "seeker"
+                ? data?.seeker
+                : []
+          }
+        />
       </SidebarContent>
       <SidebarFooter>
         <SidebarMenuButton

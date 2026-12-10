@@ -3,7 +3,6 @@ import { OverviewKpiCards } from "@/components/provider-overview/overview-kpi-ca
 import { ProfileCompletenessBanner } from "@/components/provider-overview/profile-completeness-banner";
 import { RecentBookingsCard } from "@/components/provider-overview/recent-bookings-card";
 import { RecentFeedCard } from "@/components/provider-overview/recent-feed-card";
-import { RequireAuth } from "@/components/shared/require-auth";
 import { Button } from "@/components/ui/button";
 import { useGetMyBidCountsQuery } from "@/redux/apis/bid.api";
 import { useGetMyBookingsInfiniteQuery } from "@/redux/apis/booking.api";
@@ -97,9 +96,5 @@ function ProviderOverviewContent() {
 
 /** Provider dashboard overview aggregating live earnings, wallet, services, bids, bookings, and feed jobs. */
 export default function ProviderOverviewPage() {
-  return (
-    <RequireAuth>
-      <ProviderOverviewContent />
-    </RequireAuth>
-  );
+  return <ProviderOverviewContent />;
 }

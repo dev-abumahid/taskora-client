@@ -1,7 +1,6 @@
 import { DUMMY_PROVIDER_REPORTS } from "@/components/provider-reports/report-constants";
 import { ReportTable } from "@/components/provider-reports/report-table";
 import { SubmitReportModal } from "@/components/provider-reports/submit-report-modal";
-import { RequireAuth } from "@/components/shared/require-auth";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, Flag, X } from "lucide-react";
 import { useState } from "react";
@@ -56,9 +55,5 @@ function ProviderReportContent() {
 
 /** Provider Reports page with dummy history table and Submit Report modal from old_flutter report_page.dart. */
 export default function ProviderReportPage() {
-  return (
-    <RequireAuth>
-      <ProviderReportContent />
-    </RequireAuth>
-  );
+  return <ProviderReportContent />;
 }
