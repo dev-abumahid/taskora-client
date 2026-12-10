@@ -8,6 +8,9 @@ import ProviderMyServicePage from "@/dashboard/provider/provider-my-service";
 import ProviderNotificationPage from "@/dashboard/provider/provider-notification";
 import ProviderOverviewPage from "@/dashboard/provider/provider-overview";
 import ProviderPaymentPage from "@/dashboard/provider/provider-payment";
+import ProviderReferralsPage from "@/dashboard/provider/provider-referrals";
+import ProviderWalletTransactionsPage from "@/dashboard/provider/provider-wallet-transactions";
+import ProviderWalletPage from "@/dashboard/provider/provider-wallet";
 import DashboardLayout from "@/layouts/dashboard-layout";
 import MainLayout from "@/layouts/main-layout";
 import AboutUsPage from "@/pages/about-us";
@@ -166,6 +169,21 @@ export const mainRouter = createBrowserRouter([
             path: "payment",
             handle: { title: "Payments" } satisfies RouteHandle,
             element: <ProviderPaymentPage />,
+          },
+          {
+            path: "referral",
+            handle: { title: "My Referrals" } satisfies RouteHandle,
+            element: <ProviderReferralsPage />,
+          },
+          {
+            path: "referral/transactions",
+            handle: { title: "Transactions" } satisfies RouteHandle,
+            element: <ProviderWalletTransactionsPage />,
+          },
+          {
+            path: "wallet",
+            handle: { title: "My Wallet" } satisfies RouteHandle,
+            element: <ProviderWalletPage />,
           },
           {
             path: "message",

@@ -18,6 +18,8 @@ export const PATHS = {
   authCallback: "/auth/callback",
   providerHome: "/dashboard/provider",
   providerChat: "/dashboard/provider/message",
+  providerReferrals: "/dashboard/provider/referral",
+  providerWalletTransactions: "/dashboard/provider/referral/transactions",
   /** Notifications page of any dashboard role. */
   roleNotifications: (role: string) => `/dashboard/${role}/notification`,
   /** Messages page of any dashboard role, optionally one conversation. */

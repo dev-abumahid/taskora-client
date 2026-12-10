@@ -3,14 +3,18 @@ import { PATHS } from "@/routes/paths";
 import { ArrowLeft } from "lucide-react";
 import { useNavigate } from "react-router";
 
-/** Back to the previous page, or to the feed when opened directly. */
-export function DetailsBackButton() {
+/** Back to the previous page, or to `fallback` (the feed) when opened directly. */
+export function DetailsBackButton({
+  fallback = PATHS.providerFeed,
+}: {
+  fallback?: string;
+}) {
   const navigate = useNavigate();
 
   const goBack = () => {
     const historyIndex = (window.history.state as { idx?: number } | null)?.idx;
     if (historyIndex) navigate(-1);
-    else navigate(PATHS.providerFeed);
+    else navigate(fallback);
   };
 
   return (

@@ -16,6 +16,9 @@
     --color-warning: var(--warning);
     --color-warning-foreground: var(--warning-foreground);
     --color-info: var(--info);
+    --color-reward: var(--reward);
+    --color-gold: var(--gold);
+    --color-sky: var(--sky);
     --color-info-foreground: var(--info-foreground);
     --color-star: var(--star);
     --color-heading: var(--heading);
@@ -101,6 +104,9 @@
     --warning: #f59e0b;
     --warning-foreground: #1f1300;
     --info: #3366cc;
+    --reward: #8e24aa; /* rewards purple (wallet pages) */
+    --gold: #ca8a04; /* reserved balance */
+    --sky: #0284c7; /* withdrawn total */
     --info-foreground: #ffffff;
     --star: #f4a623; /* starFilled */
     --heading: #36447b; /* subText */
@@ -160,6 +166,9 @@
     --warning: #fbbf24;
     --warning-foreground: #1f1300;
     --info: #6b93e6;
+    --reward: #c77dde;
+    --gold: #eab308;
+    --sky: #38bdf8;
     --info-foreground: #0b1220;
     --star: #f6b84b;
     --heading: #c7d0f0;

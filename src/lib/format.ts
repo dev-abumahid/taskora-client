@@ -58,3 +58,18 @@ export function formatSnakeCase(value: string | null | undefined) {
     .map((word) => word[0].toUpperCase() + word.slice(1).toLowerCase())
     .join(" ");
 }
+
+/** Currency with cents, e.g. "$12.50". */
+export function formatMoney(amount: number, currency = "AUD") {
+  try {
+    return new Intl.NumberFormat("en-AU", {
+      style: "currency",
+      currency,
+    }).format(amount);
+  } catch {
+    return new Intl.NumberFormat("en-AU", {
+      style: "currency",
+      currency: "AUD",
+    }).format(amount);
+  }
+}

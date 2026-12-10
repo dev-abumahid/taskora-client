@@ -82,6 +82,8 @@ export const baseApi = createApi({
     "CHAT",
     "NOTIFICATION",
     "PAYMENT",
+    "WALLET",
+    "REFERRAL",
   ],
   endpoints: () => ({}),
 });
