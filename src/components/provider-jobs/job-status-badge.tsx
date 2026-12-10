@@ -23,6 +23,8 @@ const STATUS_STYLES: Record<string, { label: string; className: string }> = {
   in_progress: { label: "In Progress", className: ACTIVE },
   inprogress: { label: "In Progress", className: ACTIVE },
   pending: { label: "Pending", className: ACTIVE },
+  not_paid: { label: "Not Paid", className: WAITING },
+  succeeded: { label: "Succeeded", className: DONE },
   paid: { label: "Paid", className: "border-primary bg-accent text-primary" },
   refunded: { label: "Refunded", className: STOPPED },
   completed: { label: "Completed", className: DONE },

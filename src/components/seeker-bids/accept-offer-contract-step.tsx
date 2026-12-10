@@ -14,7 +14,7 @@ import {
   useCreateJobContractMutation,
   useSelectBidMutation,
 } from "@/redux/apis/seeker.api";
-import type { T_job_bid, T_payment_frequency } from "@/types/seeker";
+import type { T_payment_frequency } from "@/types/seeker";
 import { Controller, useForm } from "react-hook-form";
 import { calculateContractInstallment } from "./bid-helpers";
 
@@ -28,15 +28,26 @@ type ContractFormValues = {
 };
 
 type AcceptOfferContractStepProps = {
-  bid: T_job_bid;
+  jobId: string;
+  /** The accepted offer, split into installments for the deposit. */
+  offerPrice: number;
+  /** e.g. "3_months" or "3 months". */
+  serviceDuration?: string;
+  /** Selected first when given; leave out once a bid is already selected. */
+  bidId?: string;
   onBack: () => void;
+  backLabel?: string;
   onSuccess: (depositAmount: number) => void;
 };
 
 /** Long-term contract terms form (AcceptBidOfferContractDialog in Flutter). */
 export function AcceptOfferContractStep({
-  bid,
+  jobId,
+  offerPrice,
+  serviceDuration,
+  bidId,
   onBack,
+  backLabel = "Back",
   onSuccess,
 }: AcceptOfferContractStepProps) {
   const [selectBid, { isLoading: isSelecting }] = useSelectBidMutation();
@@ -67,15 +78,17 @@ export function AcceptOfferContractStep({
   const onSubmit = async (values: ContractFormValues) => {
     if (!values.paymentFrequency || !values.earlyTermination) return;
 
-    try {
-      await selectBid({ jobId: bid.job.id, bidId: bid.id }).unwrap();
-    } catch (err) {
-      const msg = getApiErrorMessage(
-        err as Parameters<typeof getApiErrorMessage>[0],
-        "",
-      );
-      if (!msg.toLowerCase().includes("already been selected")) {
-        return;
+    if (bidId) {
+      try {
+        await selectBid({ jobId, bidId }).unwrap();
+      } catch (err) {
+        const msg = getApiErrorMessage(
+          err as Parameters<typeof getApiErrorMessage>[0],
+          "",
+        );
+        if (!msg.toLowerCase().includes("already been selected")) {
+          return;
+        }
       }
     }
 
@@ -83,7 +96,7 @@ export function AcceptOfferContractStep({
 
     try {
       await createContract({
-        jobId: bid.job.id,
+        jobId,
         depositAmount,
         paymentFrequency: values.paymentFrequency,
         earlyTermination: values.earlyTermination === "yes",
@@ -130,8 +143,8 @@ export function AcceptOfferContractStep({
               onValueChange={(value: T_payment_frequency) => {
                 field.onChange(value);
                 const installment = calculateContractInstallment(
-                  bid.offerPrice,
-                  bid.job.serviceDuration,
+                  offerPrice,
+                  serviceDuration,
                   value,
                 );
                 setValue("depositAmount", installment.toFixed(2), {
@@ -231,7 +244,7 @@ export function AcceptOfferContractStep({
           onClick={onBack}
           disabled={isSubmitting}
         >
-          Back
+          {backLabel}
         </Button>
         <Button type="submit" disabled={isSubmitting}>
           {isSubmitting ? "Generating..." : "Generate Contract"}

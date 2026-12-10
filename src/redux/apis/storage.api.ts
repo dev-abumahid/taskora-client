@@ -78,7 +78,34 @@ const storageApi = baseApi.injectEndpoints({
       ) => response.data?.readUrl ?? response.readUrl ?? blobUrl,
       keepUnusedDataFor: 600,
     }),
+
+    /** Read URLs for several private blobs at once, in the same order. */
+    getReadUrls: builder.query<string[], string[]>({
+      async queryFn(blobUrls, _api, _extra, baseQuery) {
+        const results = await Promise.all(
+          blobUrls.map((blobUrl) =>
+            baseQuery({
+              url: "/storage/read-url",
+              method: "GET",
+              params: { blobUrl },
+            }),
+          ),
+        );
+        const urls = results.map((result, index) => {
+          const body = result.data as
+            | { data?: { readUrl?: string }; readUrl?: string }
+            | undefined;
+          return body?.data?.readUrl ?? body?.readUrl ?? blobUrls[index];
+        });
+        return { data: urls };
+      },
+      keepUnusedDataFor: 600,
+    }),
   }),
 });
 
-export const { useUploadFilesMutation, useGetReadUrlQuery } = storageApi;
+export const {
+  useUploadFilesMutation,
+  useGetReadUrlQuery,
+  useGetReadUrlsQuery,
+} = storageApi;

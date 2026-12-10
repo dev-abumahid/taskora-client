@@ -223,6 +223,8 @@ export type T_service_detail = {
   selectedProviderInfo?: T_selected_provider | null;
   paymentStatus?: string | null;
   refundReason?: string | null;
+  /** Set once a refund has been issued for the service. */
+  refund?: T_job_refund | null;
   currency: string;
 };
 
@@ -273,4 +275,66 @@ export type T_contract_pdf = {
   filename: string;
   mimeType: string;
   pdfBase64: string;
+};
+
+/** A refund issued for a service (part of GET /jobs/{id}). */
+export type T_job_refund = {
+  status: string;
+  amount: number;
+  reason: string;
+  comment?: string | null;
+  /** Blob URLs; read them through /storage/read-url. */
+  attachments?: string[] | null;
+};
+
+/** Payment tabs, as sent in the paymentStatus query param. */
+export type T_payment_tab = "all" | "due" | "paid" | "refunded";
+
+/** GET /jobs/my-request-payments/counts response data. */
+export type T_payment_counts = Record<T_payment_tab, number>;
+
+/** One of the seeker's services with its payment (GET /jobs/my-request-payments). */
+export type T_payment_service = {
+  id: string;
+  jobRef?: string;
+  title: string;
+  description?: string;
+  locationText?: string;
+  budgetPrice?: number;
+  acceptedOfferPrice?: number | null;
+  topBidPrice?: number | null;
+  currency?: string | null;
+  status: string;
+  /** pending, succeeded, refunded, … or null when nothing is due yet. */
+  paymentStatus?: string | null;
+  invoiceUrl?: string | null;
+  category?: { id: string; name: string } | null;
+  selectedProviderInfo?: T_selected_provider | null;
+  /** e.g. "3 months". */
+  duration?: string;
+  createdAt?: string;
+  isLongTerm?: boolean;
+  hasContract?: boolean;
+  bidCount?: number;
+};
+
+/** GET /jobs/my-request-payments response data. */
+export type T_payment_services_page = {
+  items: T_payment_service[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+};
+
+/** GET /jobs/{id}/contract response data. */
+export type T_job_contract = {
+  id: string;
+  jobId: string;
+  depositAmount: number;
+  paymentFrequency: string;
+  earlyTermination: boolean;
+  confidentialityClause: boolean;
+  additionalClause?: string | null;
+  createdAt?: string;
 };

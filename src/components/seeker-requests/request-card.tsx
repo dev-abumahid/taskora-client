@@ -1,6 +1,7 @@
 import { JobSummary } from "@/components/provider-jobs/job-summary";
 import type { T_requested_service } from "@/types/seeker";
 import { RequestBiddingSection } from "./request-bidding-section";
+import { LeaveReviewDialog } from "./leave-review-dialog";
 import { RequestProviderSection } from "./request-provider-section";
 
 type RequestCardProps = {
@@ -25,10 +26,15 @@ export function RequestCard({ service }: RequestCardProps) {
         description={service.description}
       />
       {service.selectedProviderInfo && (
-        <RequestProviderSection
-          provider={service.selectedProviderInfo}
-          service={service}
-        />
+        <RequestProviderSection provider={service.selectedProviderInfo}>
+          {service.status === "completed" && !service.hasReviewed && (
+            <LeaveReviewDialog
+              jobId={service.id}
+              providerName={service.selectedProviderInfo.businessName || "N/A"}
+              serviceName={service.title}
+            />
+          )}
+        </RequestProviderSection>
       )}
       {service.status.toLowerCase() === "bidding" && (
         <RequestBiddingSection service={service} />

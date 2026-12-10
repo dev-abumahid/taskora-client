@@ -6,9 +6,13 @@ import type {
   T_cashback_quote,
   T_contract_pdf,
   T_job_bids_page,
+  T_job_contract,
   T_job_review,
   T_payment_checkout_body,
   T_payment_checkout_data,
+  T_payment_counts,
+  T_payment_services_page,
+  T_payment_tab,
   T_refund_request,
   T_request_counts,
   T_requested_services_page,
@@ -245,6 +249,51 @@ const seekerApi = baseApi.injectEndpoints({
             : {},
       }),
     }),
+
+    /** The seeker's services with their payment, by payment tab; next page on scroll. */
+    getMyPayments: builder.infiniteQuery<
+      ApiResponse<T_payment_services_page>,
+      T_payment_tab,
+      number
+    >({
+      infiniteQueryOptions: {
+        initialPageParam: 1,
+        getNextPageParam: ({ data }) =>
+          data.items.length > 0 && data.page < data.totalPages
+            ? data.page + 1
+            : undefined,
+      },
+      query: ({ queryArg: paymentStatus, pageParam }) => ({
+        url: "/jobs/my-request-payments",
+        method: "GET",
+        params: {
+          page: pageParam,
+          limit: FEED_PAGE_SIZE,
+          sortBy: "createdAt",
+          order: "DESC",
+          paymentStatus,
+        },
+      }),
+      providesTags: ["MY_REQUEST"],
+    }),
+
+    /** Number of payments in each tab. */
+    getMyPaymentCounts: builder.query<ApiResponse<T_payment_counts>, void>({
+      query: () => ({
+        url: "/jobs/my-request-payments/counts",
+        method: "GET",
+      }),
+      providesTags: ["MY_REQUEST"],
+    }),
+
+    /** A long-term job's contract, for its deposit (GET /jobs/{id}/contract). */
+    getJobContract: builder.query<ApiResponse<T_job_contract>, string>({
+      query: (jobId) => ({
+        url: `/jobs/${encodeURIComponent(jobId)}/contract`,
+        method: "GET",
+      }),
+      providesTags: (_result, _error, jobId) => [{ type: "JOB", id: jobId }],
+    }),
   }),
 });
 
@@ -266,4 +315,7 @@ export const {
   useGetCashbackQuoteQuery,
   useCreateJobContractMutation,
   useCreatePaymentCheckoutMutation,
+  useGetMyPaymentsInfiniteQuery,
+  useGetMyPaymentCountsQuery,
+  useLazyGetJobContractQuery,
 } = seekerApi;

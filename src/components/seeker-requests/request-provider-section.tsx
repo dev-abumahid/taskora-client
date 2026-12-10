@@ -1,20 +1,20 @@
 import { ChatAvatar } from "@/components/chat/chat-avatar";
 import { StarRating } from "@/components/shared/star-rating";
-import type { T_requested_service, T_selected_provider } from "@/types/seeker";
-import { LeaveReviewDialog } from "./leave-review-dialog";
+import type { T_selected_provider } from "@/types/seeker";
+import type { ReactNode } from "react";
 
 type RequestProviderSectionProps = {
   provider: T_selected_provider;
-  service: T_requested_service;
+  /** Actions shown beside the provider, e.g. "Leave a Review". */
+  children?: ReactNode;
 };
 
-/** The hired provider, plus "Leave a Review" once the job is completed. */
+/** The hired provider, with the service's actions beside it. */
 export function RequestProviderSection({
   provider,
-  service,
+  children,
 }: RequestProviderSectionProps) {
   const name = provider.businessName || "N/A";
-  const canReview = service.status === "completed" && !service.hasReviewed;
 
   return (
     <div className="flex flex-col gap-3 border-t pt-4 lg:flex-row lg:items-center lg:justify-between">
@@ -34,13 +34,7 @@ export function RequestProviderSection({
           )}
         </div>
       </div>
-      {canReview && (
-        <LeaveReviewDialog
-          jobId={service.id}
-          providerName={name}
-          serviceName={service.title}
-        />
-      )}
+      {children}
     </div>
   );
 }

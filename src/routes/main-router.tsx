@@ -43,6 +43,7 @@ import TrustSafetyPage from "@/pages/trust-safety";
 import { createBrowserRouter } from "react-router";
 import ErrorPage from "../pages/error-page";
 import { RouteGuard } from "./route-guard";
+import SeekerPaymentPage from "@/dashboard/seeker/seeker-payment";
 
 export const mainRouter = createBrowserRouter([
   {
@@ -239,6 +240,11 @@ export const mainRouter = createBrowserRouter([
             path: "my-booking",
             handle: { title: "My Bookings" } satisfies RouteHandle,
             element: <SeekerBookingsPage />,
+          },
+          {
+            path: "payment",
+            handle: { title: "Payments" } satisfies RouteHandle,
+            element: <SeekerPaymentPage />,
           },
         ],
       },

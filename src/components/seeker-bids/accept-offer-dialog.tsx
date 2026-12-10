@@ -238,7 +238,10 @@ export function AcceptOfferDialog({
 
         {step === "contract" && (
           <AcceptOfferContractStep
-            bid={bid}
+            jobId={bid.job.id}
+            bidId={bid.id}
+            offerPrice={bid.offerPrice}
+            serviceDuration={bid.job.serviceDuration}
             onBack={() => setStep("overview")}
             onSuccess={(amount) => {
               setDepositAmount(amount);
