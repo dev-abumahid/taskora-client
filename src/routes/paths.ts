@@ -44,6 +44,12 @@ export const PATHS = {
   /** Bids received on a task (taskBidding in Flutter). */
   seekerTaskBids: (jobId: string) =>
     `/dashboard/seeker/active-bidding/${jobId}/bids`,
+  seekerFavorites: "/dashboard/seeker/favorite",
+  /** A favourite provider's profile (providerFavouritesProfile in Flutter). */
+  seekerFavoriteProvider: (providerId: string) =>
+    `/dashboard/seeker/favorite/providers/${providerId}`,
+  seekerSettings: "/dashboard/seeker/setting",
+  seekerSettingsCards: "/dashboard/seeker/setting?tab=cards",
   adminHome: "/admin",
   blog: "/blog",
   blogArticle: (articleId: string) => `/blog/${articleId}`,

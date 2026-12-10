@@ -10,7 +10,11 @@ import { useState, type ReactNode } from "react";
 import { SettingsAlert } from "./settings-card";
 
 /** Two-column Notification Preferences tab. */
-export function NotificationsTab() {
+export function NotificationsTab({
+  singleColumn = false,
+}: {
+  singleColumn?: boolean;
+}) {
   const { data: settings, isLoading } = useGetNotificationSettingsQuery();
   const [updateSettings, { isLoading: isUpdating }] =
     useUpdateNotificationSettingsMutation();
@@ -43,7 +47,7 @@ export function NotificationsTab() {
 
   if (isLoading) {
     return (
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2" aria-busy="true">
+      <div className={cn("grid grid-cols-1 gap-6", !singleColumn && "lg:grid-cols-2")} aria-busy="true">
         <Skeleton className="h-28 rounded-xl" />
         <Skeleton className="h-28 rounded-xl" />
       </div>
@@ -54,7 +58,7 @@ export function NotificationsTab() {
     <div className="flex flex-col gap-4">
       {errorMsg && <SettingsAlert type="error" message={errorMsg} />}
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <div className={cn("grid grid-cols-1 gap-6", !singleColumn && "lg:grid-cols-2")}>
         <NotificationToggleCard
           icon={<Bell className="size-5 text-primary" aria-hidden />}
           title="Push Notifications"

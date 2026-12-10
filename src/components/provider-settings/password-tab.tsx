@@ -6,6 +6,7 @@ import { useAppSelector } from "@/redux/hooks";
 import { Eye, EyeOff, LoaderCircle, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { cn } from "cn";
 import { SettingsAlert, SettingsCard } from "./settings-card";
 
 type PasswordFormValues = {
@@ -16,8 +17,8 @@ type PasswordFormValues = {
 
 const PASSWORD_REGEX = /^(?=.*[A-Za-z])(?=.*\d).{8,}$/;
 
-/** Two-column Password & Security tab. */
-export function PasswordTab() {
+/** Password & Security tab; two columns from `lg` unless `singleColumn`. */
+export function PasswordTab({ singleColumn = false }: { singleColumn?: boolean }) {
   const email = useAppSelector((s) => s.auth.email);
   const [changePassword, { isLoading }] = useChangePasswordMutation();
 
@@ -70,7 +71,12 @@ export function PasswordTab() {
   };
 
   return (
-    <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
+    <div
+      className={cn(
+        "grid grid-cols-1 items-start gap-6",
+        !singleColumn && "lg:grid-cols-2",
+      )}
+    >
       <SettingsCard
         title="Password & Security"
         description="Update your account password."

@@ -11,9 +11,10 @@ import {
 } from "@/redux/apis/provider-settings.api";
 import { useUploadFilesMutation } from "@/redux/apis/storage.api";
 import { useAppSelector } from "@/redux/hooks";
-import { Camera, LoaderCircle } from "lucide-react";
+import { BadgeCheck, Camera, LoaderCircle } from "lucide-react";
 import { useEffect, useState, type ChangeEvent } from "react";
 import { useForm } from "react-hook-form";
+import { PhoneOtpDialog } from "./phone-otp-dialog";
 import { SettingsAlert, SettingsCard } from "./settings-card";
 
 type ProfileFormValues = {
@@ -208,10 +209,21 @@ export function ProfileInfoSection() {
           </Field>
 
           <Field label="Phone" required error={errors.phone?.message}>
-            <Input
-              placeholder="+61 400 000 000"
-              {...register("phone", { required: "Phone is required" })}
-            />
+            <div className="flex gap-2">
+              <Input
+                placeholder="+61 400 000 000"
+                className="min-w-0 flex-1"
+                {...register("phone", { required: "Phone is required" })}
+              />
+              {profile?.phoneVerified ? (
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-success/10 px-2 text-xs font-semibold text-success">
+                  <BadgeCheck className="size-4" aria-hidden />
+                  Verified
+                </span>
+              ) : (
+                profile?.phone && <PhoneOtpDialog />
+              )}
+            </div>
           </Field>
 
           <Field label="Date of Birth">

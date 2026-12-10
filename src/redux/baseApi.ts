@@ -85,6 +85,8 @@ export const baseApi = createApi({
     "PAYMENT",
     "WALLET",
     "REFERRAL",
+    "FAVORITE",
+    "CARD",
   ],
   endpoints: () => ({}),
 });

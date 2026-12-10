@@ -5,6 +5,9 @@ import type {
   T_cancel_subscription,
   T_cashback_quote,
   T_contract_pdf,
+  T_favourite_provider,
+  T_favourite_providers_page,
+  T_favourite_providers_query,
   T_job_bids_page,
   T_job_contract,
   T_job_review,
@@ -17,12 +20,34 @@ import type {
   T_request_counts,
   T_requested_services_page,
   T_requested_services_query,
+  T_saved_card,
   T_select_bid_body,
   T_service_detail,
   T_update_job,
 } from "@/types/seeker";
 import { baseApi } from "../baseApi";
 import { FEED_PAGE_SIZE } from "./provider.api";
+
+/** avgRating and the like may arrive as strings ("0"). */
+const toNumber = (value: unknown) => Number(value) || 0;
+const toStrings = (value: unknown) =>
+  Array.isArray(value) ? value.map(String) : [];
+
+const toFavouriteProvider = (
+  raw: Record<string, unknown>,
+): T_favourite_provider => ({
+  id: String(raw.id ?? ""),
+  name: String(raw.name ?? ""),
+  avatarUrl: String(raw.avatarUrl ?? ""),
+  state: String(raw.state ?? ""),
+  ratePerHourWeekday:
+    raw.ratePerHourWeekday == null ? null : toNumber(raw.ratePerHourWeekday),
+  skills: toStrings(raw.skills),
+  avgRating: toNumber(raw.avgRating),
+  categories: toStrings(raw.categories),
+  jobSuccessRate: toNumber(raw.jobSuccessRate),
+  isFavourite: raw.isFavourite === true,
+});
 
 const seekerApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
@@ -294,6 +319,104 @@ const seekerApi = baseApi.injectEndpoints({
       }),
       providesTags: (_result, _error, jobId) => [{ type: "JOB", id: jobId }],
     }),
+
+    /** Providers the seeker saved; next page on scroll. */
+    getFavouriteProviders: builder.infiniteQuery<
+      ApiResponse<T_favourite_providers_page>,
+      T_favourite_providers_query,
+      number
+    >({
+      infiniteQueryOptions: {
+        initialPageParam: 1,
+        getNextPageParam: ({ data }) =>
+          data.items.length > 0 && data.page < data.totalPages
+            ? data.page + 1
+            : undefined,
+      },
+      query: ({ queryArg, pageParam }) => ({
+        url: "/providers/favourites",
+        method: "GET",
+        params: {
+          page: pageParam,
+          limit: FEED_PAGE_SIZE,
+          sortBy: "price_desc",
+          order: "DESC",
+          ...queryArg,
+        },
+      }),
+      transformResponse: (
+        response: ApiResponse<
+          Omit<T_favourite_providers_page, "items"> & {
+            items?: Record<string, unknown>[];
+          }
+        >,
+      ) => ({
+        ...response,
+        data: {
+          ...response.data,
+          items: (response.data?.items ?? []).map(toFavouriteProvider),
+        },
+      }),
+      providesTags: ["FAVORITE"],
+    }),
+
+    /** Save a provider to favourites (POST /providers/{id}/favourite). */
+    addFavouriteProvider: builder.mutation<ApiResponse<unknown>, string>({
+      query: (providerId) => ({
+        url: `/providers/${encodeURIComponent(providerId)}/favourite`,
+        method: "POST",
+      }),
+      invalidatesTags: (_result, error) => (error ? [] : ["FAVORITE"]),
+    }),
+
+    /** Remove a provider from favourites (DELETE /providers/{id}/favourite). */
+    removeFavouriteProvider: builder.mutation<ApiResponse<unknown>, string>({
+      query: (providerId) => ({
+        url: `/providers/${encodeURIComponent(providerId)}/favourite`,
+        method: "DELETE",
+      }),
+      invalidatesTags: (_result, error) => (error ? [] : ["FAVORITE"]),
+    }),
+
+    /** The seeker's saved cards. */
+    getSavedCards: builder.query<T_saved_card[], void>({
+      query: () => ({ url: "/payments/cards", method: "GET" }),
+      transformResponse: (response: ApiResponse<Record<string, unknown>[]>) =>
+        (response.data ?? []).map((card) => ({
+          cardId: String(card.card_id ?? ""),
+          brand: String(card.card_brand ?? "Card"),
+          last4: String(card.last4 ?? "****"),
+          expires: String(card.expires ?? "??/??"),
+          isDefault: card.is_default_card === true,
+        })),
+      providesTags: ["CARD"],
+    }),
+
+    /** Stripe page for adding a card (POST /payments/cards/add). */
+    addCardSession: builder.mutation<string, void>({
+      query: () => ({ url: "/payments/cards/add", method: "POST" }),
+      transformResponse: (response: ApiResponse<{ checkout_url?: string }>) =>
+        response.data?.checkout_url ?? "",
+    }),
+
+    /** Make a card the default (PATCH /payments/cards/{id}/default). */
+    setDefaultCard: builder.mutation<ApiResponse<unknown>, string>({
+      query: (cardId) => ({
+        url: `/payments/cards/${encodeURIComponent(cardId)}/default`,
+        method: "PATCH",
+        body: { is_default: true },
+      }),
+      invalidatesTags: (_result, error) => (error ? [] : ["CARD"]),
+    }),
+
+    /** Remove a saved card (DELETE /payments/cards/{id}). */
+    deleteCard: builder.mutation<ApiResponse<unknown>, string>({
+      query: (cardId) => ({
+        url: `/payments/cards/${encodeURIComponent(cardId)}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: (_result, error) => (error ? [] : ["CARD"]),
+    }),
   }),
 });
 
@@ -318,4 +441,11 @@ export const {
   useGetMyPaymentsInfiniteQuery,
   useGetMyPaymentCountsQuery,
   useLazyGetJobContractQuery,
+  useGetFavouriteProvidersInfiniteQuery,
+  useAddFavouriteProviderMutation,
+  useRemoveFavouriteProviderMutation,
+  useGetSavedCardsQuery,
+  useAddCardSessionMutation,
+  useSetDefaultCardMutation,
+  useDeleteCardMutation,
 } = seekerApi;

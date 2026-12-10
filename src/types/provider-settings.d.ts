@@ -28,6 +28,8 @@ export type T_user_profile = {
   postcode: string;
   country: string;
   hasProfile: boolean;
+  /** Set once the phone number is confirmed with a one-time code. */
+  phoneVerified: boolean;
 };
 
 export type T_profile_payload = {

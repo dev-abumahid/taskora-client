@@ -1,6 +1,7 @@
 import type { RouteHandle } from "@/components/shared/dashboard-breadcrumb";
 import ChatPage from "@/dashboard/common/chat";
 import NotificationPage from "@/dashboard/common/notification";
+import ReportPage from "@/dashboard/common/report";
 import ProviderBookingsPage from "@/dashboard/provider/provider-bookings";
 import ProviderFeedPage from "@/dashboard/provider/provider-feed";
 import ProviderFeedDetailsPage from "@/dashboard/provider/provider-feed-details";
@@ -9,16 +10,20 @@ import ProviderMyServicePage from "@/dashboard/provider/provider-my-service";
 import ProviderOverviewPage from "@/dashboard/provider/provider-overview";
 import ProviderPaymentPage from "@/dashboard/provider/provider-payment";
 import ProviderReferralsPage from "@/dashboard/provider/provider-referrals";
-import ProviderReportPage from "@/dashboard/provider/provider-report";
 import ProviderSettingsPage from "@/dashboard/provider/provider-settings";
 import ProviderWalletPage from "@/dashboard/provider/provider-wallet";
 import ProviderWalletTransactionsPage from "@/dashboard/provider/provider-wallet-transactions";
 import SeekerActiveBiddingPage from "@/dashboard/seeker/seeker-active-bidding";
 import SeekerBookingsPage from "@/dashboard/seeker/seeker-bookings";
+import SeekerFavoritePage from "@/dashboard/seeker/seeker-favorite";
 import SeekerOverViewPage from "@/dashboard/seeker/seeker-overview";
+import SeekerPaymentPage from "@/dashboard/seeker/seeker-payment";
 import SeekerRequestedServicesPage from "@/dashboard/seeker/seeker-requested-services";
 import SeekerServiceDetailsPage from "@/dashboard/seeker/seeker-service-details";
+import SeekerSettingPage from "@/dashboard/seeker/seeker-setting";
 import SeekerViewBidStatePage from "@/dashboard/seeker/seeker-view-bid-state";
+import SeekerWalletPage from "@/dashboard/seeker/seeker-wallet";
+import SeekerWalletTransactionsPage from "@/dashboard/seeker/seeker-wallet-transactions";
 import DashboardLayout from "@/layouts/dashboard-layout";
 import MainLayout from "@/layouts/main-layout";
 import AboutUsPage from "@/pages/about-us";
@@ -43,9 +48,6 @@ import TrustSafetyPage from "@/pages/trust-safety";
 import { createBrowserRouter } from "react-router";
 import ErrorPage from "../pages/error-page";
 import { RouteGuard } from "./route-guard";
-import SeekerPaymentPage from "@/dashboard/seeker/seeker-payment";
-import SeekerWalletPage from "@/dashboard/seeker/seeker-wallet";
-import SeekerWalletTransactionsPage from "@/dashboard/seeker/seeker-wallet-transactions";
 
 export const mainRouter = createBrowserRouter([
   {
@@ -202,11 +204,6 @@ export const mainRouter = createBrowserRouter([
             handle: { title: "Settings" } satisfies RouteHandle,
             element: <ProviderSettingsPage />,
           },
-          {
-            path: "report",
-            handle: { title: "Reports" } satisfies RouteHandle,
-            element: <ProviderReportPage />,
-          },
         ],
       },
       {
@@ -258,6 +255,16 @@ export const mainRouter = createBrowserRouter([
             handle: { title: "Transactions" } satisfies RouteHandle,
             element: <SeekerWalletTransactionsPage />,
           },
+          {
+            path: "favorite",
+            handle: { title: "Favorites" } satisfies RouteHandle,
+            element: <SeekerFavoritePage />,
+          },
+          {
+            path: "setting",
+            handle: { title: "Settings" } satisfies RouteHandle,
+            element: <SeekerSettingPage />,
+          },
         ],
       },
       {
@@ -280,6 +287,15 @@ export const mainRouter = createBrowserRouter([
         element: (
           <RouteGuard allowedRoles={["seeker", "provider"]}>
             <NotificationPage />
+          </RouteGuard>
+        ),
+      },
+      {
+        path: "report",
+        handle: { title: "Reports" } satisfies RouteHandle,
+        element: (
+          <RouteGuard allowedRoles={["seeker", "provider"]}>
+            <ReportPage />
           </RouteGuard>
         ),
       },

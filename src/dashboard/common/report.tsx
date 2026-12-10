@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { CheckCircle2, Flag, X } from "lucide-react";
 import { useState } from "react";
 
-function ProviderReportContent() {
+function ReportContent() {
   const [modalOpen, setModalOpen] = useState(false);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
@@ -54,6 +54,6 @@ function ProviderReportContent() {
 }
 
 /** Provider Reports page with dummy history table and Submit Report modal from old_flutter report_page.dart. */
-export default function ProviderReportPage() {
-  return <ProviderReportContent />;
+export default function ReportPage() {
+  return <ReportContent />;
 }

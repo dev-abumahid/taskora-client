@@ -338,3 +338,44 @@ export type T_job_contract = {
   additionalClause?: string | null;
   createdAt?: string;
 };
+
+/** A provider the seeker saved (GET /providers/favourites). */
+export type T_favourite_provider = {
+  id: string;
+  name: string;
+  avatarUrl: string;
+  /** Where the provider is based, e.g. "NSW". */
+  state: string;
+  ratePerHourWeekday: number | null;
+  skills: string[];
+  avgRating: number;
+  categories: string[];
+  jobSuccessRate: number;
+  isFavourite: boolean;
+};
+
+/** GET /providers/favourites response data. */
+export type T_favourite_providers_page = {
+  items: T_favourite_provider[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+};
+
+/** GET /providers/favourites filters; `state` is the location text. */
+export type T_favourite_providers_query = {
+  search?: string;
+  categoryId?: string;
+  state?: string;
+};
+
+/** A saved payment card (GET /payments/cards). */
+export type T_saved_card = {
+  cardId: string;
+  brand: string;
+  last4: string;
+  /** e.g. "08/27". */
+  expires: string;
+  isDefault: boolean;
+};

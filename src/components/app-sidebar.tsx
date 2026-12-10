@@ -81,12 +81,12 @@ const data = {
     },
     {
       title: "Account Setting",
-      url: "/dashboard/seeker/settin",
+      url: "/dashboard/seeker/setting",
       icon: <Settings />,
     },
     {
       title: "Report",
-      url: "/dashboard/seeker/report",
+      url: "/dashboard/report",
       icon: <Flag />,
     },
   ],
@@ -158,7 +158,7 @@ const data = {
     },
     {
       title: "Report",
-      url: "/dashboard/provider/report",
+      url: "/dashboard/report",
       icon: <Flag />,
     },
   ],

@@ -133,6 +133,7 @@ const providerSettingsApi = baseApi.injectEndpoints({
                 postcode: "",
                 country: "AU",
                 hasProfile: false,
+                phoneVerified: false,
               },
             };
           }
@@ -155,6 +156,8 @@ const providerSettingsApi = baseApi.injectEndpoints({
             postcode: str(profile.postcode ?? data.postcode),
             country: str(profile.country ?? data.country) || "AU",
             hasProfile: Boolean(phone || profile.streetAddress),
+            phoneVerified:
+              (profile.phoneVerified ?? data.phoneVerified) === true,
           },
         };
       },
@@ -203,6 +206,27 @@ const providerSettingsApi = baseApi.injectEndpoints({
             "Profile saved successfully.",
         };
       },
+      invalidatesTags: (_res, err) => (err ? [] : ["ME"]),
+    }),
+
+    /** Texts a one-time code to the profile's phone; resolves to the API's message. */
+    sendPhoneOtp: builder.mutation<string, void>({
+      query: () => ({ url: "/me/phone/send-otp", method: "POST" }),
+      transformResponse: (res: unknown) =>
+        str(obj(unwrap(res)).message) ||
+        str(obj(res).message) ||
+        "Verification code sent.",
+    }),
+
+    /** Confirms the phone with the 6-digit code. */
+    verifyPhoneOtp: builder.mutation<string, string>({
+      query: (code) => ({
+        url: "/me/phone/verify-otp",
+        method: "POST",
+        body: { code },
+      }),
+      transformResponse: (res: unknown) =>
+        str(obj(res).message) || "Phone number verified.",
       invalidatesTags: (_res, err) => (err ? [] : ["ME"]),
     }),
 
@@ -759,6 +783,8 @@ export const {
   useGetMyProfileQuery,
   useSaveMyProfileMutation,
   useDeleteMyAccountMutation,
+  useSendPhoneOtpMutation,
+  useVerifyPhoneOtpMutation,
   useGetLocationStatesQuery,
   useGetLocationSuburbsQuery,
   useGetCategorySkillsQuery,
