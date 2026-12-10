@@ -16,7 +16,13 @@ export const ADMIN_PORTAL_MESSAGE =
   "Access denied. Administrators must use the admin portal to log in.";
 
 const roleLabel = (role: string) =>
-  role === "provider" ? "Provider" : "Seeker";
+  role === "provider"
+    ? "Provider"
+    : role === "seeker"
+      ? "Seeker"
+      : role === "admin"
+        ? "Admin"
+        : "";
 
 type CompleteSignInOptions = {
   redirectTo?: string | null;

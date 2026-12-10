@@ -13,8 +13,11 @@ import { useLogout } from "@/hooks/use-logout";
 import { useAppSelector } from "@/redux/hooks";
 import {
   Bell,
+  ChartNoAxesCombined,
   ClipboardPen,
+  Component,
   CreditCard,
+  CreditCardCheck,
   Flag,
   Hammer,
   HandCoins,
@@ -25,7 +28,10 @@ import {
   Newspaper,
   NotebookText,
   Settings,
+  ShieldCheck,
+  UserGroup,
   UsersRound,
+  UsersRoundCollaboration,
   Wallet,
   WrenchOff,
 } from "lucide-react";
@@ -162,6 +168,95 @@ const data = {
       icon: <Flag />,
     },
   ],
+  admin: [
+    {
+      title: "Dashboard",
+      url: "/dashboard/admin",
+      icon: <LayoutPanelLeft />,
+    },
+    {
+      title: "Seekers",
+      url: "/dashboard/admin/seekers",
+      icon: <UserGroup />,
+    },
+    {
+      title: "Providers",
+      url: "/dashboard/admin/providers",
+      icon: <UserGroup />,
+    },
+    {
+      title: "Verify",
+      url: "#",
+      icon: <ShieldCheck />,
+      items: [
+        {
+          title: "Verification",
+          url: "verification",
+        },
+        {
+          title: "Certification",
+          url: "certification",
+        },
+      ],
+    },
+    {
+      title: "Messages",
+      url: "messages",
+      icon: <Mail />,
+    },
+    {
+      title: "Payments",
+      url: "payments",
+      icon: <CreditCardCheck />,
+    },
+    {
+      title: "Categories",
+      url: "categories",
+      icon: <Component />,
+    },
+    {
+      title: "Blogs",
+      url: "blogs",
+      icon: <Newspaper />,
+    },
+    {
+      title: "Reports",
+      url: "reports",
+      icon: <ChartNoAxesCombined />,
+    },
+    {
+      title: "Referral Program",
+      url: "#",
+      icon: <UsersRoundCollaboration />,
+      items: [
+        {
+          title: "Overview",
+          url: "referral/overview",
+        },
+        {
+          title: "Referrals",
+          url: "referral/list",
+        },
+        {
+          title: "Rewards",
+          url: "referral/rewards",
+        },
+        {
+          title: "Fraud Flags",
+          url: "referral/fraud-flags",
+        },
+        {
+          title: "Settings",
+          url: "referral/settings",
+        },
+      ],
+    },
+    {
+      title: "Setting",
+      url: "setting",
+      icon: <Settings />,
+    },
+  ],
 };
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
@@ -190,7 +285,9 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               ? data?.provider
               : role == "seeker"
                 ? data?.seeker
-                : []
+                : role == "admin"
+                  ? data?.admin
+                  : []
           }
         />
       </SidebarContent>

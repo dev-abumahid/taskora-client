@@ -50,7 +50,7 @@ export const PATHS = {
     `/dashboard/seeker/favorite/providers/${providerId}`,
   seekerSettings: "/dashboard/seeker/setting",
   seekerSettingsCards: "/dashboard/seeker/setting?tab=cards",
-  adminHome: "/admin",
+  adminHome: "/dashboard/admin",
   blog: "/blog",
   blogArticle: (articleId: string) => `/blog/${articleId}`,
   aboutUs: "/about-us",

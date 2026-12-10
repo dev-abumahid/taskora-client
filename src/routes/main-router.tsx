@@ -48,6 +48,7 @@ import TrustSafetyPage from "@/pages/trust-safety";
 import { createBrowserRouter } from "react-router";
 import ErrorPage from "../pages/error-page";
 import { RouteGuard } from "./route-guard";
+import AdminOverViewPage from "@/dashboard/admin/admin-overview";
 
 export const mainRouter = createBrowserRouter([
   {
@@ -264,6 +265,17 @@ export const mainRouter = createBrowserRouter([
             path: "setting",
             handle: { title: "Settings" } satisfies RouteHandle,
             element: <SeekerSettingPage />,
+          },
+        ],
+      },
+      {
+        path: "admin",
+        element: <RouteGuard allowedRoles={["admin"]} />,
+        handle: { title: "Dashboard" } satisfies RouteHandle,
+        children: [
+          {
+            index: true,
+            element: <AdminOverViewPage />,
           },
         ],
       },
