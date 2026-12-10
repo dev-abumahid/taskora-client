@@ -56,6 +56,7 @@ export const PATHS = {
   adminVerification: "/dashboard/admin/verification",
   adminVerificationDetails: (providerId: string) =>
     `/dashboard/admin/verification/${providerId}`,
+  adminMessages: "/dashboard/admin/messages",
   adminCertification: "/dashboard/admin/certification",
   adminCertificationDetails: (providerId: string) =>
     `/dashboard/admin/certification/${providerId}`,

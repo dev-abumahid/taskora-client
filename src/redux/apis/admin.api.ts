@@ -1,6 +1,9 @@
 import type {
   T_admin_dashboard_summary,
   T_admin_jobs_chart,
+  T_admin_payment_summary,
+  T_admin_payments_page,
+  T_admin_payments_query,
   T_admin_provider_detail,
   T_admin_providers_page,
   T_admin_revenue_chart,
@@ -24,6 +27,7 @@ import { toVerificationCase } from "./verification-normalize";
 /** Same page size as the Flutter admin app. */
 export const AUDIT_LOG_PAGE_SIZE = 30;
 export const ADMIN_USERS_PAGE_SIZE = 30;
+export const ADMIN_PAYMENTS_PAGE_SIZE = 30;
 
 /** Query string shared by the seeker and provider lists. */
 const userListParams = ({ page, search, isActive }: T_admin_users_query) => ({
@@ -283,6 +287,36 @@ const adminApi = baseApi.injectEndpoints({
       invalidatesTags: ["CERTIFICATION"],
     }),
 
+    /** Platform revenue, transaction count and refunds (cents). */
+    getAdminPaymentSummary: builder.query<
+      ApiResponse<T_admin_payment_summary>,
+      void
+    >({
+      query: () => ({ url: "/admin/payments/summary", method: "GET" }),
+      providesTags: ["ADMIN_PAYMENT"],
+    }),
+
+    /** Transaction history, by type and by month or week. */
+    getAdminPayments: builder.query<
+      ApiResponse<T_admin_payments_page>,
+      T_admin_payments_query
+    >({
+      query: ({ page, type, month, week }) => ({
+        url: "/admin/payments",
+        method: "GET",
+        params: {
+          page,
+          limit: ADMIN_PAYMENTS_PAGE_SIZE,
+          sortBy: "createdAt",
+          order: "DESC",
+          ...(type ? { type } : {}),
+          ...(month ? { month } : {}),
+          ...(week ? { week } : {}),
+        },
+      }),
+      providesTags: ["ADMIN_PAYMENT"],
+    }),
+
     /** Deactivates a seeker or provider account. */
     deactivateUser: builder.mutation<ApiResponse<unknown>, string>({
       query: (userId) => ({
@@ -316,6 +350,8 @@ export const {
   useGetVerificationDetailsQuery,
   useUpdateVerificationStepMutation,
   useGetCertificationsQuery,
+  useGetAdminPaymentSummaryQuery,
+  useGetAdminPaymentsQuery,
   useGetProviderCertificationsQuery,
   useGetCertificationDetailsQuery,
   useUpdateCertificationStatusMutation,

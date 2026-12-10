@@ -14,6 +14,12 @@ const STYLES: Record<string, string> = {
   pending: "border-warning bg-warning/10 text-warning",
   in_review: "border-warning bg-warning/10 text-warning",
   rejected: "border-destructive bg-destructive/10 text-destructive",
+  // Reports
+  processed: "border-success bg-success/10 text-success",
+  resolved: "border-success bg-success/10 text-success",
+  warned: "border-warning bg-warning/10 text-warning",
+  warning_sent: "border-warning bg-warning/10 text-warning",
+  dismissed: "border-muted-foreground bg-muted text-muted-foreground",
 };
 
 /** Account or verification status pill, e.g. Active, Inactive, Pending, Approved. */

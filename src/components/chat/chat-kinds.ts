@@ -49,3 +49,12 @@ export function kindFromSegment(segment: string | undefined) {
 /** Files the composer accepts (same list as the Flutter app). */
 export const ACCEPTED_FILES = ".jpg,.jpeg,.png,.webp,.pdf,.doc,.docx,.txt";
 export const MAX_ATTACHMENTS = 10;
+
+/** The two lists an admin sees, Support Tickets first (as in Flutter). */
+export const ADMIN_CHAT_KINDS: T_chat_kind[] = ["support", "warning"];
+
+/** A conversation under a messages page: base/:id or base/:segment/:id. */
+export function chatRoomPath(base: string, kind: T_chat_kind, id: string) {
+  const { segment } = chatKindConfig(kind);
+  return `${base}/${segment ? `${segment}/` : ""}${encodeURIComponent(id)}`;
+}

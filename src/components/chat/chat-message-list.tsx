@@ -36,10 +36,11 @@ export function ChatMessageList({ room }: ChatMessageListProps) {
   });
 
   // Admin threads mark who wrote by type; direct messages by sender id.
-  const isMine = (message: T_chat_message) =>
-    room.kind === "direct"
-      ? message.senderId === myId
-      : message.senderType !== "admin";
+  const isMine = (message: T_chat_message) => {
+    if (room.kind === "direct") return message.senderId === myId;
+    const fromAdmin = message.senderType === "admin";
+    return room.admin ? fromAdmin : !fromAdmin;
+  };
 
   if (isLoading) {
     return (

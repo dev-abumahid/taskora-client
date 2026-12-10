@@ -233,3 +233,42 @@ export type T_certification_status_update = {
   id: string;
   status: "accepted" | "rejected";
 };
+
+/** GET /admin/payments/summary — amounts in cents. */
+export type T_admin_payment_summary = {
+  platformRevenue: number;
+  totalTransactions: number;
+  totalRefunded: number;
+  currency: string;
+};
+
+export type T_admin_payment_type = "payment" | "refund";
+
+/** Query for GET /admin/payments; month and week are exclusive. */
+export type T_admin_payments_query = {
+  page: number;
+  type?: T_admin_payment_type;
+  /** 1–12 */
+  month?: number;
+  /** 1–53 */
+  week?: number;
+};
+
+/** A transaction row — amount in dollars. */
+export type T_admin_payment = {
+  transactionId: string;
+  type: string;
+  senderName: string;
+  senderEmail: string;
+  amount: number;
+  currency: string;
+  date: string;
+};
+
+export type T_admin_payments_page = {
+  items: T_admin_payment[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+};

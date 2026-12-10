@@ -4,6 +4,8 @@ export type T_chat_kind = "direct" | "warning" | "support";
 export type T_chat_ref = {
   kind: T_chat_kind;
   id: string;
+  /** Opened by an admin: messages go through the /admin/… endpoints. */
+  admin?: boolean;
 };
 
 /** One row in the contacts list, whatever its kind. */
@@ -78,4 +80,5 @@ export type T_storage_folder =
   | "profile"
   | "verification"
   | "jobs"
-  | "refund-requests";
+  | "refund-requests"
+  | "categories";

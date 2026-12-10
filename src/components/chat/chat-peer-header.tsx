@@ -3,20 +3,30 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { PATHS } from "@/routes/paths";
 import type { T_chat_peer } from "@/types/chat";
 import { ArrowLeft } from "lucide-react";
+import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { ChatAvatar } from "./chat-avatar";
 
 type ChatPeerHeaderProps = {
   peer?: T_chat_peer;
   isLoading: boolean;
+  /** Shown at the right; wraps below the name on narrow screens. */
+  actions?: ReactNode;
+  /** Where the phone back button goes. */
+  backTo?: string;
 };
 
 /** Who you're talking to; on phones also the way back to the list. */
-export function ChatPeerHeader({ peer, isLoading }: ChatPeerHeaderProps) {
+export function ChatPeerHeader({
+  peer,
+  isLoading,
+  actions,
+  backTo = PATHS.providerChat,
+}: ChatPeerHeaderProps) {
   return (
-    <header className="flex items-center gap-3 border-b p-3">
+    <header className="flex flex-wrap items-center gap-3 border-b p-3">
       <Button asChild variant="ghost" size="icon" className="lg:hidden">
-        <Link to={PATHS.providerChat} aria-label="Back to conversations">
+        <Link to={backTo} aria-label="Back to conversations">
           <ArrowLeft />
         </Link>
       </Button>
@@ -31,7 +41,7 @@ export function ChatPeerHeader({ peer, isLoading }: ChatPeerHeaderProps) {
       ) : (
         <>
           <ChatAvatar name={peer?.name ?? "User"} url={peer?.avatarUrl} />
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <h2 className="truncate text-base font-semibold text-foreground">
               {peer?.name ?? "User"}
             </h2>
@@ -42,6 +52,11 @@ export function ChatPeerHeader({ peer, isLoading }: ChatPeerHeaderProps) {
             )}
           </div>
         </>
+      )}
+      {actions && (
+        <div className="ml-auto flex shrink-0 flex-wrap items-center gap-2">
+          {actions}
+        </div>
       )}
     </header>
   );

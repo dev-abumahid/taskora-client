@@ -1,14 +1,15 @@
 import { ChatContactsPanel } from "@/components/chat/chat-contacts-panel";
 import { ChatConversation } from "@/components/chat/chat-conversation";
 import { ChatEmptyState } from "@/components/chat/chat-empty-state";
-import { kindFromSegment } from "@/components/chat/chat-kinds";
+import { chatRoomPath, kindFromSegment } from "@/components/chat/chat-kinds";
+import { ChatLayout } from "@/components/chat/chat-layout";
+import { useChatSearch } from "@/components/chat/use-chat-search";
 import { useChatSocket } from "@/components/chat/use-chat-socket";
 import { QueryState } from "@/components/shared/query-state";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useGetProfileCompletenessQuery } from "@/redux/apis/provider.api";
 import type { T_chat_ref } from "@/types/chat";
-import { cn } from "cn";
-import { useParams, useSearchParams } from "react-router";
+import { useParams } from "react-router";
 
 /** The open conversation from the URL: chat/:id or chat/:segment/:id. */
 function useChatRoom(): T_chat_ref | null {
@@ -17,51 +18,38 @@ function useChatRoom(): T_chat_ref | null {
   return kind && conversationId ? { kind, id: conversationId } : null;
 }
 
+const MESSAGES_BASE = "/dashboard/message";
+
 function Chat() {
   const room = useChatRoom();
-  const [params, setParams] = useSearchParams();
-  const search = params.get("q") ?? "";
+  const [search, setSearch] = useChatSearch();
   useChatSocket(room);
 
-  const setSearch = (next: string) =>
-    setParams(
-      (current) => {
-        const result = new URLSearchParams(current);
-        if (next) result.set("q", next);
-        else result.delete("q");
-        return result;
-      },
-      { replace: true },
-    );
-
   return (
-    <div className="flex h-[calc(100svh-5rem)] min-h-112 gap-5 pt-4">
-      {/* Phones show the list or the open conversation; lg shows both. */}
-      <div
-        className={cn(
-          "min-h-0 w-full flex-col lg:flex lg:w-80 lg:shrink-0 xl:w-96",
-          room ? "hidden" : "flex",
-        )}
-      >
+    <ChatLayout
+      hasRoom={room !== null}
+      contacts={
         <ChatContactsPanel
           search={search}
           onSearch={setSearch}
           selectedId={room?.id}
+          hrefFor={(contact) =>
+            chatRoomPath(MESSAGES_BASE, contact.kind, contact.id)
+          }
         />
-      </div>
-      <div
-        className={cn(
-          "min-h-0 flex-1 flex-col lg:flex",
-          room ? "flex" : "hidden",
-        )}
-      >
-        {room ? (
-          <ChatConversation key={`${room.kind}-${room.id}`} room={room} />
+      }
+      conversation={
+        room ? (
+          <ChatConversation
+            key={`${room.kind}-${room.id}`}
+            room={room}
+            backTo={MESSAGES_BASE}
+          />
         ) : (
           <ChatEmptyState />
-        )}
-      </div>
-    </div>
+        )
+      }
+    />
   );
 }
 

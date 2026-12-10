@@ -76,11 +76,38 @@ export function toChatMessage(value: unknown): T_chat_message {
   };
 }
 
+/** A row of the admin lists (GET /admin/support-tickets, /admin/warning-threads). */
+function toAdminChatContact(kind: T_chat_kind, json: Json): T_chat_contact {
+  const unreadCount = asNumber(json.unreadCount);
+  if (kind === "warning") {
+    return {
+      id: asString(json.threadId) ?? asString(json.id) ?? "",
+      kind,
+      title: asString(json.recipientName) || "User",
+      subtitle: asString(json.lastUserMessageSnippet) ?? "",
+      avatarUrl: asString(json.recipientAvatarUrl),
+      unreadCount,
+      time: asString(json.lastUserMessageAt),
+    };
+  }
+  return {
+    id: asString(json.id) ?? "",
+    kind,
+    title: asString(json.senderName) || "User",
+    subtitle: asString(json.lastMessageBody) ?? "",
+    avatarUrl: asString(json.senderAvatarUrl),
+    unreadCount,
+    time: asString(json.lastMessageAt) ?? asString(json.createdAt),
+  };
+}
+
 export function toChatContact(
   kind: T_chat_kind,
   value: unknown,
+  admin = false,
 ): T_chat_contact {
   const json = asObject(value);
+  if (admin) return toAdminChatContact(kind, json);
   const id = asString(json.id) ?? "";
   const unreadCount = asNumber(json.unreadCount);
 

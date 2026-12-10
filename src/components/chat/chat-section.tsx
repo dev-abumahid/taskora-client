@@ -5,7 +5,7 @@ import {
   useGetChatListInfiniteQuery,
   useGetChatUnreadCountQuery,
 } from "@/redux/apis/chat.api";
-import type { T_chat_kind } from "@/types/chat";
+import type { T_chat_contact, T_chat_kind } from "@/types/chat";
 import { cn } from "cn";
 import { ChevronDown, LoaderCircle, RotateCw } from "lucide-react";
 import { useId, useState } from "react";
@@ -17,10 +17,20 @@ type ChatSectionProps = {
   kind: T_chat_kind;
   search: string;
   selectedId?: string;
+  /** The page a contact opens. */
+  hrefFor: (contact: T_chat_contact) => string;
+  /** List every user's threads (admin) instead of your own. */
+  admin?: boolean;
 };
 
 /** One collapsible list: Direct Messages, Warning Threads or Support Tickets. */
-export function ChatSection({ kind, search, selectedId }: ChatSectionProps) {
+export function ChatSection({
+  kind,
+  search,
+  selectedId,
+  hrefFor,
+  admin,
+}: ChatSectionProps) {
   const { title, emptyMessage } = chatKindConfig(kind);
   const [isOpen, setIsOpen] = useState(true);
   const listId = useId();
@@ -34,7 +44,11 @@ export function ChatSection({ kind, search, selectedId }: ChatSectionProps) {
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
-  } = useGetChatListInfiniteQuery({ kind, search: search || undefined });
+  } = useGetChatListInfiniteQuery({
+    kind,
+    search: search || undefined,
+    admin,
+  });
   const contacts = data?.pages.flatMap((page) => page.items) ?? [];
   const sentinel = useLoadMoreOnScroll({
     hasNextPage,
@@ -107,6 +121,7 @@ export function ChatSection({ kind, search, selectedId }: ChatSectionProps) {
                   <ChatContactTile
                     contact={contact}
                     isSelected={contact.id === selectedId}
+                    to={hrefFor(contact)}
                   />
                 </li>
               ))}

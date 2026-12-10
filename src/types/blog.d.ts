@@ -20,4 +20,22 @@ export type T_blog_query = {
   limit?: number;
   search?: string;
   category?: string;
+  sortBy?: string;
+  order?: "ASC" | "DESC";
+};
+
+/** GET /blogs/:id — an article with its Markdown body. */
+export type T_blog_detail = T_blog_article & {
+  description: string;
+};
+
+/** Editable article fields (POST / PUT body; PATCH sends a subset). */
+export type T_blog_fields = {
+  title: string;
+  shortDesc: string;
+  category: string;
+  readingTime: number;
+  coverImage: string;
+  /** Markdown. */
+  description: string;
 };

@@ -22,7 +22,7 @@ const KINDS: T_chat_kind[] = ["direct", "warning", "support"];
 /**
  * Live chat: connects while the chat page is open, joins the open
  * conversation's room, and on a new message adds it to the open
- * conversation (marking it read) and refreshes that kind's list.
+ * conversation (marking it read, for users) and refreshes that kind's list.
  */
 export function useChatSocket(active: T_chat_ref | null) {
   const dispatch = useAppDispatch();
@@ -65,7 +65,8 @@ export function useChatSocket(active: T_chat_ref | null) {
         }
         if (room?.kind === kind && room.id === roomId) {
           dispatch(addChatMessage(room, toChatMessage(raw)));
-          void markRead(room);
+          // Admins don't mark threads read (same as the Flutter admin app).
+          if (!room.admin) void markRead(room);
         }
       };
       socket.on(NEW_MESSAGE_EVENT[kind], onMessage);

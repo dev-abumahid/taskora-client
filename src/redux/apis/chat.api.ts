@@ -32,14 +32,22 @@ const BASE: Record<T_chat_kind, string> = {
 const roomUrl = ({ kind, id }: T_chat_ref) =>
   `${BASE[kind]}/${encodeURIComponent(id)}`;
 
+/** Admins read and post messages through /admin/…; users directly. */
+const messagesUrl = (ref: T_chat_ref) =>
+  `${ref.admin ? "/admin" : ""}${roomUrl(ref)}/messages`;
+
 const listTag = (kind: T_chat_kind) => ({ type: "CHAT" as const, id: kind });
+const peerTag = ({ kind, id }: T_chat_ref) => ({
+  type: "CHAT" as const,
+  id: `peer-${kind}-${id}`,
+});
 
 export const chatApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     /** Conversations / warning threads / support tickets; next page on scroll. */
     getChatList: builder.infiniteQuery<
       T_chat_contacts_page,
-      { kind: T_chat_kind; search?: string },
+      { kind: T_chat_kind; search?: string; admin?: boolean },
       number
     >({
       infiniteQueryOptions: {
@@ -49,8 +57,8 @@ export const chatApi = baseApi.injectEndpoints({
             ? last.page + 1
             : undefined,
       },
-      query: ({ queryArg: { kind, search }, pageParam }) => ({
-        url: BASE[kind],
+      query: ({ queryArg: { kind, search, admin }, pageParam }) => ({
+        url: `${admin ? "/admin" : ""}${BASE[kind]}`,
         method: "GET",
         params: {
           page: pageParam,
@@ -64,7 +72,9 @@ export const chatApi = baseApi.injectEndpoints({
         const page = toPage(response);
         return {
           ...page,
-          items: page.items.map((item) => toChatContact(queryArg.kind, item)),
+          items: page.items.map((item) =>
+            toChatContact(queryArg.kind, item, queryArg.admin),
+          ),
         };
       },
       providesTags: (_result, _error, { kind }) => [listTag(kind)],
@@ -83,6 +93,7 @@ export const chatApi = baseApi.injectEndpoints({
       query: (ref) => ({ url: roomUrl(ref), method: "GET" }),
       transformResponse: (response: { data?: unknown }, _meta, { kind }) =>
         toChatPeer(kind, response.data),
+      providesTags: (_result, _error, ref) => [peerTag(ref)],
     }),
 
     /** Messages, newest first; older pages load on scroll up. */
@@ -99,7 +110,7 @@ export const chatApi = baseApi.injectEndpoints({
             : undefined,
       },
       query: ({ queryArg, pageParam }) => ({
-        url: `${roomUrl(queryArg)}/messages`,
+        url: messagesUrl(queryArg),
         method: "GET",
         params: {
           page: pageParam,
@@ -117,15 +128,15 @@ export const chatApi = baseApi.injectEndpoints({
 
     /** Sends a message and adds it to the open conversation. */
     sendChatMessage: builder.mutation<T_chat_message, T_chat_send>({
-      query: ({ kind, id, body, attachments }) => ({
-        url: `${roomUrl({ kind, id })}/messages`,
+      query: ({ body, attachments, ...ref }) => ({
+        url: messagesUrl(ref),
         method: "POST",
         body: {
           body,
           ...(attachments.length > 0 && {
             // Direct messages keep name / type; admin threads take URLs.
             attachments:
-              kind === "direct"
+              ref.kind === "direct"
                 ? attachments
                 : attachments.map((attachment) => attachment.url),
           }),
@@ -133,9 +144,9 @@ export const chatApi = baseApi.injectEndpoints({
       }),
       transformResponse: (response: { data?: unknown }) =>
         toChatMessage(response.data),
-      async onQueryStarted({ kind, id }, { dispatch, queryFulfilled }) {
+      async onQueryStarted({ kind, id, admin }, { dispatch, queryFulfilled }) {
         const { data } = await queryFulfilled;
-        dispatch(addChatMessage({ kind, id }, data));
+        dispatch(addChatMessage({ kind, id, admin }, data));
       },
       invalidatesTags: (_result, error, { kind }) =>
         error ? [] : [listTag(kind)],
@@ -149,6 +160,28 @@ export const chatApi = baseApi.injectEndpoints({
           : { url: `${roomUrl(ref)}/messages/read`, method: "POST" },
       invalidatesTags: (_result, error, { kind }) =>
         error ? [] : [listTag(kind)],
+    }),
+
+    /** Admin: closes a warning thread; the user can no longer reply. */
+    closeWarningThread: builder.mutation<void, string>({
+      query: (id) => ({
+        url: `/admin/warning-threads/${encodeURIComponent(id)}/close`,
+        method: "POST",
+      }),
+      invalidatesTags: (_result, error, id) =>
+        error
+          ? []
+          : [listTag("warning"), peerTag({ kind: "warning", id, admin: true })],
+    }),
+
+    /** Admin: the thread as a PDF, base64-encoded (GET …/export.pdf). */
+    exportChatPdf: builder.mutation<string, T_chat_ref>({
+      query: (ref) => ({
+        url: `/admin${roomUrl(ref)}/export.pdf`,
+        method: "GET",
+      }),
+      transformResponse: (response: { data?: { data?: string } }) =>
+        response.data?.data ?? "",
     }),
 
     /** Starts a new direct conversation with a user (POST /conversations). */
@@ -187,4 +220,6 @@ export const {
   useSendChatMessageMutation,
   useMarkChatReadMutation,
   useCreateConversationMutation,
+  useCloseWarningThreadMutation,
+  useExportChatPdfMutation,
 } = chatApi;

@@ -8,12 +8,18 @@ import { UnreadBadge } from "./unread-badge";
 type ChatContactTileProps = {
   contact: T_chat_contact;
   isSelected: boolean;
+  /** The conversation's page. */
+  to: string;
 };
 
-export function ChatContactTile({ contact, isSelected }: ChatContactTileProps) {
+export function ChatContactTile({
+  contact,
+  isSelected,
+  to,
+}: ChatContactTileProps) {
   return (
     <Link
-      to={`/dashboard/message/${contact?.id}`}
+      to={to}
       aria-current={isSelected ? "page" : undefined}
       className={cn(
         "flex items-center gap-3 border-b px-3 py-3 transition-colors last:border-b-0 hover:bg-muted/60 focus-visible:bg-muted/60 focus-visible:outline-none",

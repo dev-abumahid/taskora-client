@@ -1,7 +1,11 @@
 import type { RouteHandle } from "@/components/shared/dashboard-breadcrumb";
+import AdminBlogManagementPage from "@/dashboard/admin/admin-blogs-management";
+import AdminCategoriesManagementPage from "@/dashboard/admin/admin-categories-management";
 import AdminCertificationDetailsPage from "@/dashboard/admin/admin-certification-details";
 import AdminCertificationManagementPage from "@/dashboard/admin/admin-certification-management";
+import AdminMessagePage from "@/dashboard/admin/admin-message";
 import AdminOverViewPage from "@/dashboard/admin/admin-overview";
+import AdminPaymentsManagementPage from "@/dashboard/admin/admin-payments-management";
 import AdminProviderManagementPage from "@/dashboard/admin/admin-provider-management";
 import AdminProviderVerificationPage from "@/dashboard/admin/admin-provider-verification";
 import AdminProviderVerificationDetailsPage from "@/dashboard/admin/admin-provider-verification-details";
@@ -39,6 +43,7 @@ import LoginPage from "@/pages/auth/login";
 import SignupPage from "@/pages/auth/signup";
 import BecomeProviderPage from "@/pages/become-provider";
 import BlogPage from "@/pages/blog";
+import BlogDetailsPage from "@/pages/blog-details";
 import CategoryPage from "@/pages/category";
 import ContactUsPage from "@/pages/contact-us";
 import FaqPage from "@/pages/faq";
@@ -55,6 +60,7 @@ import TrustSafetyPage from "@/pages/trust-safety";
 import { createBrowserRouter } from "react-router";
 import ErrorPage from "../pages/error-page";
 import { RouteGuard } from "./route-guard";
+import AdminReportsManagementPage from "@/dashboard/admin/admin-reports-management";
 
 export const mainRouter = createBrowserRouter([
   {
@@ -85,6 +91,10 @@ export const mainRouter = createBrowserRouter([
       {
         path: "/blog",
         element: <BlogPage />,
+      },
+      {
+        path: "/blog/:articleId",
+        element: <BlogDetailsPage />,
       },
       {
         path: "/help-centre",
@@ -312,6 +322,38 @@ export const mainRouter = createBrowserRouter([
             path: "certification/:providerId",
             handle: { title: "Certification Details" } satisfies RouteHandle,
             element: <AdminCertificationDetailsPage />,
+          },
+          {
+            path: "messages",
+            handle: { title: "Messages" } satisfies RouteHandle,
+            children: [
+              { index: true, element: <AdminMessagePage /> },
+              // support-tickets/:conversationId, warning-threads/:conversationId
+              {
+                path: ":segment/:conversationId",
+                element: <AdminMessagePage />,
+              },
+            ],
+          },
+          {
+            path: "payments",
+            handle: { title: "Payment Management" } satisfies RouteHandle,
+            element: <AdminPaymentsManagementPage />,
+          },
+          {
+            path: "categories",
+            handle: { title: "Category Management" } satisfies RouteHandle,
+            element: <AdminCategoriesManagementPage />,
+          },
+          {
+            path: "blogs",
+            handle: { title: "Blogs Management" } satisfies RouteHandle,
+            element: <AdminBlogManagementPage />,
+          },
+          {
+            path: "reports",
+            handle: { title: "Platform Reports" } satisfies RouteHandle,
+            element: <AdminReportsManagementPage />,
           },
         ],
       },

@@ -7,6 +7,7 @@ type UserSearchFieldProps = {
   defaultValue: string;
   onSearch: (search: string) => void;
   label: string;
+  placeholder?: string;
 };
 
 /** Searches on Enter, like the Flutter search bar; clearing the box resets it. */
@@ -14,6 +15,7 @@ export function UserSearchField({
   defaultValue,
   onSearch,
   label,
+  placeholder = "Search by name or email",
 }: UserSearchFieldProps) {
   const { register, handleSubmit, reset } = useForm<{ search: string }>({
     defaultValues: { search: defaultValue },
@@ -34,7 +36,7 @@ export function UserSearchField({
       />
       <Input
         type="search"
-        placeholder="Search by name or email"
+        placeholder={placeholder}
         aria-label={label}
         autoComplete="off"
         className="h-10 bg-card pl-9"

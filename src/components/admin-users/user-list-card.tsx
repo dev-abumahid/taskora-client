@@ -14,7 +14,11 @@ type UserListCardProps = {
   emptyMessage: string;
   /** Current page and page count, once loaded. */
   pagination?: { page: number; totalPages: number };
-  onPageChange: (page: number) => void;
+  onPageChange?: (page: number) => void;
+  /** Shown above the states, e.g. a title and search. */
+  header?: ReactNode;
+  /** Replaces the default pager, e.g. one with a page-size picker. */
+  footer?: ReactNode;
   /** The table. */
   children: ReactNode;
 };
@@ -30,10 +34,13 @@ export function UserListCard({
   emptyMessage,
   pagination,
   onPageChange,
+  header,
+  footer,
   children,
 }: UserListCardProps) {
   return (
     <div className="overflow-hidden rounded-xl border bg-card shadow-xs">
+      {header}
       <QueryState
         isLoading={isLoading}
         isError={isError}
@@ -56,7 +63,8 @@ export function UserListCard({
           {children}
         </div>
       </QueryState>
-      {pagination && (
+      {footer}
+      {pagination && onPageChange && (
         <PaginationBar
           page={pagination.page}
           totalPages={pagination.totalPages}
