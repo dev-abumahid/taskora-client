@@ -12,9 +12,6 @@ import { useAppDispatch } from "@/redux/hooks";
 import type { T_supabase_session, T_supabase_user } from "@/types/auth";
 import { useNavigate } from "react-router";
 
-export const ADMIN_PORTAL_MESSAGE =
-  "Access denied. Administrators must use the admin portal to log in.";
-
 const roleLabel = (role: string) =>
   role === "provider"
     ? "Provider"
@@ -49,7 +46,7 @@ function nameParts(user: T_supabase_user) {
 /**
  * Finishes a sign-in or sign-up (password, Google or email confirmation),
  * following the Flutter app:
- * 1. admins are turned away (they have a separate portal);
+ * 1. admins sign in here too and land on the admin dashboard;
  * 2. Google sign-up with the wrong role for an existing account is refused;
  * 3. a new Google account gets its role (and referral) saved on Supabase;
  * 4. the session is stored, so API calls carry the token;
@@ -76,10 +73,6 @@ export function useCompleteSignIn() {
     let session = initialSession;
     const existingRole = session.user.user_metadata?.role ?? "";
 
-    if (existingRole === "admin") {
-      await logout(session.access_token);
-      return ADMIN_PORTAL_MESSAGE;
-    }
     if (selectedRole && existingRole && existingRole !== selectedRole) {
       await logout(session.access_token);
       return `Login Failed: Wrong role selected. You are registered as a ${roleLabel(existingRole)}.`;
@@ -110,8 +103,10 @@ export function useCompleteSignIn() {
     dispatch(setSession(session));
 
     const meta = session.user.user_metadata ?? {};
-    const me = await getMe(undefined, false);
-    if (me.error && "status" in me.error && me.error.status === 404) {
+    // Admins are provisioned by the backend; only marketplace users sync.
+    const me =
+      meta.role === "admin" ? null : await getMe(undefined, false);
+    if (me?.error && "status" in me.error && me.error.status === 404) {
       await syncUser(
         meta.referral_code
           ? {

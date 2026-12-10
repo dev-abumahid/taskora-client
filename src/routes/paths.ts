@@ -51,6 +51,7 @@ export const PATHS = {
   seekerSettings: "/dashboard/seeker/setting",
   seekerSettingsCards: "/dashboard/seeker/setting?tab=cards",
   adminHome: "/dashboard/admin",
+  adminSeekers: "/dashboard/admin/seekers",
   blog: "/blog",
   blogArticle: (articleId: string) => `/blog/${articleId}`,
   aboutUs: "/about-us",

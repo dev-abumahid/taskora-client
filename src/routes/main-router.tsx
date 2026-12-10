@@ -1,4 +1,6 @@
 import type { RouteHandle } from "@/components/shared/dashboard-breadcrumb";
+import AdminOverViewPage from "@/dashboard/admin/admin-overview";
+import AdminSeekerManagementPage from "@/dashboard/admin/admin-seeker-management";
 import ChatPage from "@/dashboard/common/chat";
 import NotificationPage from "@/dashboard/common/notification";
 import ReportPage from "@/dashboard/common/report";
@@ -48,7 +50,6 @@ import TrustSafetyPage from "@/pages/trust-safety";
 import { createBrowserRouter } from "react-router";
 import ErrorPage from "../pages/error-page";
 import { RouteGuard } from "./route-guard";
-import AdminOverViewPage from "@/dashboard/admin/admin-overview";
 
 export const mainRouter = createBrowserRouter([
   {
@@ -276,6 +277,11 @@ export const mainRouter = createBrowserRouter([
           {
             index: true,
             element: <AdminOverViewPage />,
+          },
+          {
+            path: "seekers",
+            handle: { title: "Seekers" } satisfies RouteHandle,
+            element: <AdminSeekerManagementPage />,
           },
         ],
       },

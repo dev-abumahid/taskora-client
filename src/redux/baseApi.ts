@@ -87,6 +87,9 @@ export const baseApi = createApi({
     "REFERRAL",
     "FAVORITE",
     "CARD",
+    "ADMIN_DASHBOARD",
+    "AUDIT_LOG",
+    "ADMIN_USER",
   ],
   endpoints: () => ({}),
 });
