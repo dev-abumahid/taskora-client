@@ -35,6 +35,7 @@ import TermsOfServicePage from "@/pages/terms-service";
 import TrustSafetyPage from "@/pages/trust-safety";
 import { createBrowserRouter } from "react-router";
 import ErrorPage from "../pages/error-page";
+import ProviderReportPage from "@/dashboard/provider/provider-report";
 
 export const mainRouter = createBrowserRouter([
   {
@@ -190,6 +191,11 @@ export const mainRouter = createBrowserRouter([
             path: "setting",
             handle: { title: "Settings" } satisfies RouteHandle,
             element: <ProviderSettingsPage />,
+          },
+          {
+            path: "report",
+            handle: { title: "Reports" } satisfies RouteHandle,
+            element: <ProviderReportPage />,
           },
           {
             path: "message",
