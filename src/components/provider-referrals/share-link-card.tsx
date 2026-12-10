@@ -1,13 +1,23 @@
 import { Button } from "@/components/ui/button";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
-import { Check, Copy, MessageCircle, Send, Share2 } from "lucide-react";
+import {
+  Check,
+  Copy,
+  MessageCircle,
+  MessageSquareText,
+  Send,
+  Share2,
+} from "lucide-react";
 import { useState } from "react";
-import { messengerUrl, referralMessage, whatsAppUrl } from "./referral-share";
+import { messengerUrl, smsUrl, whatsAppUrl } from "./referral-share";
+import { REWARD_PROGRAMS, type T_reward_program } from "./reward-programs";
 
 type ShareLinkCardProps = {
   referralCode: string;
   referralLink: string;
-  registrationReward: number;
+  /** The reward quoted in the shared message. */
+  reward: number;
+  program?: T_reward_program;
 };
 
 const SHARE_BUTTON = "h-10 flex-1 gap-2 px-2";
@@ -16,15 +26,13 @@ const SHARE_BUTTON = "h-10 flex-1 gap-2 px-2";
 export function ShareLinkCard({
   referralCode,
   referralLink,
-  registrationReward,
+  reward,
+  program = "provider",
 }: ShareLinkCardProps) {
+  const config = REWARD_PROGRAMS[program];
   const { copied, copy } = useCopyToClipboard();
   const [notice, setNotice] = useState("");
-  const message = referralMessage(
-    referralCode,
-    referralLink,
-    registrationReward,
-  );
+  const message = config.shareMessage(referralCode, referralLink, reward);
   const disabled = !referralLink;
 
   const shareOnMessenger = async () => {
@@ -99,6 +107,14 @@ export function ShareLinkCard({
             <Send aria-hidden />
             <span className="hidden sm:inline">Messenger</span>
           </Button>
+          {config.shareBySms && (
+            <Button asChild className={SHARE_BUTTON} disabled={disabled}>
+              <a href={smsUrl(message)} aria-label="Share by text message">
+                <MessageSquareText aria-hidden />
+                <span className="hidden sm:inline">Message</span>
+              </a>
+            </Button>
+          )}
         </div>
         <p role="status" className="text-xs text-muted-foreground empty:hidden">
           {notice}

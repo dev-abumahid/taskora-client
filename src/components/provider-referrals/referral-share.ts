@@ -2,10 +2,6 @@ const FACEBOOK_APP_ID = import.meta.env.VITE_FACEBOOK_APP_ID as
   | string
   | undefined;
 
-/** The text the Flutter app shared on WhatsApp and SMS. */
-export const referralMessage = (code: string, link: string, reward: number) =>
-  `🚀 Join Taskora as a Provider! Use my referral code ${code} and earn $${reward} reward after completing your first job. Sign up: ${link}`;
-
 export const whatsAppUrl = (message: string) =>
   `https://wa.me/?text=${encodeURIComponent(message)}`;
 

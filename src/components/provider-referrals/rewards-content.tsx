@@ -10,7 +10,8 @@ import { ReferralRewardCard } from "./referral-reward-card";
 import { ReferralsSection } from "./referrals-section";
 import { RegistrationRewardCard } from "./registration-reward-card";
 import { RewardHistorySection } from "./reward-history-section";
-import { REWARDS_TAB_VALUES, REWARDS_TABS } from "./rewards-tabs";
+import { REWARD_PROGRAMS, type T_reward_program } from "./reward-programs";
+import { REWARDS_TAB_VALUES } from "./rewards-tabs";
 import { RewardsSkeleton } from "./rewards-skeleton";
 import { TransactionHistorySection } from "./transaction-history-section";
 
@@ -18,8 +19,13 @@ import { TransactionHistorySection } from "./transaction-history-section";
 const TAB_TRIGGER =
   "h-auto min-h-12 rounded-lg border-0 font-sans px-1.5 py-2 text-sm leading-tight font-semibold whitespace-normal text-muted-foreground data-[state=active]:bg-accent data-[state=active]:text-accent-foreground data-[state=active]:shadow-none sm:text-base dark:data-[state=active]:bg-accent dark:data-[state=active]:text-accent-foreground";
 
-/** Reward cards, then Reward History / Transactions / Referred Providers. */
-export function RewardsContent() {
+/** Reward cards, then reward history / transactions / referrals tabs. */
+export function RewardsContent({
+  program = "provider",
+}: {
+  program?: T_reward_program;
+}) {
+  const config = REWARD_PROGRAMS[program];
   const summary = useGetReferralSummaryQuery(undefined, {
     refetchOnMountOrArgChange: true,
   });
@@ -50,10 +56,12 @@ export function RewardsContent() {
             <RegistrationRewardCard
               progress={progress ?? data.progress}
               rules={data.programRules}
+              program={program}
             />
             <ReferralRewardCard
               wallet={wallet ?? data.wallet}
               rules={data.programRules}
+              program={program}
             />
           </div>
           <Tabs
@@ -62,24 +70,21 @@ export function RewardsContent() {
             className="gap-4"
           >
             <TabsList className="grid h-auto w-full grid-cols-3 gap-0 rounded-lg border bg-card p-0">
-              {REWARDS_TABS.map((item) => (
-                <TabsTrigger
-                  key={item.value}
-                  value={item.value}
-                  className={TAB_TRIGGER}
-                >
-                  {item.label}
+              {REWARDS_TAB_VALUES.map((value) => (
+                <TabsTrigger key={value} value={value} className={TAB_TRIGGER}>
+                  <span className="sm:hidden">{config.shortTabs[value]}</span>
+                  <span className="hidden sm:inline">{config.tabs[value]}</span>
                 </TabsTrigger>
               ))}
             </TabsList>
             <TabsContent value="rewards">
-              <RewardHistorySection />
+              <RewardHistorySection program={program} />
             </TabsContent>
             <TabsContent value="transactions">
-              <TransactionHistorySection />
+              <TransactionHistorySection program={program} />
             </TabsContent>
             <TabsContent value="referred">
-              <ReferralsSection summary={data} />
+              <ReferralsSection summary={data} program={program} />
             </TabsContent>
           </Tabs>
         </div>

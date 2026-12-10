@@ -13,6 +13,8 @@ export type T_wallet_summary = {
   pendingBalance: number;
   reservedBalance: number;
   withdrawnTotal: number;
+  /** Cashback spent on payments (seeker wallet). */
+  redeemedTotal: number;
   reversedTotal: number;
   currency: string;
   withdrawalEnabled: boolean;
@@ -88,6 +90,8 @@ export type T_paged<T> = {
 export type T_date_bounds = { from?: string; to?: string };
 
 export type T_wallet_rewards_args = T_date_bounds & {
+  /** provider (default) or seeker. */
+  program?: string;
   page: number;
   limit: number;
   status?: string;
@@ -95,12 +99,16 @@ export type T_wallet_rewards_args = T_date_bounds & {
 };
 
 export type T_wallet_transactions_args = T_date_bounds & {
+  /** provider_rewards (default) or seeker_cashback. */
+  walletType?: string;
   page: number;
   limit: number;
   transactionType?: string;
 };
 
 export type T_referred_users_args = T_date_bounds & {
+  /** provider (default) or seeker. */
+  program?: string;
   page: number;
   limit: number;
   status?: string;

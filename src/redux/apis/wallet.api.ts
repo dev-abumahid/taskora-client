@@ -61,6 +61,7 @@ const toWallet = (raw: Json): T_wallet_summary => {
     pendingBalance: num(raw.pendingBalance),
     reservedBalance: num(raw.reservedBalance),
     withdrawnTotal: num(raw.withdrawnTotal),
+    redeemedTotal: num(raw.redeemedTotal),
     reversedTotal: num(raw.reversedTotal),
     currency: str(raw.currency) || "AUD",
     withdrawalEnabled,
@@ -194,7 +195,7 @@ const walletApi = baseApi.injectEndpoints({
       providesTags: ["WALLET"],
     }),
 
-    /** The provider's rewards (program=provider). */
+    /** Rewards of a program (provider unless `program` is given). */
     getWalletRewards: builder.query<
       T_paged<T_wallet_reward>,
       T_wallet_rewards_args
@@ -208,7 +209,7 @@ const walletApi = baseApi.injectEndpoints({
       providesTags: ["WALLET"],
     }),
 
-    /** Ledger of the provider rewards wallet. */
+    /** Ledger of a wallet (provider_rewards unless `walletType` is given). */
     getWalletTransactions: builder.query<
       T_paged<T_wallet_transaction>,
       T_wallet_transactions_args
@@ -222,7 +223,7 @@ const walletApi = baseApi.injectEndpoints({
       providesTags: ["WALLET"],
     }),
 
-    /** Providers this provider referred. */
+    /** People the user referred, in a program (provider by default). */
     getReferredUsers: builder.query<
       T_paged<T_referred_user>,
       T_referred_users_args

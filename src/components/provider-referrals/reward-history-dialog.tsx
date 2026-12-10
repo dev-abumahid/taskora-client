@@ -5,22 +5,23 @@ import { toBounds, type T_date_range } from "./date-range";
 import { FilterSelect } from "./filter-select";
 import { HistoryDialogBody } from "./history-dialog";
 import { RewardItem } from "./reward-item";
-import {
-  ALL,
-  filterParam,
-  DIALOG_LIMIT,
-  REWARD_STATUS_OPTIONS,
-  REWARD_TYPE_OPTIONS,
-} from "./wallet-filters";
+import { REWARD_PROGRAMS, type T_reward_program } from "./reward-programs";
+import { ALL, filterParam, DIALOG_LIMIT } from "./wallet-filters";
 
 /** All rewards, filtered by status, type and date, 10 per page. */
-export function RewardHistoryDialogBody() {
+export function RewardHistoryDialogBody({
+  program,
+}: {
+  program: T_reward_program;
+}) {
+  const config = REWARD_PROGRAMS[program];
   const [status, setStatus] = useState(ALL);
   const [rewardType, setRewardType] = useState(ALL);
   const [range, setRange] = useState<T_date_range | null>(null);
   const [page, setPage] = useState(1);
   const { data, isLoading, isFetching, isError, refetch } =
     useGetWalletRewardsQuery({
+      program,
       page,
       limit: DIALOG_LIMIT,
       status: filterParam(status),
@@ -42,13 +43,13 @@ export function RewardHistoryDialogBody() {
           <FilterSelect
             label="Status"
             value={status}
-            options={REWARD_STATUS_OPTIONS}
+            options={config.rewardStatusOptions}
             onChange={filtered(setStatus)}
           />
           <FilterSelect
             label="Reward type"
             value={rewardType}
-            options={REWARD_TYPE_OPTIONS}
+            options={config.rewardTypeOptions}
             onChange={filtered(setRewardType)}
           />
           <DateRangeFilter value={range} onChange={filtered(setRange)} />

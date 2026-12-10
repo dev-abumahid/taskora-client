@@ -9,6 +9,7 @@ import { toBounds, type T_date_range } from "./date-range";
 import { FilterSelect } from "./filter-select";
 import { HistoryDialogBody } from "./history-dialog";
 import { ReferredUserItem } from "./referred-user-item";
+import { REWARD_PROGRAMS, type T_reward_program } from "./reward-programs";
 import {
   ALL,
   filterParam,
@@ -16,8 +17,13 @@ import {
   REFERRED_STATUS_OPTIONS,
 } from "./wallet-filters";
 
-/** All referred providers: search, status and date filters, 20 per page. */
-export function ReferredUsersDialogBody() {
+/** Everyone referred in a program: search, status and date filters, 20 per page. */
+export function ReferredUsersDialogBody({
+  program,
+}: {
+  program: T_reward_program;
+}) {
+  const noun = REWARD_PROGRAMS[program].referredNoun;
   const { register, control } = useForm({ defaultValues: { search: "" } });
   const search = useDebouncedValue(
     useWatch({ control, name: "search" }).trim(),
@@ -31,6 +37,7 @@ export function ReferredUsersDialogBody() {
 
   const { data, isLoading, isFetching, isError, refetch } =
     useGetReferredUsersQuery({
+      program,
       page,
       limit: REFERRED_DIALOG_LIMIT,
       status: filterParam(status),
@@ -50,7 +57,7 @@ export function ReferredUsersDialogBody() {
             />
             <Input
               type="search"
-              aria-label="Search referred providers"
+              aria-label={`Search referred ${noun}`}
               placeholder="Search by name or email..."
               className="pl-9"
               {...register("search")}
@@ -79,7 +86,7 @@ export function ReferredUsersDialogBody() {
       isError={isError}
       isEmpty={!data?.items.length}
       onRetry={refetch}
-      errorMessage="Failed to load referred providers."
+      errorMessage={`Failed to load referred ${noun}.`}
       emptyMessage={
         filtered
           ? "No referred users found. Try adjusting your search, status, or date filter."

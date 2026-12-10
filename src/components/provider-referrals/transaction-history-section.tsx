@@ -1,23 +1,28 @@
 import { useGetWalletTransactionsQuery } from "@/redux/apis/wallet.api";
-import { PATHS } from "@/routes/paths";
 import { HistoryCard } from "./history-card";
 import { TransactionItem } from "./transaction-item";
+import { REWARD_PROGRAMS, type T_reward_program } from "./reward-programs";
 import { PREVIEW_LIMIT } from "./wallet-filters";
 
 /** "Transactions" tab: latest ledger entries; "View all" opens their page. */
-export function TransactionHistorySection() {
+export function TransactionHistorySection({
+  program = "provider",
+}: {
+  program?: T_reward_program;
+}) {
+  const config = REWARD_PROGRAMS[program];
   const { data, isLoading, isError, refetch } = useGetWalletTransactionsQuery(
-    { page: 1, limit: PREVIEW_LIMIT },
+    { walletType: config.walletType, page: 1, limit: PREVIEW_LIMIT },
     { refetchOnMountOrArgChange: true },
   );
   const items = data?.items ?? [];
 
   return (
     <HistoryCard
-      title="Ledger Transactions"
+      title={config.ledgerTitle}
       total={data?.total ?? 0}
       shown={items.length}
-      viewAll={{ to: PATHS.providerWalletTransactions }}
+      viewAll={{ to: config.transactionsPath }}
       isLoading={isLoading}
       isError={isError}
       onRetry={refetch}

@@ -44,6 +44,8 @@ import { createBrowserRouter } from "react-router";
 import ErrorPage from "../pages/error-page";
 import { RouteGuard } from "./route-guard";
 import SeekerPaymentPage from "@/dashboard/seeker/seeker-payment";
+import SeekerWalletPage from "@/dashboard/seeker/seeker-wallet";
+import SeekerWalletTransactionsPage from "@/dashboard/seeker/seeker-wallet-transactions";
 
 export const mainRouter = createBrowserRouter([
   {
@@ -245,6 +247,16 @@ export const mainRouter = createBrowserRouter([
             path: "payment",
             handle: { title: "Payments" } satisfies RouteHandle,
             element: <SeekerPaymentPage />,
+          },
+          {
+            path: "reward",
+            handle: { title: "Rewards & Wallets" } satisfies RouteHandle,
+            element: <SeekerWalletPage />,
+          },
+          {
+            path: "reward/transactions",
+            handle: { title: "Transactions" } satisfies RouteHandle,
+            element: <SeekerWalletTransactionsPage />,
           },
         ],
       },

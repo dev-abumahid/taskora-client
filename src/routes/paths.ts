@@ -19,6 +19,8 @@ export const PATHS = {
   providerHome: "/dashboard/provider",
   providerChat: "/dashboard/provider/message",
   providerReferrals: "/dashboard/provider/referral",
+  seekerWallet: "/dashboard/seeker/reward",
+  seekerWalletTransactions: "/dashboard/seeker/reward/transactions",
   providerWalletTransactions: "/dashboard/provider/referral/transactions",
   /** Notifications page of any dashboard role. */
   roleNotifications: (role: string) => `/dashboard/${role}/notification`,

@@ -19,6 +19,7 @@ const DEFAULT_WALLET: T_wallet_summary = {
   pendingBalance: 0,
   reservedBalance: 0,
   withdrawnTotal: 0,
+  redeemedTotal: 0,
   reversedTotal: 0,
   currency: "AUD",
   withdrawalEnabled: true,

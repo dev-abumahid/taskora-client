@@ -2,7 +2,6 @@ import { DetailsBackButton } from "@/components/provider-feed-details/details-ba
 import { QueryState } from "@/components/shared/query-state";
 import { Button } from "@/components/ui/button";
 import { useGetWalletTransactionsQuery } from "@/redux/apis/wallet.api";
-import { PATHS } from "@/routes/paths";
 import { RotateCw } from "lucide-react";
 import { useState } from "react";
 import { DateRangeFilter } from "./date-range-filter";
@@ -11,21 +10,23 @@ import { FilterSelect } from "./filter-select";
 import { ListSkeleton } from "./list-skeleton";
 import { TransactionItem } from "./transaction-item";
 import { TransactionsPager } from "./transactions-pager";
-import {
-  ALL,
-  DIALOG_LIMIT,
-  TRANSACTION_TYPE_OPTIONS,
-  filterParam,
-} from "./wallet-filters";
+import { REWARD_PROGRAMS, type T_reward_program } from "./reward-programs";
+import { ALL, DIALOG_LIMIT, filterParam } from "./wallet-filters";
 
 /** Every ledger entry: type and date filters, refresh, 10 per page. */
-export function WalletTransactionsContent() {
+export function WalletTransactionsContent({
+  program = "provider",
+}: {
+  program?: T_reward_program;
+}) {
+  const config = REWARD_PROGRAMS[program];
   const [transactionType, setTransactionType] = useState(ALL);
   const [range, setRange] = useState<T_date_range | null>(null);
   const [page, setPage] = useState(1);
   const { data, isLoading, isFetching, isError, refetch } =
     useGetWalletTransactionsQuery(
       {
+        walletType: config.walletType,
         page,
         limit: DIALOG_LIMIT,
         transactionType: filterParam(transactionType),
@@ -38,10 +39,10 @@ export function WalletTransactionsContent() {
   return (
     <div className="flex flex-col gap-6 py-4 lg:py-6">
       <header className="flex items-center gap-3">
-        <DetailsBackButton fallback={PATHS.providerReferrals} />
+        <DetailsBackButton fallback={config.rewardsPath} />
         <div className="min-w-0">
           <h1 className="font-sans text-lg font-bold text-foreground sm:text-xl">
-            Wallet Ledger Transactions
+            {config.ledgerPageTitle}
           </h1>
           {data && (
             <p className="text-xs text-muted-foreground">
@@ -57,7 +58,7 @@ export function WalletTransactionsContent() {
             className="sm:w-auto sm:flex-1"
             label="Transaction type"
             value={transactionType}
-            options={TRANSACTION_TYPE_OPTIONS}
+            options={config.transactionTypeOptions}
             onChange={(value) => {
               setTransactionType(value);
               setPage(1);

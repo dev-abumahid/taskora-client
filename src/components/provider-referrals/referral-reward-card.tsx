@@ -1,20 +1,32 @@
 import type { T_program_rules, T_wallet_summary } from "@/types/wallet";
 import { Users } from "lucide-react";
+import { REWARD_PROGRAMS, type T_reward_program } from "./reward-programs";
 import { dollars } from "./wallet-format";
 
 type ReferralRewardCardProps = {
   wallet: T_wallet_summary;
   rules: T_program_rules;
+  program?: T_reward_program;
 };
 
-/** Referral reward per provider, and the wallet's five balances. */
-export function ReferralRewardCard({ wallet, rules }: ReferralRewardCardProps) {
-  const reward = dollars(rules.referralReward, 0);
+/** Referral reward per referral, and the wallet's five balances. */
+export function ReferralRewardCard({
+  wallet,
+  rules,
+  program = "provider",
+}: ReferralRewardCardProps) {
+  const config = REWARD_PROGRAMS[program];
+  const reward = dollars(
+    rules.referralReward || config.fallbackReferralReward,
+    0,
+  );
+  const spent =
+    program === "seeker" ? wallet.redeemedTotal : wallet.withdrawnTotal;
   const stats = [
     [
       "Available Balance",
       wallet.availableBalance,
-      "Available to withdraw",
+      config.availableSubtitle,
       "text-success",
     ],
     [
@@ -24,12 +36,7 @@ export function ReferralRewardCard({ wallet, rules }: ReferralRewardCardProps) {
       "text-warning",
     ],
     ["Reserved Balance", wallet.reservedBalance, "In processing", "text-gold"],
-    [
-      "Withdrawn Total",
-      wallet.withdrawnTotal,
-      "Transferred to bank",
-      "text-sky",
-    ],
+    [config.spentLabel, spent, config.spentSubtitle, "text-sky"],
     [
       "Reversed Total",
       wallet.reversedTotal,

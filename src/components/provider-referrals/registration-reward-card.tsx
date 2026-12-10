@@ -1,11 +1,13 @@
 import type { T_program_rules, T_referral_progress } from "@/types/wallet";
 import { cn } from "cn";
 import { Gift } from "lucide-react";
+import { REWARD_PROGRAMS, type T_reward_program } from "./reward-programs";
 import { dollars } from "./wallet-format";
 
 type RegistrationRewardCardProps = {
   progress: T_referral_progress;
   rules: T_program_rules;
+  program?: T_reward_program;
 };
 
 /** Share of the qualifying task amount done so far, 0–1. */
@@ -19,13 +21,20 @@ function progressRatio({ minimum, remaining }: T_referral_progress) {
 export function RegistrationRewardCard({
   progress,
   rules,
+  program = "provider",
 }: RegistrationRewardCardProps) {
+  const config = REWARD_PROGRAMS[program];
   const ratio = progressRatio(progress);
   const completed = progress.qualified || ratio >= 1;
   const percent = completed ? 100 : Math.round(ratio * 100);
-  const reward = dollars(rules.registrationReward, 0);
+  const reward = dollars(
+    rules.registrationReward || config.fallbackRegistrationReward,
+    0,
+  );
   const threshold = dollars(
-    progress.minimum > 0 ? progress.minimum : rules.minimumTaskAmount,
+    progress.minimum ||
+      rules.minimumTaskAmount ||
+      config.fallbackThreshold,
     0,
   );
 
@@ -59,8 +68,8 @@ export function RegistrationRewardCard({
       </div>
       <p className="text-xs text-muted-foreground">
         {completed
-          ? `Congratulations! You completed tasks worth ${threshold} and unlocked your ${reward} registration reward.`
-          : `Complete tasks worth ${threshold} combined to unlock your ${reward} registration reward.`}
+          ? config.registrationDoneText(threshold, reward)
+          : config.registrationText(threshold, reward)}
       </p>
       <div
         role="progressbar"

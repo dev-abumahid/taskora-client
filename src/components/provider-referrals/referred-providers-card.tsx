@@ -4,15 +4,19 @@ import { HistoryCard } from "./history-card";
 import { HistoryDialog } from "./history-dialog";
 import { ReferredUserItem } from "./referred-user-item";
 import { ReferredUsersDialogBody } from "./referred-users-dialog";
+import { REWARD_PROGRAMS, type T_reward_program } from "./reward-programs";
 import { PREVIEW_LIMIT } from "./wallet-filters";
 
-const EMPTY = "Share your referral link above to earn rewards!";
-
-/** The 5 latest referred providers; all of them in a dialog. */
-export function ReferredProvidersCard() {
+/** The 5 latest people referred in a program; all of them in a dialog. */
+export function ReferredProvidersCard({
+  program = "provider",
+}: {
+  program?: T_reward_program;
+}) {
+  const config = REWARD_PROGRAMS[program];
   const [open, setOpen] = useState(false);
   const { data, isLoading, isError, refetch } = useGetReferredUsersQuery(
-    { page: 1, limit: PREVIEW_LIMIT },
+    { program, page: 1, limit: PREVIEW_LIMIT },
     { refetchOnMountOrArgChange: true },
   );
   const items = data?.items ?? [];
@@ -20,17 +24,17 @@ export function ReferredProvidersCard() {
   return (
     <>
       <HistoryCard
-        title="Your Referred Providers"
+        title={config.referredTitle}
         total={data?.total ?? 0}
         shown={items.length}
         viewAll={{ onClick: () => setOpen(true) }}
         isLoading={isLoading}
         isError={isError}
         onRetry={refetch}
-        errorMessage="Failed to load referred providers."
-        emptyTitle="No referred providers yet"
-        emptyMessage={EMPTY}
-        totalNoun="providers"
+        errorMessage={`Failed to load referred ${config.referredNoun}.`}
+        emptyTitle={config.referredEmptyTitle}
+        emptyMessage={config.referredEmptyMessage}
+        totalNoun={config.referredNoun}
       >
         {items.map((user) => (
           <ReferredUserItem key={user.id} user={user} />
@@ -39,10 +43,10 @@ export function ReferredProvidersCard() {
       <HistoryDialog
         open={open}
         onOpenChange={setOpen}
-        title="Your Referred Providers"
+        title={config.referredTitle}
         description="Everyone who signed up with your referral link."
       >
-        <ReferredUsersDialogBody />
+        <ReferredUsersDialogBody program={program} />
       </HistoryDialog>
     </>
   );

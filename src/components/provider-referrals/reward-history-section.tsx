@@ -4,13 +4,19 @@ import { HistoryCard } from "./history-card";
 import { HistoryDialog } from "./history-dialog";
 import { RewardHistoryDialogBody } from "./reward-history-dialog";
 import { RewardItem } from "./reward-item";
+import { REWARD_PROGRAMS, type T_reward_program } from "./reward-programs";
 import { PREVIEW_LIMIT } from "./wallet-filters";
 
 /** "Reward History" tab: latest rewards, all of them in a dialog. */
-export function RewardHistorySection() {
+export function RewardHistorySection({
+  program = "provider",
+}: {
+  program?: T_reward_program;
+}) {
+  const config = REWARD_PROGRAMS[program];
   const [open, setOpen] = useState(false);
   const { data, isLoading, isError, refetch } = useGetWalletRewardsQuery(
-    { page: 1, limit: PREVIEW_LIMIT },
+    { program, page: 1, limit: PREVIEW_LIMIT },
     { refetchOnMountOrArgChange: true },
   );
   const items = data?.items ?? [];
@@ -18,7 +24,7 @@ export function RewardHistorySection() {
   return (
     <>
       <HistoryCard
-        title="Reward History"
+        title={config.rewardHistoryTitle}
         total={data?.total ?? 0}
         shown={items.length}
         viewAll={{ onClick: () => setOpen(true) }}
@@ -36,10 +42,10 @@ export function RewardHistorySection() {
       <HistoryDialog
         open={open}
         onOpenChange={setOpen}
-        title="Your Reward History"
-        description="Registration and referral rewards you have earned."
+        title={config.rewardDialogTitle}
+        description={config.rewardDialogDescription}
       >
-        <RewardHistoryDialogBody />
+        <RewardHistoryDialogBody program={program} />
       </HistoryDialog>
     </>
   );
