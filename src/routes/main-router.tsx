@@ -1,5 +1,6 @@
 import type { RouteHandle } from "@/components/shared/dashboard-breadcrumb";
 import AdminOverViewPage from "@/dashboard/admin/admin-overview";
+import AdminProviderManagementPage from "@/dashboard/admin/admin-provider-management";
 import AdminSeekerManagementPage from "@/dashboard/admin/admin-seeker-management";
 import ChatPage from "@/dashboard/common/chat";
 import NotificationPage from "@/dashboard/common/notification";
@@ -282,6 +283,11 @@ export const mainRouter = createBrowserRouter([
             path: "seekers",
             handle: { title: "Seekers" } satisfies RouteHandle,
             element: <AdminSeekerManagementPage />,
+          },
+          {
+            path: "providers",
+            handle: { title: "Providers" } satisfies RouteHandle,
+            element: <AdminProviderManagementPage />,
           },
         ],
       },

@@ -6,9 +6,16 @@ const STYLES: Record<string, string> = {
   inactive: "border-primary bg-accent text-primary",
   deleted: "border-destructive bg-destructive/10 text-destructive",
   suspended: "border-muted-foreground bg-muted text-muted-foreground",
+  // Provider verification
+  verified: "border-success bg-success/10 text-success",
+  approved: "border-success bg-success/10 text-success",
+  submitted: "border-primary bg-accent text-primary",
+  pending: "border-warning bg-warning/10 text-warning",
+  in_review: "border-warning bg-warning/10 text-warning",
+  rejected: "border-destructive bg-destructive/10 text-destructive",
 };
 
-/** Account status pill: Active, Inactive, Deleted, Suspended. */
+/** Account or verification status pill, e.g. Active, Inactive, Pending, Approved. */
 export function UserStatusBadge({ status }: { status: string }) {
   return (
     <span

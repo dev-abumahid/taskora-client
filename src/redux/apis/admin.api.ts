@@ -1,6 +1,8 @@
 import type {
   T_admin_dashboard_summary,
   T_admin_jobs_chart,
+  T_admin_provider_detail,
+  T_admin_providers_page,
   T_admin_revenue_chart,
   T_admin_seeker_detail,
   T_admin_seekers_page,
@@ -13,6 +15,16 @@ import { baseApi } from "../baseApi";
 /** Same page size as the Flutter admin app. */
 export const AUDIT_LOG_PAGE_SIZE = 30;
 export const ADMIN_USERS_PAGE_SIZE = 30;
+
+/** Query string shared by the seeker and provider lists. */
+const userListParams = ({ page, search, isActive }: T_admin_users_query) => ({
+  page,
+  limit: ADMIN_USERS_PAGE_SIZE,
+  sortBy: "createdAt",
+  order: "DESC",
+  ...(search ? { search } : {}),
+  ...(isActive === undefined ? {} : { isActive }),
+});
 
 const adminApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
@@ -79,17 +91,10 @@ const adminApi = baseApi.injectEndpoints({
       ApiResponse<T_admin_seekers_page>,
       T_admin_users_query
     >({
-      query: ({ page, search, isActive }) => ({
+      query: (query) => ({
         url: "/admin/seekers",
         method: "GET",
-        params: {
-          page,
-          limit: ADMIN_USERS_PAGE_SIZE,
-          sortBy: "createdAt",
-          order: "DESC",
-          ...(search ? { search } : {}),
-          ...(isActive === undefined ? {} : { isActive }),
-        },
+        params: userListParams(query),
       }),
       providesTags: ["ADMIN_USER"],
     }),
@@ -100,6 +105,30 @@ const adminApi = baseApi.injectEndpoints({
     >({
       query: (seekerId) => ({
         url: `/admin/seekers/${seekerId}`,
+        method: "GET",
+      }),
+      providesTags: ["ADMIN_USER"],
+    }),
+
+    /** One page of providers, filtered by name / email and active state. */
+    getAdminProviders: builder.query<
+      ApiResponse<T_admin_providers_page>,
+      T_admin_users_query
+    >({
+      query: (query) => ({
+        url: "/admin/providers",
+        method: "GET",
+        params: userListParams(query),
+      }),
+      providesTags: ["ADMIN_USER"],
+    }),
+
+    getAdminProviderDetail: builder.query<
+      ApiResponse<T_admin_provider_detail>,
+      string
+    >({
+      query: (providerId) => ({
+        url: `/admin/providers/${providerId}`,
         method: "GET",
       }),
       providesTags: ["ADMIN_USER"],
@@ -132,6 +161,8 @@ export const {
   useGetAuditLogsInfiniteQuery,
   useGetAdminSeekersQuery,
   useGetAdminSeekerDetailQuery,
+  useGetAdminProvidersQuery,
+  useGetAdminProviderDetailQuery,
   useDeactivateUserMutation,
   useReactivateUserMutation,
 } = adminApi;

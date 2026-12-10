@@ -55,6 +55,9 @@ export type T_admin_user_status = string;
 /** Status filter on the admin user lists; "all" sends no filter. */
 export type T_admin_user_status_filter = "all" | "active" | "inactive";
 
+/** Entry in a seeker / provider detail's recent activity. */
+export type T_admin_user_activity = { type: string; title: string };
+
 /** Query for GET /admin/seekers (and /admin/providers). */
 export type T_admin_users_query = {
   page: number;
@@ -89,5 +92,35 @@ export type T_admin_seeker_detail = {
   totalJobs: number;
   joinedAt: string;
   phone?: string | null;
-  recentActivity?: { type: string; title: string }[] | null;
+  recentActivity?: T_admin_user_activity[] | null;
+};
+
+/** Row of GET /admin/providers */
+export type T_admin_provider = {
+  id: string;
+  name?: string | null;
+  category?: string | null;
+  /** May arrive as a string, e.g. "4.5". */
+  rating?: number | string | null;
+  status: T_admin_user_status;
+  joinedAt: string;
+  /** In dollars. */
+  totalEarnings: number;
+  currency: string;
+  verificationStatus: string;
+};
+
+export type T_admin_providers_page = {
+  items: T_admin_provider[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+};
+
+/** GET /admin/providers/:id */
+export type T_admin_provider_detail = T_admin_provider & {
+  email?: string | null;
+  phone?: string | null;
+  recentActivity?: T_admin_user_activity[] | null;
 };
