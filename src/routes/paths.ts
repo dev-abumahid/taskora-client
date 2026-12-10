@@ -9,6 +9,7 @@ export const PATHS = {
   becomeProvider: "/become-provider",
   postTask: "/seeker/post-task",
   taskPreview: (taskId: string) => `/seeker/task/${taskId}`,
+  providerFeed: "/dashboard/provider/feed",
   providerFeedDetails: (jobId: string) => `/dashboard/provider/feed/${jobId}`,
   login: "/login",
   signup: "/signup",

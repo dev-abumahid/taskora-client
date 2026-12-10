@@ -145,7 +145,10 @@ const authApi = baseApi.injectEndpoints({
     }),
 
     /** Saves first/last name (and Google photo) on the Taskora profile. */
-    updateProfile: builder.mutation<ApiResponse<unknown>, T_profile_update_request>({
+    updateProfile: builder.mutation<
+      ApiResponse<unknown>,
+      T_profile_update_request
+    >({
       query: (body) => ({ url: "/me/profile", method: "POST", body }),
       invalidatesTags: ["ME"],
     }),

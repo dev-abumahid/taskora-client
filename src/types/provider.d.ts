@@ -56,7 +56,11 @@ export type T_my_bids_query = T_feed_query & {
 /** GET /bids/my/counts response data. */
 export type T_bid_counts = Record<T_bid_status, number>;
 
-export type T_service_status = "to_do" | "in_progress" | "completed" | "cancelled";
+export type T_service_status =
+  | "to_do"
+  | "in_progress"
+  | "completed"
+  | "cancelled";
 
 /** A job the provider was hired for (GET /jobs/my-services). */
 export type T_my_service = {
@@ -95,4 +99,41 @@ export type T_service_counts = Record<T_service_status, number>;
 export type T_job_status_update = {
   jobId: string;
   status: Extract<T_service_status, "in_progress" | "completed">;
+};
+
+/** The provider's own bid on a job, as returned with the job's details. */
+export type T_job_my_bid = {
+  id: string;
+  price: number;
+  status: "submitted" | "accepted" | "declined" | (string & {});
+};
+
+export type T_job_photo = {
+  fileUrl: string;
+  sortOrder?: number;
+};
+
+/** GET /jobs/{id} response data (FeedDetailData in Flutter). */
+export type T_job_detail = {
+  id: string;
+  jobRef?: string;
+  title: string;
+  description?: string;
+  locationText?: string;
+  budgetPrice?: number;
+  status: string;
+  category?: { id?: string; name?: string } | null;
+  photos?: T_job_photo[];
+  postedBy?: string;
+  createdAt?: string;
+  shortTerm?: boolean;
+  serviceDuration?: string | null;
+  currency?: string;
+  myBid?: T_job_my_bid | null;
+};
+
+/** Body of POST /jobs/{id}/bids and PATCH /bids/{id}. */
+export type T_bid_body = {
+  price: number;
+  message: string;
 };

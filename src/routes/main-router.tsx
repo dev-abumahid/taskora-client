@@ -27,6 +27,7 @@ import BecomeProviderPage from "@/pages/become-provider";
 import LoginPage from "@/pages/auth/login";
 import SignupPage from "@/pages/auth/signup";
 import AuthCallbackPage from "@/pages/auth/auth-callback";
+import ProviderFeedDetailsPage from "@/dashboard/provider/provider-feed-details";
 
 export const mainRouter = createBrowserRouter([
   {
@@ -132,6 +133,11 @@ export const mainRouter = createBrowserRouter([
             path: "feed",
             handle: { title: "Feed" } satisfies RouteHandle,
             element: <ProviderFeedPage />,
+          },
+          {
+            path: "feed/:id",
+            handle: { title: "Service Details" } satisfies RouteHandle,
+            element: <ProviderFeedDetailsPage />,
           },
           {
             path: "bid",

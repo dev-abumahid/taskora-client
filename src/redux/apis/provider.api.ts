@@ -2,6 +2,7 @@ import type { ApiResponse } from "@/types/global.types";
 import type {
   T_feed_page,
   T_feed_query,
+  T_job_detail,
   T_job_status_update,
   T_my_services_page,
   T_my_services_query,
@@ -83,6 +84,15 @@ const providerApi = baseApi.injectEndpoints({
       providesTags: ["MY_SERVICE"],
     }),
 
+    /** One job's details, including the provider's own bid on it. */
+    getJobDetail: builder.query<ApiResponse<T_job_detail>, string>({
+      query: (jobId) => ({
+        url: `/jobs/${encodeURIComponent(jobId)}`,
+        method: "GET",
+      }),
+      providesTags: (_result, _error, jobId) => [{ type: "JOB", id: jobId }],
+    }),
+
     /** Number of services in each tab. */
     getMyServiceCounts: builder.query<ApiResponse<T_service_counts>, void>({
       query: () => ({ url: "/jobs/my-services/counts", method: "GET" }),
@@ -106,6 +116,7 @@ const providerApi = baseApi.injectEndpoints({
 
 export const {
   useGetProviderFeedInfiniteQuery,
+  useGetJobDetailQuery,
   useGetMyServicesInfiniteQuery,
   useGetMyServiceCountsQuery,
   useUpdateJobStatusMutation,

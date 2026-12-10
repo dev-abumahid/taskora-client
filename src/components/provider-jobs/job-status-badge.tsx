@@ -8,6 +8,7 @@ const STOPPED = "border-destructive bg-destructive/10 text-destructive";
 /** Label and colours per job / bid status (statusWidget in Flutter). */
 const STATUS_STYLES: Record<string, { label: string; className: string }> = {
   bidding: { label: "Bidding", className: WAITING },
+  submitted: { label: "Bidding", className: WAITING },
   accepted: { label: "Accepted", className: DONE },
   declined: { label: "Declined", className: STOPPED },
   to_do: { label: "To Do", className: "border-primary bg-accent text-primary" },
