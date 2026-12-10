@@ -13,6 +13,10 @@ const STATUS_STYLES: Record<string, { label: string; className: string }> = {
   declined: { label: "Declined", className: STOPPED },
   to_do: { label: "To Do", className: "border-primary bg-accent text-primary" },
   in_progress: { label: "In Progress", className: ACTIVE },
+  inprogress: { label: "In Progress", className: ACTIVE },
+  pending: { label: "Pending", className: ACTIVE },
+  paid: { label: "Paid", className: "border-primary bg-accent text-primary" },
+  refunded: { label: "Refunded", className: STOPPED },
   completed: { label: "Completed", className: DONE },
   cancelled: {
     label: "Cancelled",

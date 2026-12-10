@@ -1,3 +1,4 @@
+import { HeaderIconBadge } from "@/components/shared/header-icon-badge";
 import { Button } from "@/components/ui/button";
 import {
   Popover,
@@ -110,11 +111,7 @@ export function ChatDropdownModal({
         >
           <span className="relative">
             <Mail className="size-5" />
-            {unread > 0 && (
-              <span className="absolute -top-2 -right-2.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[0.625rem] leading-none font-semibold text-primary-foreground tabular-nums">
-                {unread > 99 ? "99+" : unread}
-              </span>
-            )}
+            <HeaderIconBadge count={unread} />
           </span>
         </button>
       </PopoverTrigger>

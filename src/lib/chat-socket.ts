@@ -20,6 +20,9 @@ const ROOM_EVENT: Record<T_chat_kind, string> = {
 /** Badge with the user's total unread direct messages: `{ count }`. */
 export const MESSAGE_BADGE_EVENT = "message.badge";
 
+/** Badge with the user's total unread notifications: `{ count }`. */
+export const NOTIFICATION_BADGE_EVENT = "notification.badge";
+
 let shared: { socket: Socket; token: string; users: number } | null = null;
 let idleTimer: ReturnType<typeof setTimeout> | undefined;
 

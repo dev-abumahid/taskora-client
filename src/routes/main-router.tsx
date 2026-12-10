@@ -1,34 +1,36 @@
 import type { RouteHandle } from "@/components/shared/dashboard-breadcrumb";
-import ProviderMyBidPage from "@/dashboard/provider/provider-my-bid";
-import ProviderFeedPage from "@/dashboard/provider/provider-feed";
 import ProviderBookingsPage from "@/dashboard/provider/provider-bookings";
+import ProviderChatPage from "@/dashboard/provider/provider-chat";
+import ProviderFeedPage from "@/dashboard/provider/provider-feed";
+import ProviderFeedDetailsPage from "@/dashboard/provider/provider-feed-details";
+import ProviderMyBidPage from "@/dashboard/provider/provider-my-bid";
 import ProviderMyServicePage from "@/dashboard/provider/provider-my-service";
+import ProviderNotificationPage from "@/dashboard/provider/provider-notification";
 import ProviderOverviewPage from "@/dashboard/provider/provider-overview";
+import ProviderPaymentPage from "@/dashboard/provider/provider-payment";
 import DashboardLayout from "@/layouts/dashboard-layout";
 import MainLayout from "@/layouts/main-layout";
-import CategoryPage from "@/pages/category";
-import HomePage from "@/pages/home-page";
-import { createBrowserRouter } from "react-router";
-import ErrorPage from "../pages/error-page";
-import ServicesPage from "@/pages/services";
-import HowItWorkPage from "@/pages/how-it-work";
-import ReferralPage from "@/pages/referral";
-import BlogPage from "@/pages/blog";
-import HelpCenterPage from "@/pages/help-center";
-import TrustSafetyPage from "@/pages/trust-safety";
-import FaqPage from "@/pages/faq";
-import ContactUsPage from "@/pages/contact-us";
-import TermsOfServicePage from "@/pages/terms-service";
 import AboutUsPage from "@/pages/about-us";
-import GstInformationPage from "@/pages/gst-information";
-import PrivacyPolicyPage from "@/pages/privacy-policy";
-import InsuranceProtection from "@/pages/insurance-protection";
-import BecomeProviderPage from "@/pages/become-provider";
+import AuthCallbackPage from "@/pages/auth/auth-callback";
 import LoginPage from "@/pages/auth/login";
 import SignupPage from "@/pages/auth/signup";
-import AuthCallbackPage from "@/pages/auth/auth-callback";
-import ProviderFeedDetailsPage from "@/dashboard/provider/provider-feed-details";
-import ProviderChatPage from "@/dashboard/provider/provider-chat";
+import BecomeProviderPage from "@/pages/become-provider";
+import BlogPage from "@/pages/blog";
+import CategoryPage from "@/pages/category";
+import ContactUsPage from "@/pages/contact-us";
+import FaqPage from "@/pages/faq";
+import GstInformationPage from "@/pages/gst-information";
+import HelpCenterPage from "@/pages/help-center";
+import HomePage from "@/pages/home-page";
+import HowItWorkPage from "@/pages/how-it-work";
+import InsuranceProtection from "@/pages/insurance-protection";
+import PrivacyPolicyPage from "@/pages/privacy-policy";
+import ReferralPage from "@/pages/referral";
+import ServicesPage from "@/pages/services";
+import TermsOfServicePage from "@/pages/terms-service";
+import TrustSafetyPage from "@/pages/trust-safety";
+import { createBrowserRouter } from "react-router";
+import ErrorPage from "../pages/error-page";
 
 export const mainRouter = createBrowserRouter([
   {
@@ -154,6 +156,16 @@ export const mainRouter = createBrowserRouter([
             path: "service",
             handle: { title: "My Services" } satisfies RouteHandle,
             element: <ProviderMyServicePage />,
+          },
+          {
+            path: "notification",
+            handle: { title: "My Notification" } satisfies RouteHandle,
+            element: <ProviderNotificationPage />,
+          },
+          {
+            path: "payment",
+            handle: { title: "Payments" } satisfies RouteHandle,
+            element: <ProviderPaymentPage />,
           },
           {
             path: "message",
