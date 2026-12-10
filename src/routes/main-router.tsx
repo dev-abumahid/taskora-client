@@ -1,11 +1,11 @@
 import type { RouteHandle } from "@/components/shared/dashboard-breadcrumb";
+import ChatPage from "@/dashboard/common/chat";
+import NotificationPage from "@/dashboard/common/notification";
 import ProviderBookingsPage from "@/dashboard/provider/provider-bookings";
-import ProviderChatPage from "@/dashboard/provider/provider-chat";
 import ProviderFeedPage from "@/dashboard/provider/provider-feed";
 import ProviderFeedDetailsPage from "@/dashboard/provider/provider-feed-details";
 import ProviderMyBidPage from "@/dashboard/provider/provider-my-bid";
 import ProviderMyServicePage from "@/dashboard/provider/provider-my-service";
-import ProviderNotificationPage from "@/dashboard/provider/provider-notification";
 import ProviderOverviewPage from "@/dashboard/provider/provider-overview";
 import ProviderPaymentPage from "@/dashboard/provider/provider-payment";
 import ProviderReferralsPage from "@/dashboard/provider/provider-referrals";
@@ -14,10 +14,11 @@ import ProviderSettingsPage from "@/dashboard/provider/provider-settings";
 import ProviderWalletPage from "@/dashboard/provider/provider-wallet";
 import ProviderWalletTransactionsPage from "@/dashboard/provider/provider-wallet-transactions";
 import SeekerActiveBiddingPage from "@/dashboard/seeker/seeker-active-bidding";
+import SeekerBookingsPage from "@/dashboard/seeker/seeker-bookings";
 import SeekerOverViewPage from "@/dashboard/seeker/seeker-overview";
 import SeekerRequestedServicesPage from "@/dashboard/seeker/seeker-requested-services";
-import SeekerViewBidStatePage from "@/dashboard/seeker/seeker-view-bid-state";
 import SeekerServiceDetailsPage from "@/dashboard/seeker/seeker-service-details";
+import SeekerViewBidStatePage from "@/dashboard/seeker/seeker-view-bid-state";
 import DashboardLayout from "@/layouts/dashboard-layout";
 import MainLayout from "@/layouts/main-layout";
 import AboutUsPage from "@/pages/about-us";
@@ -174,11 +175,6 @@ export const mainRouter = createBrowserRouter([
             element: <ProviderMyServicePage />,
           },
           {
-            path: "notification",
-            handle: { title: "My Notification" } satisfies RouteHandle,
-            element: <ProviderNotificationPage />,
-          },
-          {
             path: "payment",
             handle: { title: "Payments" } satisfies RouteHandle,
             element: <ProviderPaymentPage />,
@@ -207,19 +203,6 @@ export const mainRouter = createBrowserRouter([
             path: "report",
             handle: { title: "Reports" } satisfies RouteHandle,
             element: <ProviderReportPage />,
-          },
-          {
-            path: "message",
-            handle: { title: "Messages" } satisfies RouteHandle,
-            children: [
-              { index: true, element: <ProviderChatPage /> },
-              { path: ":conversationId", element: <ProviderChatPage /> },
-              // warning-threads/:conversationId, support-tickets/:conversationId
-              {
-                path: ":segment/:conversationId",
-                element: <ProviderChatPage />,
-              },
-            ],
           },
         ],
       },
@@ -252,7 +235,35 @@ export const mainRouter = createBrowserRouter([
             handle: { title: "Bids" } satisfies RouteHandle,
             element: <SeekerViewBidStatePage />,
           },
+          {
+            path: "my-booking",
+            handle: { title: "My Bookings" } satisfies RouteHandle,
+            element: <SeekerBookingsPage />,
+          },
         ],
+      },
+      {
+        element: <RouteGuard allowedRoles={["seeker", "provider"]} />,
+        path: "message",
+        handle: { title: "Messages" } satisfies RouteHandle,
+        children: [
+          { index: true, element: <ChatPage /> },
+          { path: ":conversationId", element: <ChatPage /> },
+          // warning-threads/:conversationId, support-tickets/:conversationId
+          {
+            path: ":segment/:conversationId",
+            element: <ChatPage />,
+          },
+        ],
+      },
+      {
+        path: "notification",
+        handle: { title: "My Notification" } satisfies RouteHandle,
+        element: (
+          <RouteGuard allowedRoles={["seeker", "provider"]}>
+            <NotificationPage />
+          </RouteGuard>
+        ),
       },
     ],
   },

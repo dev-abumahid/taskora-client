@@ -8,10 +8,11 @@ import type { BookingTab } from "./booking-tabs-config";
 
 type BookingListProps = {
   tab: BookingTab;
+  role?: "provider" | "seeker";
 };
 
 /** One tab's bookings; the next page loads when the end of the table is reached. */
-export function BookingList({ tab }: BookingListProps) {
+export function BookingList({ tab, role = "provider" }: BookingListProps) {
   const {
     data,
     isLoading,
@@ -47,7 +48,7 @@ export function BookingList({ tab }: BookingListProps) {
       emptyMessage="No bookings found."
     >
       <div className="overflow-hidden rounded-xl border bg-card">
-        <BookingTable bookings={bookings} />
+        <BookingTable bookings={bookings} role={role} />
       </div>
       <div ref={sentinel} aria-hidden />
       {isFetchingNextPage && (

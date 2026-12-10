@@ -40,6 +40,7 @@ function toBooking(raw: T_booking_raw): T_booking {
     id: String(raw.id ?? ""),
     jobId: raw.jobId === undefined ? undefined : String(raw.jobId),
     clientName: raw.clientName,
+    providerName: raw.providerName,
     categoryName:
       typeof category === "string"
         ? category || undefined
@@ -85,6 +86,7 @@ function toBookingDetail(body: unknown): T_booking_detail {
   const duration = raw.durationMonths;
   const location = raw.locationText;
   const avatar = raw.clientAvatarUrl;
+  const providerAvatar = raw.providerAvatarUrl;
   const rawClientId =
     raw.clientId ??
     raw.seekerId ??
@@ -117,6 +119,15 @@ function toBookingDetail(body: unknown): T_booking_detail {
     clientId:
       rawClientId !== undefined && rawClientId !== null
         ? String(rawClientId)
+        : undefined,
+    providerName: raw.providerName ?? undefined,
+    providerAvatarUrl:
+      typeof providerAvatar === "string"
+        ? providerAvatar
+        : (providerAvatar?.url ?? undefined),
+    providerId:
+      raw.providerId !== undefined && raw.providerId !== null
+        ? String(raw.providerId)
         : undefined,
     conversationId:
       raw.conversationId !== undefined && raw.conversationId !== null

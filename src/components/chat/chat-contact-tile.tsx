@@ -1,10 +1,8 @@
-import { PATHS } from "@/routes/paths";
 import type { T_chat_contact } from "@/types/chat";
 import { cn } from "cn";
 import { Link } from "react-router";
 import { ChatAvatar } from "./chat-avatar";
 import { formatChatClock } from "./chat-format";
-import { chatKindConfig } from "./chat-kinds";
 import { UnreadBadge } from "./unread-badge";
 
 type ChatContactTileProps = {
@@ -13,10 +11,9 @@ type ChatContactTileProps = {
 };
 
 export function ChatContactTile({ contact, isSelected }: ChatContactTileProps) {
-  const { segment } = chatKindConfig(contact.kind);
   return (
     <Link
-      to={PATHS.providerChatRoom(segment, contact.id)}
+      to={`/dashboard/message/${contact?.id}`}
       aria-current={isSelected ? "page" : undefined}
       className={cn(
         "flex items-center gap-3 border-b px-3 py-3 transition-colors last:border-b-0 hover:bg-muted/60 focus-visible:bg-muted/60 focus-visible:outline-none",

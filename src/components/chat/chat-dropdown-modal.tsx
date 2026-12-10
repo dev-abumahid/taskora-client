@@ -8,8 +8,6 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { useLoadMoreOnScroll } from "@/hooks/use-load-more-on-scroll";
 import { useGetChatListInfiniteQuery } from "@/redux/apis/chat.api";
-import { useAppSelector } from "@/redux/hooks";
-import { PATHS } from "@/routes/paths";
 import { LoaderCircle, Mail } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
@@ -17,7 +15,6 @@ import { ChatDropdownTile } from "./chat-dropdown-tile";
 import { useMessageBadge } from "./use-message-badge";
 
 function ChatDropdownList({ onNavigate }: { onNavigate: () => void }) {
-  const role = useAppSelector((state) => state.auth.role);
   const {
     data,
     isLoading,
@@ -61,11 +58,7 @@ function ChatDropdownList({ onNavigate }: { onNavigate: () => void }) {
       <ul className="divide-y">
         {contacts.map((contact) => (
           <li key={contact.id}>
-            <ChatDropdownTile
-              contact={contact}
-              to={PATHS.roleMessages(role, contact.id)}
-              onOpen={onNavigate}
-            />
+            <ChatDropdownTile contact={contact} onOpen={onNavigate} />
           </li>
         ))}
       </ul>
@@ -96,7 +89,6 @@ export function ChatDropdownModal({
   triggerClassName,
 }: ChatDropdownModalProps) {
   const [open, setOpen] = useState(false);
-  const role = useAppSelector((state) => state.auth.role);
   const unread = useMessageBadge();
   const close = () => setOpen(false);
 
@@ -126,7 +118,7 @@ export function ChatDropdownModal({
         </h2>
         {open && <ChatDropdownList onNavigate={close} />}
         <Button asChild className="h-11 shrink-0 rounded-none font-semibold">
-          <Link to={PATHS.roleMessages(role)} onClick={close}>
+          <Link to="/dashboard/message" onClick={close}>
             View All Messages
           </Link>
         </Button>

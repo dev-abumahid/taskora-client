@@ -56,12 +56,12 @@ const data = {
     },
     {
       title: "Messages",
-      url: "/dashboard/seeker/message",
+      url: "/dashboard/message",
       icon: <Mail />,
     },
     {
       title: "Notification",
-      url: "/dashboard/seeker/notification",
+      url: "/dashboard/notification",
       icon: <Bell />,
     },
     {
@@ -123,12 +123,12 @@ const data = {
     },
     {
       title: "Messages",
-      url: "/dashboard/provider/message",
+      url: "/dashboard/message",
       icon: <Mail />,
     },
     {
       title: "Notification",
-      url: "/dashboard/provider/notification",
+      url: "/dashboard/notification",
       icon: <Bell />,
     },
     {

@@ -17,23 +17,31 @@ const COLUMNS = ["Client", "Category", "Duration", "Status", "Details"];
 
 type BookingTableProps = {
   bookings: T_booking[];
+  role?: "provider" | "seeker";
 };
 
 /**
  * Five equal columns, as in the Flutter web table. Below 720px wide the
  * table scrolls sideways inside its card instead of squashing the columns.
  */
-export function BookingTable({ bookings }: BookingTableProps) {
+export function BookingTable({
+  bookings,
+  role = "provider",
+}: BookingTableProps) {
   const [selectedBookingId, setSelectedBookingId] = useState<string | null>(
     null,
   );
+  const columns = [
+    role === "seeker" ? "Provider" : "Client",
+    ...COLUMNS.slice(1),
+  ];
 
   return (
     <>
       <Table className="min-w-180 table-fixed">
       <TableHeader>
         <TableRow className="bg-muted/50 hover:bg-muted/50">
-          {COLUMNS.map((column) => (
+          {columns.map((column) => (
             <TableHead
               key={column}
               className="w-1/5 px-6 py-4 text-xs font-semibold text-muted-foreground sm:text-sm"
@@ -44,10 +52,15 @@ export function BookingTable({ bookings }: BookingTableProps) {
         </TableRow>
       </TableHeader>
       <TableBody>
-        {bookings.map((booking) => (
+        {bookings.map((booking) => {
+          const counterpartyName =
+            role === "seeker"
+              ? booking.providerName || "N/A"
+              : booking.clientName || "N/A";
+          return (
           <TableRow key={booking.id}>
             <TableCell className="truncate px-6 py-4">
-              {booking.clientName || "N/A"}
+              {counterpartyName}
             </TableCell>
             <TableCell className="truncate px-6 py-4">
               {booking.categoryName || "N/A"}
@@ -64,20 +77,22 @@ export function BookingTable({ bookings }: BookingTableProps) {
                 variant="outline"
                 size="sm"
                 onClick={() => setSelectedBookingId(booking.id)}
-                aria-label={`View booking from ${booking.clientName || "client"}`}
+                aria-label={`View booking from ${counterpartyName}`}
                 className="border-primary px-3 text-primary hover:bg-accent hover:text-primary dark:border-primary dark:bg-transparent dark:hover:bg-accent"
               >
                 View ›
               </Button>
             </TableCell>
           </TableRow>
-        ))}
+          );
+        })}
       </TableBody>
     </Table>
 
       <BookingDetailsModal
         bookingId={selectedBookingId}
         open={selectedBookingId !== null}
+        role={role}
         onOpenChange={(open) => {
           if (!open) setSelectedBookingId(null);
         }}

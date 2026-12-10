@@ -5,8 +5,6 @@ import {
   useGetNotificationsInfiniteQuery,
   useMarkNotificationReadMutation,
 } from "@/redux/apis/notification.api";
-import { useAppSelector } from "@/redux/hooks";
-import { PATHS } from "@/routes/paths";
 import type { T_notification } from "@/types/notification";
 import { LoaderCircle } from "lucide-react";
 import { useNavigate } from "react-router";
@@ -16,7 +14,6 @@ import { conversationIdOf } from "./notification-format";
 /** All notifications; opening one marks it read (and opens its chat). */
 export function NotificationList() {
   const navigate = useNavigate();
-  const role = useAppSelector((state) => state.auth.role);
   const [markRead] = useMarkNotificationReadMutation();
   const {
     data,
@@ -39,7 +36,7 @@ export function NotificationList() {
   const open = (notification: T_notification) => {
     if (!notification.readAt) void markRead(notification.id);
     const conversationId = conversationIdOf(notification.data);
-    if (conversationId) navigate(PATHS.roleMessages(role, conversationId));
+    if (conversationId) navigate(`/dashboard/message/${conversationId}`);
   };
 
   return (

@@ -12,8 +12,6 @@ import {
   useMarkAllNotificationsReadMutation,
   useMarkNotificationReadMutation,
 } from "@/redux/apis/notification.api";
-import { useAppSelector } from "@/redux/hooks";
-import { PATHS } from "@/routes/paths";
 import type { T_notification } from "@/types/notification";
 import { Bell, CheckCheck, LoaderCircle } from "lucide-react";
 import { useState } from "react";
@@ -103,7 +101,6 @@ export function NotificationDropdownModal({
   triggerClassName,
 }: NotificationDropdownModalProps) {
   const [open, setOpen] = useState(false);
-  const role = useAppSelector((state) => state.auth.role);
   const unread = useNotificationBadge();
   const [markAllRead, { isLoading: isMarkingAll }] =
     useMarkAllNotificationsReadMutation();
@@ -152,10 +149,7 @@ export function NotificationDropdownModal({
         </div>
         {open && <NotificationDropdownList />}
         <Button asChild className="h-11 shrink-0 rounded-none font-semibold">
-          <Link
-            to={PATHS.roleNotifications(role)}
-            onClick={() => setOpen(false)}
-          >
+          <Link to="/dashboard/notification" onClick={() => setOpen(false)}>
             View All Notifications
           </Link>
         </Button>

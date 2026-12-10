@@ -17,7 +17,7 @@ function useChatRoom(): T_chat_ref | null {
   return kind && conversationId ? { kind, id: conversationId } : null;
 }
 
-function ProviderChat() {
+function Chat() {
   const room = useChatRoom();
   const [params, setParams] = useSearchParams();
   const search = params.get("q") ?? "";
@@ -82,12 +82,12 @@ function ProfileGate() {
       emptyMessage="Please complete your profile to access messages."
       className="min-h-[60svh] text-base font-semibold text-foreground"
     >
-      <ProviderChat />
+      <Chat />
     </QueryState>
   );
 }
 
 /** Direct messages, warning threads and support tickets, live over Socket.IO. */
-export default function ProviderChatPage() {
+export default function ChatPage() {
   return <ProfileGate />;
 }

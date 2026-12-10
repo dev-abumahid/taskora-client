@@ -3,6 +3,7 @@ export type T_booking_raw = {
   id: string | number;
   jobId?: string | number;
   clientName?: string;
+  providerName?: string;
   category?: { id?: string; name?: string } | string | null;
   engagement?: "single" | "subscription" | (string & {});
   durationMonths?: number | string | { months?: number } | null;
@@ -15,6 +16,7 @@ export type T_booking = {
   id: string;
   jobId?: string;
   clientName?: string;
+  providerName?: string;
   categoryName?: string;
   engagement: string;
   durationMonths?: number;
@@ -59,6 +61,9 @@ export type T_booking_detail_raw = {
   clientName?: string | null;
   clientAvatarUrl?: string | { url?: string } | null;
   clientId?: string | number | null;
+  providerName?: string | null;
+  providerAvatarUrl?: string | { url?: string } | null;
+  providerId?: string | number | null;
   seekerId?: string | number | null;
   userId?: string | number | null;
   client?: { id?: string | number; _id?: string | number } | null;
@@ -81,6 +86,9 @@ export type T_booking_detail = {
   clientName?: string;
   clientAvatarUrl?: string;
   clientId?: string;
+  providerName?: string;
+  providerAvatarUrl?: string;
+  providerId?: string;
   conversationId?: string;
   createdAt?: string;
 };

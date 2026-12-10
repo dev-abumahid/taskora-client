@@ -1,4 +1,5 @@
 import { PhotoGallery } from "@/components/shared/photo-gallery";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -14,6 +15,8 @@ import {
   useGetBookingByIdQuery,
   useUpdateBookingStatusMutation,
 } from "@/redux/apis/booking.api";
+import { useCreateConversationMutation } from "@/redux/apis/chat.api";
+import { PATHS } from "@/routes/paths";
 import type { T_booking_detail, T_booking_status_action } from "@/types/booking";
 import { Check, LoaderCircle, MessageCircle, X } from "lucide-react";
 import type { ReactNode } from "react";
@@ -28,6 +31,7 @@ type BookingDetailsModalProps = {
   bookingId: string | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  role?: "provider" | "seeker";
 };
 
 /** Modal showing full booking details with approve/reject and message actions. */
@@ -35,6 +39,7 @@ export function BookingDetailsModal({
   bookingId,
   open,
   onOpenChange,
+  role = "provider",
 }: BookingDetailsModalProps) {
   const {
     data: detail,
@@ -83,6 +88,7 @@ export function BookingDetailsModal({
   };
 
   const showActions =
+    role === "provider" &&
     !isLoading &&
     !isError &&
     Boolean(detail) &&
@@ -112,6 +118,7 @@ export function BookingDetailsModal({
           ) : (
             <BookingDetailsBody
               detail={detail}
+              role={role}
               onClose={() => handleOpenChange(false)}
             />
           )}
@@ -174,13 +181,17 @@ function BookingDetailsSkeleton() {
 
 function BookingDetailsBody({
   detail,
+  role,
   onClose,
 }: {
   detail: T_booking_detail;
+  role: "provider" | "seeker";
   onClose: () => void;
 }) {
   const navigate = useNavigate();
   const [chatError, setChatError] = useState<string | null>(null);
+  const [createConversation, { isLoading: isCreatingChat }] =
+    useCreateConversationMutation();
 
   const handleMessageSeeker = () => {
     setChatError(null);
@@ -199,6 +210,38 @@ function BookingDetailsBody({
     navigate("/dashboard/provider/message");
   };
 
+  const handleMessageProvider = async () => {
+    setChatError(null);
+    if (detail.conversationId) {
+      onClose();
+      navigate(PATHS.roleMessages("seeker", detail.conversationId));
+      return;
+    }
+    if (!detail.providerId) {
+      setChatError(
+        "Cannot start chat: Provider ID or Conversation ID is missing.",
+      );
+      return;
+    }
+    try {
+      const response = await createConversation({
+        recipientId: detail.providerId,
+        body: "Hi, I have a message regarding my booking.",
+      }).unwrap();
+      if (response.data?.id) {
+        onClose();
+        navigate(PATHS.roleMessages("seeker", response.data.id));
+      }
+    } catch (error) {
+      setChatError(
+        getApiErrorMessage(
+          error as Parameters<typeof getApiErrorMessage>[0],
+          "Failed to start chat.",
+        ),
+      );
+    }
+  };
+
   const durationRange = [
     detail.durationFrom ? `From ${detail.durationFrom}` : null,
     detail.durationDays ?? null,
@@ -214,10 +257,12 @@ function BookingDetailsBody({
         ) : (
           <span />
         )}
-        <Button type="button" size="sm" onClick={handleMessageSeeker}>
-          <MessageCircle className="size-4" aria-hidden />
-          Message Seeker
-        </Button>
+        {role === "provider" && (
+          <Button type="button" size="sm" onClick={handleMessageSeeker}>
+            <MessageCircle className="size-4" aria-hidden />
+            Message Seeker
+          </Button>
+        )}
       </div>
 
       {chatError && (
@@ -252,7 +297,7 @@ function BookingDetailsBody({
         <InfoRow label="Status">
           <BookingStatusBadge status={detail.status} />
         </InfoRow>
-        {detail.clientName && (
+        {role === "provider" && detail.clientName && (
           <InfoRow label="Client" value={detail.clientName} />
         )}
       </div>
@@ -266,6 +311,45 @@ function BookingDetailsBody({
               urls={detail.photoUrls}
               label={detail.categoryName || "Booking"}
             />
+          </div>
+        </>
+      )}
+
+      {role === "seeker" && detail.providerName && (
+        <>
+          <Separator />
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-3">
+              <Avatar className="size-12">
+                <AvatarImage
+                  src={detail.providerAvatarUrl ?? undefined}
+                  alt={detail.providerName}
+                />
+                <AvatarFallback>
+                  {detail.providerName.slice(0, 2).toUpperCase()}
+                </AvatarFallback>
+              </Avatar>
+              <div>
+                <p className="font-semibold text-foreground">
+                  {detail.providerName}
+                </p>
+                {detail.categoryName && (
+                  <p className="text-xs text-muted-foreground">
+                    {detail.categoryName}
+                  </p>
+                )}
+              </div>
+            </div>
+            <Button
+              type="button"
+              size="sm"
+              disabled={isCreatingChat}
+              onClick={() => void handleMessageProvider()}
+              className="w-full sm:w-auto"
+            >
+              <MessageCircle className="size-4" aria-hidden />
+              {isCreatingChat ? "Starting chat..." : "Message Provider"}
+            </Button>
           </div>
         </>
       )}

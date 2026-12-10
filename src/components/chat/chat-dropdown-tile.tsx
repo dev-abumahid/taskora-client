@@ -6,20 +6,15 @@ import { formatShortAgo } from "./chat-format";
 
 type ChatDropdownTileProps = {
   contact: T_chat_contact;
-  to: string;
   onOpen: () => void;
 };
 
 /** One conversation in the header dropdown; unread ones are highlighted. */
-export function ChatDropdownTile({
-  contact,
-  to,
-  onOpen,
-}: ChatDropdownTileProps) {
+export function ChatDropdownTile({ contact, onOpen }: ChatDropdownTileProps) {
   const hasUnread = contact.unreadCount > 0;
   return (
     <Link
-      to={to}
+      to={`/dashboard/message/${contact?.id}`}
       onClick={onOpen}
       className={cn(
         "flex items-start gap-3 px-4 py-3 transition-colors hover:bg-muted/60 focus-visible:bg-muted/60 focus-visible:outline-none",

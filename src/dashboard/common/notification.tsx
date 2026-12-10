@@ -2,7 +2,7 @@ import { MarkAllReadButton } from "@/components/notifications/mark-all-read-butt
 import { NotificationList } from "@/components/notifications/notification-list";
 import { useGetNotificationUnreadCountQuery } from "@/redux/apis/notification.api";
 
-function ProviderNotifications() {
+function Notifications() {
   const { data: unread = 0 } = useGetNotificationUnreadCountQuery();
 
   return (
@@ -24,6 +24,6 @@ function ProviderNotifications() {
 }
 
 /** The provider's notifications; tapping one marks it read. */
-export default function ProviderNotificationPage() {
-  return <ProviderNotifications />;
+export default function NotificationPage() {
+  return <Notifications />;
 }
