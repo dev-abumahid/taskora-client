@@ -7,6 +7,7 @@ import {
 import { cn } from "cn";
 import { Bell, MessageSquare } from "lucide-react";
 import { useState, type ReactNode } from "react";
+import { ToggleSwitch } from "@/components/shared/toggle-switch";
 import { SettingsAlert } from "./settings-card";
 
 /** Two-column Notification Preferences tab. */
@@ -47,7 +48,13 @@ export function NotificationsTab({
 
   if (isLoading) {
     return (
-      <div className={cn("grid grid-cols-1 gap-6", !singleColumn && "lg:grid-cols-2")} aria-busy="true">
+      <div
+        className={cn(
+          "grid grid-cols-1 gap-6",
+          !singleColumn && "lg:grid-cols-2",
+        )}
+        aria-busy="true"
+      >
         <Skeleton className="h-28 rounded-xl" />
         <Skeleton className="h-28 rounded-xl" />
       </div>
@@ -58,7 +65,12 @@ export function NotificationsTab({
     <div className="flex flex-col gap-4">
       {errorMsg && <SettingsAlert type="error" message={errorMsg} />}
 
-      <div className={cn("grid grid-cols-1 gap-6", !singleColumn && "lg:grid-cols-2")}>
+      <div
+        className={cn(
+          "grid grid-cols-1 gap-6",
+          !singleColumn && "lg:grid-cols-2",
+        )}
+      >
         <NotificationToggleCard
           icon={<Bell className="size-5 text-primary" aria-hidden />}
           title="Push Notifications"
@@ -106,25 +118,12 @@ function NotificationToggleCard({
         </div>
       </div>
 
-      <button
-        type="button"
-        role="switch"
-        aria-checked={checked}
-        aria-label={title}
+      <ToggleSwitch
+        checked={checked}
+        label={title}
         disabled={disabled}
-        onClick={() => onChange(!checked)}
-        className={cn(
-          "relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50",
-          checked ? "bg-primary" : "bg-muted",
-        )}
-      >
-        <span
-          className={cn(
-            "pointer-events-none block size-5 rounded-full bg-background shadow-sm transition-transform",
-            checked ? "translate-x-5" : "translate-x-0",
-          )}
-        />
-      </button>
+        onChange={onChange}
+      />
     </div>
   );
 }

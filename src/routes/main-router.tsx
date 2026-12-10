@@ -9,7 +9,14 @@ import AdminPaymentsManagementPage from "@/dashboard/admin/admin-payments-manage
 import AdminProviderManagementPage from "@/dashboard/admin/admin-provider-management";
 import AdminProviderVerificationPage from "@/dashboard/admin/admin-provider-verification";
 import AdminProviderVerificationDetailsPage from "@/dashboard/admin/admin-provider-verification-details";
+import AdminReferralFraudFlagsPage from "@/dashboard/admin/admin-referral-fraud-flags";
+import AdminReferralListPage from "@/dashboard/admin/admin-referral-list";
+import AdminReferralOverviewPage from "@/dashboard/admin/admin-referral-overview";
+import AdminReferralRewardsPage from "@/dashboard/admin/admin-referral-rewards";
+import AdminReferralSettingsPage from "@/dashboard/admin/admin-referral-settings";
+import AdminReportsManagementPage from "@/dashboard/admin/admin-reports-management";
 import AdminSeekerManagementPage from "@/dashboard/admin/admin-seeker-management";
+import AdminSettingsPage from "@/dashboard/admin/admin-settings";
 import ChatPage from "@/dashboard/common/chat";
 import NotificationPage from "@/dashboard/common/notification";
 import ReportPage from "@/dashboard/common/report";
@@ -57,10 +64,9 @@ import ReferralPage from "@/pages/referral";
 import ServicesPage from "@/pages/services";
 import TermsOfServicePage from "@/pages/terms-service";
 import TrustSafetyPage from "@/pages/trust-safety";
-import { createBrowserRouter } from "react-router";
+import { createBrowserRouter, Navigate } from "react-router";
 import ErrorPage from "../pages/error-page";
 import { RouteGuard } from "./route-guard";
-import AdminReportsManagementPage from "@/dashboard/admin/admin-reports-management";
 
 export const mainRouter = createBrowserRouter([
   {
@@ -354,6 +360,43 @@ export const mainRouter = createBrowserRouter([
             path: "reports",
             handle: { title: "Platform Reports" } satisfies RouteHandle,
             element: <AdminReportsManagementPage />,
+          },
+          {
+            path: "setting",
+            handle: { title: "Settings" } satisfies RouteHandle,
+            element: <AdminSettingsPage />,
+          },
+          {
+            path: "referral",
+            handle: { title: "Referral Program" } satisfies RouteHandle,
+            children: [
+              { index: true, element: <Navigate to="overview" replace /> },
+              {
+                path: "overview",
+                handle: { title: "Overview" } satisfies RouteHandle,
+                element: <AdminReferralOverviewPage />,
+              },
+              {
+                path: "list",
+                handle: { title: "Referrals" } satisfies RouteHandle,
+                element: <AdminReferralListPage />,
+              },
+              {
+                path: "rewards",
+                handle: { title: "Rewards" } satisfies RouteHandle,
+                element: <AdminReferralRewardsPage />,
+              },
+              {
+                path: "fraud-flags",
+                handle: { title: "Fraud Flags" } satisfies RouteHandle,
+                element: <AdminReferralFraudFlagsPage />,
+              },
+              {
+                path: "settings",
+                handle: { title: "Settings" } satisfies RouteHandle,
+                element: <AdminReferralSettingsPage />,
+              },
+            ],
           },
         ],
       },

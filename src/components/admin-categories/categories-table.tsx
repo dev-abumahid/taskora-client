@@ -3,7 +3,7 @@ import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
 import type { T_admin_category } from "@/types/admin-category";
 import { CategoryImage } from "./category-image";
 import { CategoryRowActions } from "./category-row-actions";
-import { CopyIdButton } from "./copy-id-button";
+import { CopyIdButton } from "@/components/admin-shared/copy-id-button";
 import { CountBadge } from "./count-badge";
 
 const COLUMNS = ["Category Name", "MCC", "Services", "Skills", "ID", "Action"];

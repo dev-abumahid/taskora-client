@@ -95,6 +95,7 @@ export const baseApi = createApi({
     "ADMIN_PAYMENT",
     "CATEGORY_SKILL",
     "ADMIN_REPORT",
+    "ADMIN_REFERRAL",
   ],
   endpoints: () => ({}),
 });

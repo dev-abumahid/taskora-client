@@ -1,8 +1,8 @@
+import { PAGE_SIZES } from "@/components/admin-shared/page-sizes";
 import type { T_admin_categories_query } from "@/types/admin-category";
 import { useSearchParams } from "react-router";
 
-export const CATEGORY_PAGE_SIZES = [10, 20, 50];
-const DEFAULT_LIMIT = CATEGORY_PAGE_SIZES[0];
+const DEFAULT_LIMIT = PAGE_SIZES[0];
 
 type FilterUpdate = Partial<
   Pick<T_admin_categories_query, "page" | "limit">
@@ -15,7 +15,7 @@ export function useCategoryFilters() {
   const [params, setParams] = useSearchParams();
 
   const limit =
-    CATEGORY_PAGE_SIZES.find((size) => size === Number(params.get("limit"))) ??
+    PAGE_SIZES.find((size) => size === Number(params.get("limit"))) ??
     DEFAULT_LIMIT;
   const search = params.get("search") ?? "";
   const query: T_admin_categories_query = {

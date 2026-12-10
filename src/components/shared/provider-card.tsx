@@ -47,7 +47,10 @@ export function ProviderCard({
         <h3 className="w-full truncate font-semibold text-foreground">
           {name}
         </h3>
-        <p className="w-full truncate text-sm text-muted-foreground" title={trade}>
+        <p
+          className="w-full truncate text-sm text-muted-foreground"
+          title={trade}
+        >
           {trade}
         </p>
         <div className="mt-1 flex items-center gap-1.5">

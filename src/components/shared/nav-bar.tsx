@@ -2,7 +2,11 @@ import { cn } from "@/lib/utils";
 import { useAppSelector } from "@/redux/hooks";
 import { PATHS } from "@/routes/paths";
 import { Link } from "react-router";
-import { AuthActions, BecomeProviderButton, RequestServiceButton } from "./nav-bar/nav-bar-actions";
+import {
+  AuthActions,
+  BecomeProviderButton,
+  RequestServiceButton,
+} from "./nav-bar/nav-bar-actions";
 import { NavBarLink } from "./nav-bar/nav-bar-link";
 import { NavBarMobileMenu } from "./nav-bar/nav-bar-mobile-menu";
 import { NavBarUserMenu } from "./nav-bar/nav-bar-user-menu";

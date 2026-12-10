@@ -6,7 +6,7 @@ import {
 } from "@/components/admin-blog/blog-editor-dialog";
 import { BlogListToolbar } from "@/components/admin-blog/blog-list-toolbar";
 import { DeleteBlogDialog } from "@/components/admin-blog/delete-blog-dialog";
-import { StatusNotice } from "@/components/admin-blog/status-notice";
+import { StatusNotice } from "@/components/shared/status-notice";
 import { UserListCard } from "@/components/admin-users/user-list-card";
 import { useBlogFilters } from "@/components/blog/blog-filters";
 import { useGetBlogsQuery } from "@/redux/apis/blog.api";
