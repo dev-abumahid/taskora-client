@@ -71,4 +71,9 @@ export type T_chat_send = T_chat_ref & {
 };
 
 /** Azure Blob folder for uploaded files (StorageFolder in Flutter). */
-export type T_storage_folder = "conversations" | "warning-threads" | "support";
+export type T_storage_folder =
+  | "conversations"
+  | "warning-threads"
+  | "support"
+  | "profile"
+  | "verification";
