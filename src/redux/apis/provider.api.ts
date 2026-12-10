@@ -93,6 +93,15 @@ const providerApi = baseApi.injectEndpoints({
       providesTags: (_result, _error, jobId) => [{ type: "JOB", id: jobId }],
     }),
 
+    /** Profile completeness; chat needs `profile === "completed"`. */
+    getProfileCompleteness: builder.query<
+      ApiResponse<{ profile?: string; completed?: boolean }>,
+      void
+    >({
+      query: () => ({ url: "/me/profile-completeness", method: "GET" }),
+      providesTags: ["ME"],
+    }),
+
     /** Number of services in each tab. */
     getMyServiceCounts: builder.query<ApiResponse<T_service_counts>, void>({
       query: () => ({ url: "/jobs/my-services/counts", method: "GET" }),
@@ -117,6 +126,7 @@ const providerApi = baseApi.injectEndpoints({
 export const {
   useGetProviderFeedInfiniteQuery,
   useGetJobDetailQuery,
+  useGetProfileCompletenessQuery,
   useGetMyServicesInfiniteQuery,
   useGetMyServiceCountsQuery,
   useUpdateJobStatusMutation,

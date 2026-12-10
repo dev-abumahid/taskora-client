@@ -7,9 +7,9 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { PATHS } from "@/routes/paths";
 import type { T_booking } from "@/types/booking";
-import { Link } from "react-router";
+import { useState } from "react";
+import { BookingDetailsModal } from "./booking-details-modal";
 import { BookingStatusBadge } from "./booking-status-badge";
 import { durationLabel } from "./booking-tabs-config";
 
@@ -24,8 +24,13 @@ type BookingTableProps = {
  * table scrolls sideways inside its card instead of squashing the columns.
  */
 export function BookingTable({ bookings }: BookingTableProps) {
+  const [selectedBookingId, setSelectedBookingId] = useState<string | null>(
+    null,
+  );
+
   return (
-    <Table className="min-w-180 table-fixed">
+    <>
+      <Table className="min-w-180 table-fixed">
       <TableHeader>
         <TableRow className="bg-muted/50 hover:bg-muted/50">
           {COLUMNS.map((column) => (
@@ -55,22 +60,28 @@ export function BookingTable({ bookings }: BookingTableProps) {
             </TableCell>
             <TableCell className="px-6 py-3">
               <Button
-                asChild
+                type="button"
                 variant="outline"
                 size="sm"
+                onClick={() => setSelectedBookingId(booking.id)}
+                aria-label={`View booking from ${booking.clientName || "client"}`}
                 className="border-primary px-3 text-primary hover:bg-accent hover:text-primary dark:border-primary dark:bg-transparent dark:hover:bg-accent"
               >
-                <Link
-                  to={PATHS.providerBookingDetails(booking.id)}
-                  aria-label={`View booking from ${booking.clientName || "client"}`}
-                >
-                  View ›
-                </Link>
+                View ›
               </Button>
             </TableCell>
           </TableRow>
         ))}
       </TableBody>
     </Table>
+
+      <BookingDetailsModal
+        bookingId={selectedBookingId}
+        open={selectedBookingId !== null}
+        onOpenChange={(open) => {
+          if (!open) setSelectedBookingId(null);
+        }}
+      />
+    </>
   );
 }

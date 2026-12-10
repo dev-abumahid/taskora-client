@@ -9,6 +9,7 @@ import {
   SidebarMenuButton,
   SidebarRail,
 } from "@/components/ui/sidebar";
+import { useLogout } from "@/hooks/use-logout";
 import {
   Bell,
   ClipboardPen,
@@ -28,7 +29,6 @@ import {
   WrenchOff,
 } from "lucide-react";
 import { Link } from "react-router";
-import { Collapsible, CollapsibleTrigger } from "./ui/collapsible";
 
 // This is sample data.
 const data = {
@@ -159,6 +159,8 @@ const data = {
 };
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const { signOut, isLoading } = useLogout();
+
   return (
     <Sidebar collapsible="icon" {...props}>
       <SidebarHeader>
@@ -179,14 +181,15 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <NavMain items={data.provider} />
       </SidebarContent>
       <SidebarFooter>
-        <Collapsible>
-          <CollapsibleTrigger asChild>
-            <SidebarMenuButton tooltip="Logout">
-              <LogOut />
-              <span>Logout</span>
-            </SidebarMenuButton>
-          </CollapsibleTrigger>
-        </Collapsible>
+        <SidebarMenuButton
+          tooltip="Logout"
+          disabled={isLoading}
+          onClick={() => void signOut()}
+          className="cursor-pointer text-destructive hover:bg-destructive/10 hover:text-destructive"
+        >
+          <LogOut />
+          <span>{isLoading ? "Logging out..." : "Logout"}</span>
+        </SidebarMenuButton>
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>

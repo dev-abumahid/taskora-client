@@ -17,6 +17,13 @@ export const PATHS = {
   /** Where Supabase sends the browser back after Google sign-in. */
   authCallback: "/auth/callback",
   providerHome: "/dashboard/provider",
+  providerChat: "/dashboard/provider/message",
+  /** Messages page of any dashboard role, optionally one conversation. */
+  roleMessages: (role: string, conversationId?: string) =>
+    `/dashboard/${role}/message${conversationId ? `/${conversationId}` : ""}`,
+  /** A conversation: direct ones at chat/:id, admin threads under a segment. */
+  providerChatRoom: (segment: string | null, id: string) =>
+    `/dashboard/provider/message/${segment ? `${segment}/` : ""}${id}`,
   providerBookingDetails: (bookingId: string) =>
     `/dashboard/provider/booking/${bookingId}`,
   seekerHome: "/seeker",

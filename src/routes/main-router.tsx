@@ -28,6 +28,7 @@ import LoginPage from "@/pages/auth/login";
 import SignupPage from "@/pages/auth/signup";
 import AuthCallbackPage from "@/pages/auth/auth-callback";
 import ProviderFeedDetailsPage from "@/dashboard/provider/provider-feed-details";
+import ProviderChatPage from "@/dashboard/provider/provider-chat";
 
 export const mainRouter = createBrowserRouter([
   {
@@ -153,6 +154,19 @@ export const mainRouter = createBrowserRouter([
             path: "service",
             handle: { title: "My Services" } satisfies RouteHandle,
             element: <ProviderMyServicePage />,
+          },
+          {
+            path: "message",
+            handle: { title: "Messages" } satisfies RouteHandle,
+            children: [
+              { index: true, element: <ProviderChatPage /> },
+              { path: ":conversationId", element: <ProviderChatPage /> },
+              // warning-threads/:conversationId, support-tickets/:conversationId
+              {
+                path: ":segment/:conversationId",
+                element: <ProviderChatPage />,
+              },
+            ],
           },
         ],
       },
