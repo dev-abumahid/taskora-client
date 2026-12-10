@@ -53,6 +53,12 @@ export const PATHS = {
   adminHome: "/dashboard/admin",
   adminSeekers: "/dashboard/admin/seekers",
   adminProviders: "/dashboard/admin/providers",
+  adminVerification: "/dashboard/admin/verification",
+  adminVerificationDetails: (providerId: string) =>
+    `/dashboard/admin/verification/${providerId}`,
+  adminCertification: "/dashboard/admin/certification",
+  adminCertificationDetails: (providerId: string) =>
+    `/dashboard/admin/certification/${providerId}`,
   blog: "/blog",
   blogArticle: (articleId: string) => `/blog/${articleId}`,
   aboutUs: "/about-us",

@@ -90,6 +90,8 @@ export const baseApi = createApi({
     "ADMIN_DASHBOARD",
     "AUDIT_LOG",
     "ADMIN_USER",
+    "VERIFICATION",
+    "CERTIFICATION",
   ],
   endpoints: () => ({}),
 });

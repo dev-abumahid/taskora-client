@@ -8,9 +8,18 @@ import type {
   T_admin_seekers_page,
   T_admin_users_query,
   T_audit_logs_page,
+  T_certification,
+  T_certification_details,
+  T_certification_status_update,
+  T_certifications_query,
+  T_verification_case,
+  T_verification_step_update,
+  T_verification_submission,
+  T_verification_submissions_query,
 } from "@/types/admin";
 import type { ApiResponse } from "@/types/global.types";
 import { baseApi } from "../baseApi";
+import { toVerificationCase } from "./verification-normalize";
 
 /** Same page size as the Flutter admin app. */
 export const AUDIT_LOG_PAGE_SIZE = 30;
@@ -25,6 +34,58 @@ const userListParams = ({ page, search, isActive }: T_admin_users_query) => ({
   ...(search ? { search } : {}),
   ...(isActive === undefined ? {} : { isActive }),
 });
+
+/** Lists may come as `data: [...]` or `data: { items: [...] }`. */
+const listItems = (response: ApiResponse<unknown>) => {
+  const raw = response.data;
+  const items = Array.isArray(raw)
+    ? raw
+    : ((raw as { items?: unknown[] } | null)?.items ?? []);
+  return items as Record<string, unknown>[];
+};
+
+const optionalText = (value: unknown) => (value == null ? null : String(value));
+
+const toCertifications = (response: ApiResponse<unknown>): T_certification[] =>
+  listItems(response).map((item) => ({
+    id: String(item.id ?? ""),
+    providerId: String(item.providerId ?? ""),
+    providerName: optionalText(item.providerName),
+    providerAvatarUrl: optionalText(item.providerAvatarUrl),
+    submittedOn: optionalText(item.submittedOn),
+  }));
+
+/** The details may come wrapped in `data` or bare. */
+const toCertificationDetails = (
+  response: Record<string, unknown>,
+): T_certification_details => {
+  const raw =
+    (response.data as Record<string, unknown> | undefined) ?? response;
+  return {
+    id: String(raw.id ?? ""),
+    name: optionalText(raw.name),
+    licenseNumber: optionalText(raw.licenseNumber),
+    licenseType: optionalText(raw.licenseType),
+    state: optionalText(raw.state),
+    postcode: optionalText(raw.postcode),
+    status: String(raw.status ?? "pending"),
+    isVerified: raw.isVerified === true,
+    submittedOn: optionalText(raw.submittedOn),
+  };
+};
+
+const toSubmissions = (
+  response: ApiResponse<unknown>,
+): T_verification_submission[] =>
+  listItems(response).map((item) => ({
+    id: String(item.id ?? ""),
+    name: optionalText(item.name),
+    submissionDate:
+      typeof item.submissionDate === "string" ? item.submissionDate : null,
+    categories: Array.isArray(item.categories)
+      ? item.categories.map(String)
+      : [],
+  }));
 
 const adminApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
@@ -134,6 +195,94 @@ const adminApi = baseApi.injectEndpoints({
       providesTags: ["ADMIN_USER"],
     }),
 
+    /** Providers' verification submissions by status, optionally by month. */
+    getVerificationSubmissions: builder.query<
+      T_verification_submission[],
+      T_verification_submissions_query
+    >({
+      query: ({ status, month }) => ({
+        url: "/admin/providers/verification-submissions",
+        method: "GET",
+        params: { status, ...(month ? { month } : {}) },
+      }),
+      transformResponse: toSubmissions,
+      providesTags: ["VERIFICATION"],
+    }),
+
+    /** A provider's verification status and each step's documents. */
+    getVerificationDetails: builder.query<T_verification_case, string>({
+      query: (providerId) => ({
+        url: `/admin/providers/${providerId}/verification`,
+        method: "GET",
+      }),
+      transformResponse: toVerificationCase,
+      providesTags: (_result, _error, providerId) => [
+        { type: "VERIFICATION", id: providerId },
+      ],
+    }),
+
+    /** Approves or rejects one verification step. */
+    updateVerificationStep: builder.mutation<
+      ApiResponse<unknown>,
+      T_verification_step_update
+    >({
+      query: ({ stepId, status, rejectionReason, rejectionNote }) => ({
+        url: `/admin/providers/verification/steps/${stepId}`,
+        method: "PATCH",
+        body: {
+          status,
+          ...(rejectionReason ? { rejectionReason } : {}),
+          ...(rejectionNote ? { rejectionNote } : {}),
+        },
+      }),
+      // The overall status, the lists and the dashboard count may change.
+      invalidatesTags: ["VERIFICATION", "ADMIN_USER", "ADMIN_DASHBOARD"],
+    }),
+
+    /** Providers' certifications by review status, optionally by month. */
+    getCertifications: builder.query<T_certification[], T_certifications_query>(
+      {
+        query: ({ status, month }) => ({
+          url: "/admin/certifications",
+          method: "GET",
+          params: { status, ...(month ? { month } : {}) },
+        }),
+        transformResponse: toCertifications,
+        providesTags: ["CERTIFICATION"],
+        // Flutter reloaded the list every time the page opened.
+        keepUnusedDataFor: 0,
+      },
+    ),
+
+    /** One provider's certifications (ids for the detail cards). */
+    getProviderCertifications: builder.query<T_certification[], string>({
+      query: (providerId) => ({
+        url: `/admin/providers/${providerId}/certifications`,
+        method: "GET",
+      }),
+      transformResponse: toCertifications,
+      providesTags: ["CERTIFICATION"],
+    }),
+
+    getCertificationDetails: builder.query<T_certification_details, string>({
+      query: (id) => ({ url: `/admin/certifications/${id}`, method: "GET" }),
+      transformResponse: toCertificationDetails,
+      providesTags: (_result, _error, id) => [{ type: "CERTIFICATION", id }],
+    }),
+
+    /** Accepts or rejects a certification. */
+    updateCertificationStatus: builder.mutation<
+      ApiResponse<unknown>,
+      T_certification_status_update
+    >({
+      query: ({ id, status }) => ({
+        url: `/admin/certifications/${id}`,
+        method: "PATCH",
+        body: { status },
+      }),
+      invalidatesTags: ["CERTIFICATION"],
+    }),
+
     /** Deactivates a seeker or provider account. */
     deactivateUser: builder.mutation<ApiResponse<unknown>, string>({
       query: (userId) => ({
@@ -163,6 +312,13 @@ export const {
   useGetAdminSeekerDetailQuery,
   useGetAdminProvidersQuery,
   useGetAdminProviderDetailQuery,
+  useGetVerificationSubmissionsQuery,
+  useGetVerificationDetailsQuery,
+  useUpdateVerificationStepMutation,
+  useGetCertificationsQuery,
+  useGetProviderCertificationsQuery,
+  useGetCertificationDetailsQuery,
+  useUpdateCertificationStatusMutation,
   useDeactivateUserMutation,
   useReactivateUserMutation,
 } = adminApi;

@@ -9,9 +9,13 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatDate, formatMoney } from "@/lib/format";
 import { useGetAdminProviderDetailQuery } from "@/redux/apis/admin.api";
+import { PATHS } from "@/routes/paths";
+import { ShieldCheck } from "lucide-react";
+import { Link } from "react-router";
 import type { T_admin_provider_detail } from "@/types/admin";
 import { ProviderRating } from "./provider-rating";
 
@@ -96,6 +100,14 @@ function ProviderDetails({ provider }: { provider: T_admin_provider_detail }) {
         </UserDetailItem>
       </dl>
       <UserRecentActivity activity={provider.recentActivity ?? []} />
+      <div className="flex justify-center pt-1">
+        <Button asChild className="w-full sm:w-auto">
+          <Link to={PATHS.adminVerificationDetails(provider.id)}>
+            <ShieldCheck aria-hidden />
+            View Verification Details
+          </Link>
+        </Button>
+      </div>
     </div>
   );
 }

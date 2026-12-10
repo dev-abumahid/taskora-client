@@ -177,8 +177,7 @@ const providerSettingsApi = baseApi.injectEndpoints({
           });
           if (res.error) return { error: res.error };
           return {
-            data:
-              str(obj(res.data).message) || "Profile updated successfully.",
+            data: str(obj(res.data).message) || "Profile updated successfully.",
           };
         }
         const createRes = await baseQuery({
@@ -202,8 +201,7 @@ const providerSettingsApi = baseApi.injectEndpoints({
         if (createRes.error) return { error: createRes.error };
         return {
           data:
-            str(obj(createRes.data).message) ||
-            "Profile saved successfully.",
+            str(obj(createRes.data).message) || "Profile saved successfully.",
         };
       },
       invalidatesTags: (_res, err) => (err ? [] : ["ME"]),
@@ -597,7 +595,10 @@ const providerSettingsApi = baseApi.injectEndpoints({
       providesTags: ["ME"],
     }),
 
-    postStripeOnboard: builder.mutation<{ message: string; url?: string }, void>({
+    postStripeOnboard: builder.mutation<
+      { message: string; url?: string },
+      void
+    >({
       query: () => ({ url: "/me/stripe/onboard", method: "POST" }),
       transformResponse: (res: unknown) => {
         const root = obj(res);
@@ -756,9 +757,11 @@ const providerSettingsApi = baseApi.injectEndpoints({
             };
           }
         }
-        const { accessToken } = (api.getState() as {
-          auth: { accessToken: string };
-        }).auth;
+        const { accessToken } = (
+          api.getState() as {
+            auth: { accessToken: string };
+          }
+        ).auth;
         const update = await supabaseAuthQuery(
           {
             url: "/user",

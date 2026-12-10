@@ -191,37 +191,37 @@ const data = {
       items: [
         {
           title: "Verification",
-          url: "verification",
+          url: "/dashboard/admin/verification",
         },
         {
           title: "Certification",
-          url: "certification",
+          url: "/dashboard/admin/certification",
         },
       ],
     },
     {
       title: "Messages",
-      url: "messages",
+      url: "/dashboard/admin/messages",
       icon: <Mail />,
     },
     {
       title: "Payments",
-      url: "payments",
+      url: "/dashboard/admin/payments",
       icon: <CreditCardCheck />,
     },
     {
       title: "Categories",
-      url: "categories",
+      url: "/dashboard/admin/categories",
       icon: <Component />,
     },
     {
       title: "Blogs",
-      url: "blogs",
+      url: "/dashboard/admin/blogs",
       icon: <Newspaper />,
     },
     {
       title: "Reports",
-      url: "reports",
+      url: "/dashboard/admin/reports",
       icon: <ChartNoAxesCombined />,
     },
     {
@@ -231,29 +231,29 @@ const data = {
       items: [
         {
           title: "Overview",
-          url: "referral/overview",
+          url: "/dashboard/admin/referral/overview",
         },
         {
           title: "Referrals",
-          url: "referral/list",
+          url: "/dashboard/admin/referral/list",
         },
         {
           title: "Rewards",
-          url: "referral/rewards",
+          url: "/dashboard/admin/referral/rewards",
         },
         {
           title: "Fraud Flags",
-          url: "referral/fraud-flags",
+          url: "/dashboard/admin/referral/fraud-flags",
         },
         {
           title: "Settings",
-          url: "referral/settings",
+          url: "/dashboard/admin/referral/settings",
         },
       ],
     },
     {
       title: "Setting",
-      url: "setting",
+      url: "/dashboard/admin/setting",
       icon: <Settings />,
     },
   ],

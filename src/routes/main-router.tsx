@@ -1,6 +1,10 @@
 import type { RouteHandle } from "@/components/shared/dashboard-breadcrumb";
+import AdminCertificationDetailsPage from "@/dashboard/admin/admin-certification-details";
+import AdminCertificationManagementPage from "@/dashboard/admin/admin-certification-management";
 import AdminOverViewPage from "@/dashboard/admin/admin-overview";
 import AdminProviderManagementPage from "@/dashboard/admin/admin-provider-management";
+import AdminProviderVerificationPage from "@/dashboard/admin/admin-provider-verification";
+import AdminProviderVerificationDetailsPage from "@/dashboard/admin/admin-provider-verification-details";
 import AdminSeekerManagementPage from "@/dashboard/admin/admin-seeker-management";
 import ChatPage from "@/dashboard/common/chat";
 import NotificationPage from "@/dashboard/common/notification";
@@ -288,6 +292,26 @@ export const mainRouter = createBrowserRouter([
             path: "providers",
             handle: { title: "Providers" } satisfies RouteHandle,
             element: <AdminProviderManagementPage />,
+          },
+          {
+            path: "verification",
+            handle: { title: "Provider Verification" } satisfies RouteHandle,
+            element: <AdminProviderVerificationPage />,
+          },
+          {
+            path: "verification/:providerId",
+            handle: { title: "Verification Details" } satisfies RouteHandle,
+            element: <AdminProviderVerificationDetailsPage />,
+          },
+          {
+            path: "certification",
+            handle: { title: "Certification" } satisfies RouteHandle,
+            element: <AdminCertificationManagementPage />,
+          },
+          {
+            path: "certification/:providerId",
+            handle: { title: "Certification Details" } satisfies RouteHandle,
+            element: <AdminCertificationDetailsPage />,
           },
         ],
       },

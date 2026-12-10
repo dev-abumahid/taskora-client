@@ -9,6 +9,7 @@ const STYLES: Record<string, string> = {
   // Provider verification
   verified: "border-success bg-success/10 text-success",
   approved: "border-success bg-success/10 text-success",
+  accepted: "border-success bg-success/10 text-success",
   submitted: "border-primary bg-accent text-primary",
   pending: "border-warning bg-warning/10 text-warning",
   in_review: "border-warning bg-warning/10 text-warning",
