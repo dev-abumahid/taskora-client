@@ -7,6 +7,14 @@ const STOPPED = "border-destructive bg-destructive/10 text-destructive";
 
 /** Label and colours per job / bid status (statusWidget in Flutter). */
 const STATUS_STYLES: Record<string, { label: string; className: string }> = {
+  posted: {
+    label: "Posted",
+    className: "border-primary bg-accent text-primary",
+  },
+  requested: {
+    label: "Requested",
+    className: "border-primary bg-accent text-primary",
+  },
   bidding: { label: "Bidding", className: WAITING },
   submitted: { label: "Bidding", className: WAITING },
   accepted: { label: "Accepted", className: DONE },
@@ -38,7 +46,7 @@ export function JobStatusBadge({ status }: JobStatusBadgeProps) {
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center rounded-full border px-3 py-0.5 text-xs font-semibold",
+        "inline-flex shrink-0 items-center rounded-full border px-3 py-0.5 text-xs font-semibold w-fit",
         style.className,
       )}
     >

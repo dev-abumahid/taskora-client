@@ -27,6 +27,7 @@ type FeedFilterDialogProps = {
   query: T_feed_query;
   onApply: (next: Partial<T_feed_query>) => void;
   onClearAll: () => void;
+  showPrice?: boolean;
 };
 
 const toValues = (query: T_feed_query): DialogValues => ({
@@ -40,6 +41,7 @@ export function FeedFilterDialog({
   query,
   onApply,
   onClearAll,
+  showPrice = true,
 }: FeedFilterDialogProps) {
   const [open, setOpen] = useState(false);
   const { control, register, handleSubmit, reset } = useForm<DialogValues>({
@@ -67,7 +69,7 @@ export function FeedFilterDialog({
         <DialogHeader>
           <DialogTitle>More Filters</DialogTitle>
           <DialogDescription className="sr-only">
-            Filter the feed by category, location and price.
+            Filter by category, location{showPrice && " and price"}.
           </DialogDescription>
         </DialogHeader>
         <form
@@ -80,8 +82,7 @@ export function FeedFilterDialog({
               onApply({
                 categoryId,
                 locationText,
-                minPrice: price[0],
-                maxPrice: price[1],
+                ...(showPrice && { minPrice: price[0], maxPrice: price[1] }),
               });
               setOpen(false);
             })(event);
@@ -117,13 +118,18 @@ export function FeedFilterDialog({
               {...register("locationText")}
             />
           </div>
-          <Controller
-            control={control}
-            name="price"
-            render={({ field }) => (
-              <FeedPriceSlider value={field.value} onChange={field.onChange} />
-            )}
-          />
+          {showPrice && (
+            <Controller
+              control={control}
+              name="price"
+              render={({ field }) => (
+                <FeedPriceSlider
+                  value={field.value}
+                  onChange={field.onChange}
+                />
+              )}
+            />
+          )}
         </form>
         <DialogFooter>
           <Button

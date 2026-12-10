@@ -1,11 +1,8 @@
 import { formatCurrency, formatDate } from "@/lib/format";
-import { PATHS } from "@/routes/paths";
 import { MapPin } from "lucide-react";
-import { Link } from "react-router";
 import { JobStatusBadge } from "./job-status-badge";
 
 type JobSummaryProps = {
-  jobId: string;
   title: string;
   status: string;
   date?: string;
@@ -14,6 +11,7 @@ type JobSummaryProps = {
   currency?: string;
   categoryName?: string;
   description?: string;
+  /** Where the title links to; the provider's job details by default. */
 };
 
 /**
@@ -22,7 +20,6 @@ type JobSummaryProps = {
  * card: on phones the title's link covers the whole card.
  */
 export function JobSummary({
-  jobId,
   title,
   status,
   date,
@@ -37,12 +34,9 @@ export function JobSummary({
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <div className="flex min-w-0 flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
           <h2 className="text-lg font-semibold text-foreground">
-            <Link
-              to={PATHS.providerFeedDetails(jobId)}
-              className="after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring/50 sm:after:hidden"
-            >
+            <h1 className="after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring/50 sm:after:hidden">
               {title}
-            </Link>
+            </h1>
           </h2>
           {date && (
             <time dateTime={date} className="text-sm text-muted-foreground">

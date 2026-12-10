@@ -79,6 +79,7 @@ export const baseApi = createApi({
     "BID",
     "BOOKING",
     "MY_SERVICE",
+    "MY_REQUEST",
     "CHAT",
     "NOTIFICATION",
     "PAYMENT",

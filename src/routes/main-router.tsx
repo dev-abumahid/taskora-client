@@ -13,7 +13,11 @@ import ProviderReportPage from "@/dashboard/provider/provider-report";
 import ProviderSettingsPage from "@/dashboard/provider/provider-settings";
 import ProviderWalletPage from "@/dashboard/provider/provider-wallet";
 import ProviderWalletTransactionsPage from "@/dashboard/provider/provider-wallet-transactions";
+import SeekerActiveBiddingPage from "@/dashboard/seeker/seeker-active-bidding";
 import SeekerOverViewPage from "@/dashboard/seeker/seeker-overview";
+import SeekerRequestedServicesPage from "@/dashboard/seeker/seeker-requested-services";
+import SeekerViewBidStatePage from "@/dashboard/seeker/seeker-view-bid-state";
+import SeekerServiceDetailsPage from "@/dashboard/seeker/seeker-service-details";
 import DashboardLayout from "@/layouts/dashboard-layout";
 import MainLayout from "@/layouts/main-layout";
 import AboutUsPage from "@/pages/about-us";
@@ -227,6 +231,26 @@ export const mainRouter = createBrowserRouter([
           {
             index: true,
             element: <SeekerOverViewPage />,
+          },
+          {
+            path: "requested-service",
+            handle: { title: "Requested Services" } satisfies RouteHandle,
+            element: <SeekerRequestedServicesPage />,
+          },
+          {
+            path: "requested-service/:jobId",
+            handle: { title: "Service Details" } satisfies RouteHandle,
+            element: <SeekerServiceDetailsPage />,
+          },
+          {
+            path: "active-bidding",
+            handle: { title: "Active Biddings" } satisfies RouteHandle,
+            element: <SeekerActiveBiddingPage />,
+          },
+          {
+            path: "active-bidding/:jobId/bids",
+            handle: { title: "Bids" } satisfies RouteHandle,
+            element: <SeekerViewBidStatePage />,
           },
         ],
       },

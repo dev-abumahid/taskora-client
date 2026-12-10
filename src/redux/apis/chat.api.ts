@@ -13,6 +13,11 @@ import type {
   T_chat_ref,
   T_chat_send,
 } from "@/types/chat";
+import type {
+  T_create_conversation_body,
+  T_create_conversation_data,
+} from "@/types/seeker";
+import type { ApiResponse } from "@/types/global.types";
 import { baseApi } from "../baseApi";
 
 export const CHAT_PAGE_SIZE = 30;
@@ -145,6 +150,19 @@ export const chatApi = baseApi.injectEndpoints({
       invalidatesTags: (_result, error, { kind }) =>
         error ? [] : [listTag(kind)],
     }),
+
+    /** Starts a new direct conversation with a user (POST /conversations). */
+    createConversation: builder.mutation<
+      ApiResponse<T_create_conversation_data>,
+      T_create_conversation_body
+    >({
+      query: (body) => ({
+        url: "/conversations",
+        method: "POST",
+        body,
+      }),
+      invalidatesTags: (_result, error) => (error ? [] : [listTag("direct")]),
+    }),
   }),
 });
 
@@ -168,4 +186,5 @@ export const {
   useGetChatMessagesInfiniteQuery,
   useSendChatMessageMutation,
   useMarkChatReadMutation,
+  useCreateConversationMutation,
 } = chatApi;

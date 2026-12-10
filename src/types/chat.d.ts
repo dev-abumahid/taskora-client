@@ -76,4 +76,6 @@ export type T_storage_folder =
   | "warning-threads"
   | "support"
   | "profile"
-  | "verification";
+  | "verification"
+  | "jobs"
+  | "refund-requests";

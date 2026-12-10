@@ -31,6 +31,17 @@ export const PATHS = {
   providerBookingDetails: (bookingId: string) =>
     `/dashboard/provider/booking/${bookingId}`,
   seekerHome: "/dashboard/seeker",
+  seekerRequestedServices: "/dashboard/seeker/requested-service",
+  /** A requested service's details (seekerServiceDetails in Flutter). */
+  seekerServiceDetails: (jobId: string) =>
+    `/dashboard/seeker/requested-service/${jobId}`,
+  seekerActiveBidding: "/dashboard/seeker/active-bidding",
+  /** A bidding service's details (seekerBiddingDetails in Flutter). */
+  seekerBiddingDetails: (jobId: string) =>
+    `/dashboard/seeker/active-bidding/${jobId}`,
+  /** Bids received on a task (taskBidding in Flutter). */
+  seekerTaskBids: (jobId: string) =>
+    `/dashboard/seeker/active-bidding/${jobId}/bids`,
   adminHome: "/admin",
   blog: "/blog",
   blogArticle: (articleId: string) => `/blog/${articleId}`,

@@ -15,6 +15,10 @@ type FeedFilterBarProps = {
   query: T_feed_query;
   onChange: (next: Partial<T_feed_query>) => void;
   onClearAll: () => void;
+  /** Accessible name of the search form. */
+  label?: string;
+  /** Show the price filter (the seeker's lists have none). */
+  showPrice?: boolean;
 };
 
 const plainInput =
@@ -31,6 +35,8 @@ export function FeedFilterBar({
   query,
   onChange,
   onClearAll,
+  label = "Filter the feed",
+  showPrice = true,
 }: FeedFilterBarProps) {
   const { register, handleSubmit, reset } = useForm<TextFilters>({
     defaultValues: {
@@ -50,7 +56,7 @@ export function FeedFilterBar({
   return (
     <form
       role="search"
-      aria-label="Filter the feed"
+      aria-label={label}
       onSubmit={handleSubmit((values) => onChange(values))}
       className="@container flex min-w-0 gap-2"
     >
@@ -92,12 +98,16 @@ export function FeedFilterBar({
           />
         </label>
 
-        <div className="hidden min-w-0 flex-2 border-l @3xl:block">
-          <FeedPricePopover
-            value={priceRangeOf(query)}
-            onApply={([minPrice, maxPrice]) => onChange({ minPrice, maxPrice })}
-          />
-        </div>
+        {showPrice && (
+          <div className="hidden min-w-0 flex-2 border-l @3xl:block">
+            <FeedPricePopover
+              value={priceRangeOf(query)}
+              onApply={([minPrice, maxPrice]) =>
+                onChange({ minPrice, maxPrice })
+              }
+            />
+          </div>
+        )}
 
         <Button
           type="button"
@@ -124,6 +134,7 @@ export function FeedFilterBar({
           query={query}
           onApply={onChange}
           onClearAll={onClearAll}
+          showPrice={showPrice}
         />
         <Button
           type="button"
