@@ -4,6 +4,7 @@ import type { T_admin_category } from "@/types/admin-category";
 import { CategoryImage } from "./category-image";
 import { CategoryRowActions } from "./category-row-actions";
 import { CopyIdButton } from "@/components/admin-shared/copy-id-button";
+import { shortId } from "@/components/admin-shared/short-id";
 import { CountBadge } from "./count-badge";
 
 const COLUMNS = ["Category Name", "MCC", "Services", "Skills", "ID", "Action"];
@@ -15,8 +16,6 @@ type CategoriesTableProps = {
   onEdit: (category: T_admin_category) => void;
   onDelete: (category: T_admin_category) => void;
 };
-
-const shortId = (id: string) => (id.length > 14 ? `${id.slice(0, 12)}…` : id);
 
 /** Category rows: icon and name, MCC, counts, id and actions. */
 export function CategoriesTable({

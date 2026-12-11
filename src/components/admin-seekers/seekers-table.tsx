@@ -29,7 +29,10 @@ export function SeekersTable({
             <TableCell className={`${CELL} font-medium text-foreground`}>
               {seeker.name || "-"}
             </TableCell>
-            <TableCell className={`${CELL} text-muted-foreground`}>
+            <TableCell
+              className={`${CELL} max-w-64 truncate text-muted-foreground`}
+              title={seeker.email || undefined}
+            >
               {seeker.email || "-"}
             </TableCell>
             <TableCell className={CELL}>

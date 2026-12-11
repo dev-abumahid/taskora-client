@@ -55,7 +55,8 @@ export function FraudFlagDetailDialog({
         </DialogHeader>
 
         {flag && (
-          <div className="space-y-5">
+          // min-w-0 lets the long ids truncate instead of widening the dialog grid.
+          <div className="min-w-0 space-y-5">
             <dl className="grid grid-cols-1 gap-3 rounded-xl border bg-muted/40 p-3 sm:grid-cols-3">
               <div className="space-y-1">
                 <dt className="text-xs text-muted-foreground">Risk Level</dt>

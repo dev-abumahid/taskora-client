@@ -86,7 +86,7 @@ export function ProgramSettingsForm({
                 ? "You have unsaved changes."
                 : "All changes saved."}
           </p>
-          <div className="flex gap-2 sm:shrink-0">
+          <div className="flex flex-wrap gap-2 sm:shrink-0">
             <Button
               type="button"
               variant="outline"

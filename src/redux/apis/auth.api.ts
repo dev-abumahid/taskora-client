@@ -1,5 +1,7 @@
 import type {
+  T_forgot_password_request,
   T_login_request,
+  T_verify_otp_request,
   T_profile_update_request,
   T_referral_validation,
   T_signup_request,
@@ -59,6 +61,58 @@ const authApi = baseApi.injectEndpoints({
             method: "PUT",
             headers: { Authorization: `Bearer ${accessToken}` },
             body: { data },
+          },
+          api,
+          extraOptions,
+        );
+        return result.error
+          ? { error: result.error }
+          : { data: result.data as T_supabase_user };
+      },
+    }),
+
+    /** Emails a password reset link (Supabase `resetPasswordForEmail`). */
+    forgotPassword: builder.mutation<null, T_forgot_password_request>({
+      queryFn: async ({ email, redirectTo }, api, extraOptions) => {
+        const result = await supabaseAuthQuery(
+          {
+            url: `/recover?${new URLSearchParams({ redirect_to: redirectTo })}`,
+            method: "POST",
+            body: { email },
+          },
+          api,
+          extraOptions,
+        );
+        return result.error ? { error: result.error } : { data: null };
+      },
+    }),
+
+    /** Exchanges an email link's `token_hash` for a session (`verifyOTP`). */
+    verifyOtp: builder.mutation<T_supabase_session, T_verify_otp_request>({
+      queryFn: async (body, api, extraOptions) => {
+        const result = await supabaseAuthQuery(
+          { url: "/verify", method: "POST", body },
+          api,
+          extraOptions,
+        );
+        return result.error
+          ? { error: result.error }
+          : { data: result.data as T_supabase_session };
+      },
+    }),
+
+    /** Sets a new password for the signed-in (recovery) session. */
+    updatePassword: builder.mutation<
+      T_supabase_user,
+      { accessToken: string; password: string }
+    >({
+      queryFn: async ({ accessToken, password }, api, extraOptions) => {
+        const result = await supabaseAuthQuery(
+          {
+            url: "/user",
+            method: "PUT",
+            headers: { Authorization: `Bearer ${accessToken}` },
+            body: { password },
           },
           api,
           extraOptions,
@@ -157,6 +211,9 @@ const authApi = baseApi.injectEndpoints({
 
 export const {
   useSignupMutation,
+  useForgotPasswordMutation,
+  useVerifyOtpMutation,
+  useUpdatePasswordMutation,
   useUpdateSupabaseUserMutation,
   useRefreshSessionMutation,
   useLazyValidateReferralCodeQuery,

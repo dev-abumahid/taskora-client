@@ -53,7 +53,14 @@ export function ChartPlot({
           {labels.map((label, index) => (
             <span
               key={`${label}-${index}`}
-              className={index % 2 ? "hidden truncate sm:block" : "truncate"}
+              // Below sm every other label is invisible (still holding its
+              // column, so labels stay under their data); the shown ones may
+              // spill, centred, into those empty neighbour columns.
+              className={
+                index % 2
+                  ? "invisible truncate sm:visible"
+                  : "flex justify-center whitespace-nowrap sm:block sm:truncate"
+              }
             >
               {label}
             </span>

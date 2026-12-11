@@ -36,7 +36,8 @@ export function CertificationList({ status, month }: CertificationListProps) {
     >
       <ul className="space-y-3">
         {certifications.map((certification) => (
-          <li key={certification.id}>
+          // One row per provider; list items carry no certification id.
+          <li key={certification.providerId}>
             <CertificationItem certification={certification} status={status} />
           </li>
         ))}

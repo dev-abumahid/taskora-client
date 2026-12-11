@@ -14,6 +14,8 @@ export const PATHS = {
   login: "/login",
   signup: "/signup",
   forgotPassword: "/forgot-password",
+  /** Where the password reset email link lands (Flutter authReset). */
+  resetPassword: "/auth/reset",
   /** Where Supabase sends the browser back after Google sign-in. */
   authCallback: "/auth/callback",
   providerHome: "/dashboard/provider",

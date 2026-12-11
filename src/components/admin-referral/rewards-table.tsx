@@ -19,7 +19,7 @@ const COLUMNS = [
   "Created At",
   "Action",
 ];
-const CELL = "px-4 py-3 sm:px-6";
+const CELL = "px-4 py-3 2xl:px-6";
 
 type RewardsTableProps = {
   rewards: T_admin_reward[];
@@ -37,7 +37,7 @@ export function RewardsTable({
 }: RewardsTableProps) {
   return (
     <Table className="min-w-260">
-      <UserTableHead columns={COLUMNS} />
+      <UserTableHead columns={COLUMNS} dense />
       <TableBody>
         {rewards.map((reward) => (
           <TableRow key={reward.id}>

@@ -20,7 +20,7 @@ const COLUMNS = [
   "Flagged At",
   "Action",
 ];
-const CELL = "px-4 py-3 sm:px-6";
+const CELL = "px-4 py-3 2xl:px-6";
 
 type FraudFlagsTableProps = {
   flags: T_admin_fraud_flag[];
@@ -36,7 +36,7 @@ export function FraudFlagsTable({
 }: FraudFlagsTableProps) {
   return (
     <Table className="min-w-260">
-      <UserTableHead columns={COLUMNS} />
+      <UserTableHead columns={COLUMNS} dense />
       <TableBody>
         {flags.map((flag) => (
           <TableRow key={flag.id}>

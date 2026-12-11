@@ -11,6 +11,7 @@ import {
   SidebarMenuSub,
   SidebarMenuSubButton,
   SidebarMenuSubItem,
+  useSidebar,
 } from "@/components/ui/sidebar";
 import { ChevronRightIcon } from "lucide-react";
 import { Link, useLocation } from "react-router";
@@ -57,6 +58,11 @@ function findActiveUrl(pathname: string, items: NavItem[]) {
 export function NavMain({ items }: { items: NavItem[] }) {
   const { pathname } = useLocation();
   const activeUrl = findActiveUrl(pathname, items);
+  const { isMobile, setOpenMobile } = useSidebar();
+  // On mobile the sidebar is a drawer: close it once a page is chosen.
+  const closeMobile = () => {
+    if (isMobile) setOpenMobile(false);
+  };
 
   return (
     <SidebarGroup>
@@ -71,7 +77,7 @@ export function NavMain({ items }: { items: NavItem[] }) {
                   isActive={item.url === activeUrl}
                   className={menuButtonClass}
                 >
-                  <Link to={item.url}>
+                  <Link to={item.url} onClick={closeMobile}>
                     {item.icon}
                     <span>{item.title}</span>
                   </Link>
@@ -112,7 +118,7 @@ export function NavMain({ items }: { items: NavItem[] }) {
                           isActive={subItem.url === activeUrl}
                           className="text-muted-foreground hover:bg-muted hover:text-foreground data-active:bg-transparent data-active:font-medium data-active:text-primary"
                         >
-                          <Link to={subItem.url}>
+                          <Link to={subItem.url} onClick={closeMobile}>
                             <span>{subItem.title}</span>
                           </Link>
                         </SidebarMenuSubButton>

@@ -9,6 +9,8 @@
     --font-sans: var(--body-font);
     --font-heading: var(--heading-font);
     --color-sidebar-ring: var(--sidebar-ring);
+    --color-ai: var(--ai);
+    --color-ai-foreground: var(--ai-foreground);
     --color-brand-orange: var(--brand-orange);
     --color-brand-orange-foreground: var(--brand-orange-foreground);
     --color-success: var(--success);
@@ -97,6 +99,10 @@
     --input: #eaecf0; /* divider (input borders) */
     --ring: #025fe0; /* focused input border */
 
+    /* Taskora AI accent (indigo, ai_category_picker.dart) */
+    --ai: #4f46e5;
+    --ai-foreground: #ffffff;
+
     --brand-orange: #eb9229; /* accent */
     --brand-orange-foreground: #1f1300;
     --success: #10b981;
@@ -158,6 +164,9 @@
     --border: rgb(255 255 255 / 10%);
     --input: rgb(255 255 255 / 15%);
     --ring: #5b8ff0;
+
+    --ai: #818cf8;
+    --ai-foreground: #0b1220;
 
     --brand-orange: #f0a44a;
     --brand-orange-foreground: #1f1300;

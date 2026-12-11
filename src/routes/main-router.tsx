@@ -36,6 +36,7 @@ import SeekerBookingsPage from "@/dashboard/seeker/seeker-bookings";
 import SeekerFavoritePage from "@/dashboard/seeker/seeker-favorite";
 import SeekerOverViewPage from "@/dashboard/seeker/seeker-overview";
 import SeekerPaymentPage from "@/dashboard/seeker/seeker-payment";
+import SeekerPostServiceRequestPage from "@/dashboard/seeker/seeker-post-service-request";
 import SeekerRequestedServicesPage from "@/dashboard/seeker/seeker-requested-services";
 import SeekerServiceDetailsPage from "@/dashboard/seeker/seeker-service-details";
 import SeekerSettingPage from "@/dashboard/seeker/seeker-setting";
@@ -46,7 +47,9 @@ import DashboardLayout from "@/layouts/dashboard-layout";
 import MainLayout from "@/layouts/main-layout";
 import AboutUsPage from "@/pages/about-us";
 import AuthCallbackPage from "@/pages/auth/auth-callback";
+import ForgotPasswordPage from "@/pages/auth/forgot-password";
 import LoginPage from "@/pages/auth/login";
+import ResetPasswordPage from "@/pages/auth/reset-password";
 import SignupPage from "@/pages/auth/signup";
 import BecomeProviderPage from "@/pages/become-provider";
 import BlogPage from "@/pages/blog";
@@ -142,6 +145,10 @@ export const mainRouter = createBrowserRouter([
         path: "/become-provider",
         element: <BecomeProviderPage />,
       },
+      {
+        path: "/seeker/post-task",
+        element: <SeekerPostServiceRequestPage />,
+      },
     ],
   },
   {
@@ -152,6 +159,16 @@ export const mainRouter = createBrowserRouter([
   {
     path: "/signup",
     element: <SignupPage />,
+    errorElement: <ErrorPage />,
+  },
+  {
+    path: "/forgot-password",
+    element: <ForgotPasswordPage />,
+    errorElement: <ErrorPage />,
+  },
+  {
+    path: "/auth/reset",
+    element: <ResetPasswordPage />,
     errorElement: <ErrorPage />,
   },
   {
@@ -418,7 +435,7 @@ export const mainRouter = createBrowserRouter([
         path: "notification",
         handle: { title: "My Notification" } satisfies RouteHandle,
         element: (
-          <RouteGuard allowedRoles={["seeker", "provider"]}>
+          <RouteGuard allowedRoles={["seeker", "provider", "admin"]}>
             <NotificationPage />
           </RouteGuard>
         ),

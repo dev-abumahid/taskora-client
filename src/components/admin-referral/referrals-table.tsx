@@ -15,7 +15,7 @@ const COLUMNS = [
   "Registered At",
   "Action",
 ];
-const CELL = "px-4 py-3 sm:px-6";
+const CELL = "px-4 py-3 2xl:px-6";
 
 type ReferralsTableProps = {
   referrals: T_admin_referral[];
@@ -26,7 +26,7 @@ type ReferralsTableProps = {
 export function ReferralsTable({ referrals, onView }: ReferralsTableProps) {
   return (
     <Table className="min-w-240">
-      <UserTableHead columns={COLUMNS} />
+      <UserTableHead columns={COLUMNS} dense />
       <TableBody>
         {referrals.map((referral) => (
           <TableRow key={referral.id}>

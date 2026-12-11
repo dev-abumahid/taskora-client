@@ -15,7 +15,7 @@
 - Split UI into small, reusable components.
 - Keep components focused on a single responsibility.
 - Separate pages, components, hooks, services, types, and utilities.
-- Keep business logic outside UI components whenever possible.
+- Keep business logic outside UI components whenever possible
 - Avoid unnecessary abstractions and over-engineering.
 - Use shared components for repeated UI patterns.
 

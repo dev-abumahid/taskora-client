@@ -17,6 +17,10 @@ type PasswordFormValues = {
 
 const PASSWORD_REGEX = /^(?=.*[A-Za-z])(?=.*\d).{8,}$/;
 
+/** Show/hide button inside a password input, with a 32px touch target. */
+const VISIBILITY_TOGGLE =
+  "absolute top-1/2 right-1 flex size-8 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none";
+
 /** Password & Security tab; two columns from `lg` unless `singleColumn`. */
 export function PasswordTab({ singleColumn = false }: { singleColumn?: boolean }) {
   const email = useAppSelector((s) => s.auth.email);
@@ -102,7 +106,7 @@ export function PasswordTab({ singleColumn = false }: { singleColumn?: boolean }
                 type="button"
                 onClick={() => setShowCurrent((v) => !v)}
                 aria-label={showCurrent ? "Hide password" : "Show password"}
-                className="absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                className={VISIBILITY_TOGGLE}
               >
                 {showCurrent ? (
                   <Eye className="size-4" aria-hidden />
@@ -134,7 +138,7 @@ export function PasswordTab({ singleColumn = false }: { singleColumn?: boolean }
                 type="button"
                 onClick={() => setShowNew((v) => !v)}
                 aria-label={showNew ? "Hide password" : "Show password"}
-                className="absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                className={VISIBILITY_TOGGLE}
               >
                 {showNew ? (
                   <Eye className="size-4" aria-hidden />
@@ -170,7 +174,7 @@ export function PasswordTab({ singleColumn = false }: { singleColumn?: boolean }
                 type="button"
                 onClick={() => setShowConfirm((v) => !v)}
                 aria-label={showConfirm ? "Hide password" : "Show password"}
-                className="absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                className={VISIBILITY_TOGGLE}
               >
                 {showConfirm ? (
                   <Eye className="size-4" aria-hidden />

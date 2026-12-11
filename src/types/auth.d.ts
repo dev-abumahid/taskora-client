@@ -78,3 +78,15 @@ export type T_profile_update_request = {
   lastName: string;
   avatarUrl?: string;
 };
+
+export type T_forgot_password_request = {
+  email: string;
+  /** Where the reset email link sends the user back to. */
+  redirectTo: string;
+};
+
+/** Body for Supabase Auth POST /verify (email link with a token hash). */
+export type T_verify_otp_request = {
+  token_hash: string;
+  type: "recovery" | "signup" | "magiclink";
+};

@@ -16,7 +16,7 @@ const COLUMNS = [
   "Verification",
   "Action",
 ];
-const CELL = "px-4 py-3 sm:px-6";
+const CELL = "px-4 py-3 2xl:px-6";
 
 type ProvidersTableProps = {
   providers: T_admin_provider[];
@@ -32,14 +32,17 @@ export function ProvidersTable({
 }: ProvidersTableProps) {
   return (
     <Table className="min-w-240">
-      <UserTableHead columns={COLUMNS} />
+      <UserTableHead columns={COLUMNS} dense />
       <TableBody>
         {providers.map((provider) => (
           <TableRow key={provider.id}>
             <TableCell className={`${CELL} font-medium text-foreground`}>
               {provider.name || "-"}
             </TableCell>
-            <TableCell className={`${CELL} text-muted-foreground`}>
+            <TableCell
+              className={`${CELL} max-w-48 truncate text-muted-foreground`}
+              title={provider.category || undefined}
+            >
               {provider.category || "-"}
             </TableCell>
             <TableCell className={CELL}>

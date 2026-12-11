@@ -1,3 +1,5 @@
+import { CopyIdButton } from "@/components/admin-shared/copy-id-button";
+import { shortId } from "@/components/admin-shared/short-id";
 import { UserTableHead } from "@/components/admin-users/user-table-head";
 import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
 import { formatDate, formatMoney, formatSnakeCase } from "@/lib/format";
@@ -14,8 +16,19 @@ export function PaymentsTable({ payments }: { payments: T_admin_payment[] }) {
       <TableBody>
         {payments.map((payment) => (
           <TableRow key={payment.transactionId}>
-            <TableCell className={`${CELL} font-mono text-xs text-foreground`}>
-              #{payment.transactionId}
+            <TableCell className={CELL}>
+              <div className="flex items-center gap-1">
+                <span
+                  className="font-mono text-xs text-foreground"
+                  title={payment.transactionId}
+                >
+                  #{shortId(payment.transactionId)}
+                </span>
+                <CopyIdButton
+                  id={payment.transactionId}
+                  label="Copy transaction ID"
+                />
+              </div>
             </TableCell>
             <TableCell className={CELL}>
               <p className="font-medium text-foreground">
